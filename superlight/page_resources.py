@@ -33,6 +33,7 @@ class ResourcesPage(Gtk.ScrolledWindow):
             graph.record_after = self.cpu_graph.record_after
 
         page = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8, margin=MARGIN)
+        page.set_vexpand(True)
         self.legend_labels = []
         legend = build_legend(2, 24, [(rgb, _("Collecting data…")) for _name, rgb in SERIES],
                              self.legend_labels)
@@ -83,12 +84,18 @@ class ResourcesPage(Gtk.ScrolledWindow):
         return expander
 
     def on_expanded(self, expander, _param, key):
+        expanded = expander.get_expanded()
         # A collapsed section must not keep the space that the others could use
-        expander.set_vexpand(expander.get_expanded())
-        expanded = [name for name in self.settings.get_strv("expanded-graphs") if name != key]
-        if expander.get_expanded():
-            expanded.append(key)
-        self.settings.set_strv("expanded-graphs", expanded)
+        expander.set_vexpand(expanded)
+        # GtkExpander only unmaps the content when collapsing. A widget that is unmapped keeps its last
+        # allocation, and that stale area can cover the titles of the sections below and swallow their
+        # clicks. Hide the content so that it does not take part in hit testing.
+        content = expander.get_child()
+        content.set_visible(expanded)
+        names = [name for name in self.settings.get_strv("expanded-graphs") if name != key]
+        if expanded:
+            names.append(key)
+        self.settings.set_strv("expanded-graphs", names)
 
     def rate_legend(self, series, names, labels):
         """Returns a legend with two lines for each series: its rate and its total, with the values on the right.
