@@ -24,6 +24,24 @@ GAP = 5_000_000   # microseconds. After this long without a scan, rates start ag
 UNITS = {"B": 1, "KiB": 1024, "MiB": 1024 ** 2, "GiB": 1024 ** 3}
 
 
+def nvidia_only():
+    """Returns True if every DRM card is NVIDIA, so that NVML knows about all the processes that use a GPU. Then
+    the open files of each process don't have to be read to find the ones of the NVIDIA driver."""
+    try:
+        cards = [name for name in os.listdir("/sys/class/drm")
+                 if name.startswith("card") and name[4:].isdigit()]
+    except OSError:
+        return False
+    vendors = set()
+    for card in cards:
+        try:
+            with open(f"/sys/class/drm/{card}/device/vendor", encoding="utf-8") as source:
+                vendors.add(source.read().strip())
+        except OSError:
+            return False
+    return bool(vendors) and vendors == {"0x10de"}
+
+
 class ProcessScanner:
     """Reads the list of running processes from /proc for the pages that show them.
 
@@ -68,10 +86,15 @@ class ProcessScanner:
         # What each process uses of the NVIDIA GPUs. The driver doesn't report it in fdinfo, so NVML is asked once
         # for all the processes instead.
         nvml_gpus = {}
+        nvml_only = False
         if "gpu" in features:
             nvml = common_nvml.get()
             if nvml is not None:
                 nvml_gpus = nvml.processes()
+                # NVML reports the whole GPU usage and video memory of each process. When every card is NVIDIA there
+                # is nothing left for the fdinfo files to add, so reading the open files of every process would only
+                # cost time. Older drivers can't tell the video memory, so the files are still read for them.
+                nvml_only = nvidia_only() and nvml.reports_memory()
         found = []
         for entry in os.scandir("/proc"):
             if not entry.name.isdecimal():
@@ -141,7 +164,7 @@ class ProcessScanner:
                 # What the process uses of the GPUs, from its open files in /dev/dri: the time each engine was busy
                 # (in nanoseconds, as {engine: time}) and the video memory in bytes. None if it can't be read.
                 gpu = None
-                if "gpu" in features:
+                if "gpu" in features and not nvml_only:
                     try:
                         fds = os.listdir(f"/proc/{pid}/fd")
                     except OSError:

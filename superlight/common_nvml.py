@@ -131,6 +131,12 @@ class Device:
                       min(100.0, float(sample.decoder)))
                 for pid, sample in latest.items()}
 
+    def reports_memory(self):
+        """Returns True if the driver can tell how much video memory each process uses."""
+        return any(getattr(self.library, name, None) is not None
+                   for name in ("nvmlDeviceGetGraphicsRunningProcesses_v2", "nvmlDeviceGetGraphicsRunningProcesses",
+                                "nvmlDeviceGetComputeRunningProcesses_v2", "nvmlDeviceGetComputeRunningProcesses"))
+
     def process_memory(self):
         """Returns the bytes of video memory used by each process, or nothing if it can't be read.
 
@@ -198,6 +204,10 @@ class Nvml:
         """Returns the speed of each fan of the GPUs in revolutions per minute, or None for a fan that can't be
         read."""
         return [speed for device in self.devices for speed in device.fan_speeds()]
+
+    def reports_memory(self):
+        """Returns True if the driver can tell how much video memory each process uses on every GPU."""
+        return bool(self.devices) and all(device.reports_memory() for device in self.devices)
 
     def processes(self):
         """Returns the percentage of the GPU, of the encoder and of the decoder used by each process, and the bytes
