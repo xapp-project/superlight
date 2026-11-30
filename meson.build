@@ -29,6 +29,7 @@ install_data(
   'superlight/common_graphs.py',
   'superlight/common_proc.py',
   'superlight/common_process.py',
+  'superlight/common_windows.py',
   'superlight/page_apps.py',
   'superlight/page_battery.py',
   'superlight/page_processes.py',
@@ -55,6 +56,13 @@ install_data(
   'superlight/chunks/temp_files.py',
   'superlight/chunks/trash.py',
   install_dir: join_paths(python_module_dir, 'chunks'),
+)
+
+install_data(
+  'superlight/window_providers/__init__.py',
+  'superlight/window_providers/base.py',
+  'superlight/window_providers/x11.py',
+  install_dir: join_paths(python_module_dir, 'window_providers'),
 )
 
 configure_file(

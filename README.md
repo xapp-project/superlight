@@ -77,6 +77,7 @@ The dependencies are listed below (using debian pkg names, names may be differen
 gir1.2-flatpak-1.0 (to list what is installed with Flatpak, optional)
 gir1.2-gtk-3.0
 gir1.2-upowerglib-1.0
+gir1.2-wnck-3.0 (to list windows on X11, optional)
 gir1.2-xapp-1.0
 python3-cairo
 python3-gi
