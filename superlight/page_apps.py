@@ -10,7 +10,7 @@ from gi.repository import Gio, GLib, GObject, Gtk, Pango
 from superlight import MARGIN, _, format_value
 from superlight.common_proc import process_stat
 from superlight.common_process import ProcessTable
-from superlight.common_windows import close_window, group_windows, read_windows_async
+from superlight.common_windows import catalog, close_window, group_windows, read_windows_async
 
 
 # The columns, as (key used in the settings, title, column number in the store, kind of value, shown by default)
@@ -245,7 +245,15 @@ class AppsPage(ProcessTable, Gtk.Box):
         self.update(group_windows(processes, self.windows, self.user))
 
     def window_icon(self, window, members):
-        """Returns the icon of a window, from its class or instance, or from the program that owns it."""
+        """Returns the icon of a window, from its application, its class or instance, or from the program that
+        owns it."""
+        app = catalog().from_window(window, members)
+        icon = app.icon if app is not None else None
+        # A theme icon can have a name that this theme doesn't have, like a desktop entry of another desktop
+        if isinstance(icon, Gio.ThemedIcon) and not any(self.icon_theme.has_icon(name) for name in icon.get_names()):
+            icon = None
+        if icon is not None:
+            return icon
         names = [window.wm_class, window.instance]
         if members:
             names.extend((members[0].name, members[0].executable))

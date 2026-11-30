@@ -56,7 +56,7 @@ GENERIC_PROGRAMS = {"env", "sh", "bash", "dash", "zsh", "fish", "python", "pytho
 UNIT = re.compile(r"^app-(?P<stem>.+?)(?:@[^.]*\.service|-\d+\.(?:scope|service))$")
 
 Window = namedtuple("Window", ("id", "title", "wm_class", "instance", "pid"))
-DesktopApp = namedtuple("DesktopApp", ("id", "name"))
+DesktopApp = namedtuple("DesktopApp", ("id", "name", "icon"))
 
 
 def is_available():
@@ -168,7 +168,7 @@ class Catalog:
             identifier = os.path.basename(info.get_id() or "").removesuffix(".desktop")
             if not identifier or not info.should_show():
                 continue
-            app = DesktopApp(identifier, info.get_display_name() or identifier)
+            app = DesktopApp(identifier, info.get_display_name() or identifier, info.get_icon())
             self.by_id[identifier.lower()] = app
             for key in (info.get_startup_wm_class(), identifier):
                 if key:
