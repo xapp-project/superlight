@@ -230,6 +230,18 @@ class ProcessScanner:
 class ProcessTable:
     """Shared by the Processes and Apps pages. PREFIX is different for each page."""
 
+    # The kinds of columns that hold numbers, which are sorted from largest to smallest on the first click
+    NUMERIC_KINDS = {"number", "percent", "size", "duration", "rate", "total", "gpu", "time", "priority"}
+
+    def on_column_clicked(self, column):
+        """Sorts a numeric column from largest to smallest the first time it is clicked."""
+        column_id = column.get_sort_column_id()
+        if column_id != self.last_sort_column:
+            kind = next((kind for key, _title, number, kind, _default in self.COLUMNS if number == column_id), "text")
+            if kind in self.NUMERIC_KINDS:
+                self.sorted_store.set_sort_column_id(column_id, Gtk.SortType.DESCENDING)
+        self.last_sort_column = column_id
+
     def set_column_order(self, order):
         previous = None
         for key in order:

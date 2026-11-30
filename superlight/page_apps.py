@@ -1,7 +1,6 @@
 import os
 import re
 import signal
-from collections import namedtuple
 
 import gi
 
@@ -11,6 +10,7 @@ from gi.repository import Gio, GLib, GObject, Gtk, Pango
 from superlight import MARGIN, _, format_value
 from superlight.common_proc import process_stat
 from superlight.common_process import ProcessTable
+from superlight.common_windows import close_window, group_windows, read_windows_async
 
 
 # The columns, as (key used in the settings, title, column number in the store, kind of value, shown by default)
@@ -37,12 +37,8 @@ DEFAULT_VISIBLE = tuple(column[0] for column in COLUMNS if column[4])
 STORE_COLUMNS = {column[0]: column[2] for column in COLUMNS}
 IO_KEYS = ("disk-read", "disk-write", "disk-read-total", "disk-write-total")
 GPU_KEYS = ("gpu", "video-memory", "video-encoder", "video-decoder")
-# Programs that only start other programs. Their name tells nothing about which application a process belongs to
-GENERIC_PROGRAMS = {"env", "sh", "bash", "dash", "zsh", "fish", "python", "python3", "perl", "ruby", "node", "java",
-                    "flatpak", "snap", "gtk-launch", "gio", "xdg-open", "sudo", "pkexec", "wine", "electron"}
-# The names of systemd units for applications: app-<launcher>-<id>-<number>.scope, or for an application that
-# starts at login: app-<id>@autostart.service
-UNIT = re.compile(r"^app-(?P<stem>.+?)(?:@[^.]*\.service|-\d+\.(?:scope|service))$")
+# The number of windows in the name of an application, as in "(2) Chrome"
+WINDOW_COUNT = re.compile(r"^\(\d+\) ")
 # The actions, as (signal, menu entry, question, warning, button of the question, title of the error). The question
 # is None for actions that don't ask first.
 ACTIONS = {"end": (signal.SIGTERM, _("End Application"), _('End "%s"?'),
@@ -54,92 +50,6 @@ ACTIONS = {"end": (signal.SIGTERM, _("End Application"), _('End "%s"?'),
            "stop": (signal.SIGSTOP, _("Stop Application"), None, None, None, _("Could not stop the application")),
            "continue": (signal.SIGCONT, _("Continue Application"), None, None, None,
                         _("Could not continue the application"))}
-
-App = namedtuple("App", ("id", "name", "icon"))
-
-
-class Catalog:
-    """The installed applications. It finds which application a process or a systemd unit belongs to."""
-
-    def __init__(self):
-        self.by_id = {}
-        self.by_program = {}
-        self.units = {}
-        for info in Gio.AppInfo.get_all():
-            identifier = (info.get_id() or "").removesuffix(".desktop")
-            if not identifier or not info.should_show():
-                continue
-            app = App(identifier, info.get_display_name(), info.get_icon())
-            self.by_id[identifier.lower()] = app
-            executable = info.get_executable()
-            program = os.path.basename(executable).lower() if executable else ""
-            if program and program not in GENERIC_PROGRAMS:
-                self.by_program.setdefault(program, app)
-
-    def from_unit(self, unit):
-        """Returns the application that was started in this systemd unit, or None."""
-        if unit not in self.units:
-            app = None
-            match = UNIT.match(re.sub(r"\\x([0-9a-f]{2})", lambda m: chr(int(m.group(1), 16)), unit))
-            if match:
-                stem = match.group("stem").lower()
-                app = self.by_id.get(stem)
-                if app is None:   # the unit name can have a launcher name before the id
-                    app = next((app for identifier, app in self.by_id.items() if stem.endswith("-" + identifier)), None)
-            self.units[unit] = app
-        return self.units[unit]
-
-    def from_process(self, process):
-        """Returns the application that this process is the program of, or None."""
-        command = process.command.split(" ", 1)[0] if process.command else ""
-        for program in (os.path.basename(command), process.executable, process.name):
-            app = self.by_program.get(program.lower())
-            if app is not None:
-                return app
-        return None
-
-
-def group_apps(processes, user, catalog):
-    """Returns the running applications of a user, with their processes, as {id: (app, [process, ..])}.
-
-    A process belongs to an application if it runs in the unit of the application, if it is the program of the
-    application, or if its parent process belongs to the application. A process of another user, like an
-    application that asked for administrator rights, only counts if it was started from a process of the user, and
-    is never matched by its program."""
-    by_pid = {process.pid: process for process in processes}
-    known = {}
-
-    def started_by_user(process):
-        seen = set()
-        while process is not None and process.key not in seen:
-            if process.user == user:
-                return True
-            seen.add(process.key)
-            process = by_pid.get(process.parent)
-        return False
-
-    def app_of(process):
-        if process.key in known:
-            return known[process.key]
-        known[process.key] = None   # stops the search from going around in circles
-        if process.user != user and not started_by_user(process):
-            return None
-        app = catalog.from_unit(process.unit) if process.unit else None
-        if process.user == user:
-            app = app or catalog.from_process(process)
-        if app is None:
-            parent = by_pid.get(process.parent)
-            if parent is not None and parent is not process:
-                app = app_of(parent)
-        known[process.key] = app
-        return app
-
-    groups = {}
-    for process in processes:
-        app = app_of(process)
-        if app is not None:
-            groups.setdefault(app.id, (app, []))[1].append(process)
-    return groups
 
 
 def total(values):
@@ -159,24 +69,32 @@ class AppsPage(ProcessTable, Gtk.Box):
     ACTIONS = ACTIONS
     STOP_TOOLTIP = _("Pauses the application")
 
-    def __init__(self, window, settings, scanner, catalog):
+    def __init__(self, window, settings, scanner):
         super().__init__(orientation=Gtk.Orientation.VERTICAL, spacing=0, border_width=MARGIN)
         self.window = window
         self.settings = settings
         self.scanner = scanner
-        self.catalog = catalog
         self.user = GLib.get_user_name()
-        self.members = {}   # the processes of each application, as (pid, start)
-        self.signaled = set()   # the applications that were asked to end or were killed, and are still running
+        self.windows = []   # the windows that Cinnamon reported in the last scan
+        self.reading = False
+        self.icon_theme = Gtk.IconTheme.get_default()
+        self.members = {}   # the processes of each row, as (pid, start)
+        self.counts = {}    # the number of processes of each row, and how many are stopped
+        self.window_ids = {}   # the Cinnamon window of each row
+        self.iters = {}     # the row of each application or window in the store
+        self.parents = {}   # the application of each row, or None for an application
+        self.group_children = {}   # the windows of each application
+        self.signaled = set()   # the rows that were asked to end or were killed, and are still running
         self.search_text = ""
         # id, icon, name, number of processes, CPU, memory, disk read, disk write, GPU, swap, CPU time, disk read
         # total, disk write total, video memory, video encoder, video decoder, start time, number of stopped processes
-        self.store = Gtk.ListStore(str, Gio.Icon, str, int, float, GObject.TYPE_UINT64, float, float, float,
+        self.store = Gtk.TreeStore(str, Gio.Icon, str, int, float, GObject.TYPE_INT64, float, float, float,
                                    GObject.TYPE_INT64, float, GObject.TYPE_INT64, GObject.TYPE_INT64,
-                                   GObject.TYPE_INT64, float, float, GObject.TYPE_UINT64, int)
+                                   GObject.TYPE_INT64, float, float, GObject.TYPE_INT64, int)
         self.filter = self.store.filter_new()
         self.filter.set_visible_func(self.matches_search)
         self.sorted_store = Gtk.TreeModelSort(model=self.filter)
+        self.sorted_store.set_sort_func(STORE_COLUMNS["name"], self.sort_name)
         view = Gtk.TreeView(model=self.sorted_store, headers_visible=True)
         view.set_enable_search(False)
         view.connect("button-press-event", self.on_view_pressed)
@@ -200,9 +118,11 @@ class AppsPage(ProcessTable, Gtk.Box):
             column.set_expand(key == "name")
             column.key = key
             column.get_button().connect("button-press-event", self.on_header_pressed)
+            column.connect_after("clicked", self.on_column_clicked)
             self.columns[key] = column
             view.append_column(column)
         self.view = view
+        view.set_expander_column(self.columns["name"])
         self.restore_columns()
         view.connect("columns-changed", self.on_columns_changed)
         sort_column = self.settings.get_string("apps-sort-column")
@@ -210,6 +130,7 @@ class AppsPage(ProcessTable, Gtk.Box):
             STORE_COLUMNS.get(sort_column, STORE_COLUMNS["memory"]),
             Gtk.SortType.ASCENDING if self.settings.get_boolean("apps-sort-order-ascending") else Gtk.SortType.DESCENDING)
         self.sorted_store.connect("sort-column-changed", self.on_sort_changed)
+        self.last_sort_column = self.sorted_store.get_sort_column_id()[0]
         self.selection = view.get_selection()
         self.selection.connect("changed", self.on_selected)
         scroll = Gtk.ScrolledWindow()
@@ -241,12 +162,12 @@ class AppsPage(ProcessTable, Gtk.Box):
         bar.pack_end(split, False, False, 0)
         self.pack_start(bar, False, False, 0)
 
-    @staticmethod
-    def is_paused(model, iterator):
-        return model.get_value(iterator, 17) == model.get_value(iterator, 3)   # all its processes are stopped
+    def is_paused(self, model, iterator):
+        count, stopped = self.counts.get(model.get_value(iterator, 0), (0, 0))
+        return count > 0 and stopped == count   # all its processes are stopped
 
     def is_active(self, model, iterator):
-        """Returns True if the application is running normally: not paused, and not asked to end."""
+        """Returns True if the window is running normally: not paused, and not asked to end."""
         return not self.is_paused(model, iterator) and model.get_value(iterator, 0) not in self.signaled
 
     def style_icon(self, _column, renderer, model, iterator, _data=None):
@@ -254,19 +175,42 @@ class AppsPage(ProcessTable, Gtk.Box):
 
     def format_cell(self, _column, renderer, model, iterator, data):
         number, kind = data
-        # Paused: gray and italic. Asked to end and still running: crossed out
+        value = model.get_value(iterator, number)
+        # Paused: gray and italic. Asked to end and still running: crossed out. Applications: bold
         renderer.set_property("sensitive", self.is_active(model, iterator))
         renderer.set_property("style", Pango.Style.ITALIC if self.is_paused(model, iterator) else Pango.Style.NORMAL)
         renderer.set_property("strikethrough", model.get_value(iterator, 0) in self.signaled)
-        renderer.set_property("text", format_value(kind, model.get_value(iterator, number)))
+        renderer.set_property("weight", Pango.Weight.NORMAL)
+        # A negative value means that the resources of this window can't be told apart from another one's
+        renderer.set_property("text", "" if kind != "text" and value < 0 else format_value(kind, value))
+
+    def sort_name(self, model, first, second, _data=None):
+        """Sorts by the application name, without counting the number of windows as part of it."""
+        first_name = WINDOW_COUNT.sub("", model[first][2])
+        second_name = WINDOW_COUNT.sub("", model[second][2])
+        return GLib.utf8_collate(first_name, second_name) or GLib.utf8_collate(model[first][2], model[second][2])
 
     def matches_search(self, model, iterator, _data=None):
-        """Returns True if the application matches the search text (or if nothing is searched)."""
-        return not self.search_text or self.search_text in model[iterator][2].casefold()
+        """Returns True if the row or one of its windows matches the search text (or if nothing is searched)."""
+        if not self.search_text:
+            return True
+        if self.search_text in model[iterator][2].casefold():
+            return True
+        parent = model.iter_parent(iterator)
+        if parent is not None and self.search_text in model[parent][2].casefold():
+            return True
+        child = model.iter_children(iterator)
+        while child is not None:
+            if self.search_text in model[child][2].casefold():
+                return True
+            child = model.iter_next(child)
+        return False
 
     def on_search_changed(self, entry):
         self.search_text = entry.get_text().strip().casefold()
         self.filter.refilter()
+        if self.search_text:
+            self.view.expand_all()
 
     def on_selected(self, selection):
         selected = selection.get_selected()[1] is not None
@@ -274,8 +218,8 @@ class AppsPage(ProcessTable, Gtk.Box):
         self.more_button.set_sensitive(selected)
 
     def features(self):
-        """Returns what the scan has to read: the unit and the command line (to find the application of each
-        process), and what the visible columns need."""
+        """Returns what the scan has to read: the unit and command line to find the application of each process,
+        and what the visible columns need."""
         wanted = {"unit", "command"}
         if self.columns["swap"].get_visible():
             wanted.add("swap")
@@ -286,18 +230,37 @@ class AppsPage(ProcessTable, Gtk.Box):
         return wanted
 
     def refresh(self):
+        """Reads the windows of Cinnamon, then the processes of each one."""
+        if self.reading:
+            return
+        self.reading = True
+        read_windows_async(self.on_windows)
+
+    def on_windows(self, windows):
+        self.windows = windows
         self.scanner.request(self.features(), self.on_scanned)
 
     def on_scanned(self, processes):
-        self.update(group_apps(processes, self.user, self.catalog))
+        self.reading = False
+        self.update(group_windows(processes, self.windows, self.user))
 
-    def update(self, groups):
-        """Updates the rows of the list in place, so that the selection stays."""
-        rows = {}
-        self.members = {}
-        for identifier, (app, members) in groups.items():
-            rows[identifier] = (
-                identifier, app.icon or Gio.ThemedIcon.new("application-x-executable"), app.name, len(members),
+    def window_icon(self, window, members):
+        """Returns the icon of a window, from its class or instance, or from the program that owns it."""
+        names = [window.wm_class, window.instance]
+        if members:
+            names.extend((members[0].name, members[0].executable))
+        for name in names:
+            if name and self.icon_theme.has_icon(name.lower()):
+                return Gio.ThemedIcon.new(name.lower())
+        return Gio.ThemedIcon.new("application-x-executable")
+
+    @staticmethod
+    def row_values(identifier, icon, name, members):
+        """Returns the values of a row. A negative value means that it is not known for this row."""
+        if not members:
+            return (identifier, icon, name, -1, -1.0, -1, -1.0, -1.0, -1.0, -1, -1.0, -1, -1, -1, -1.0, -1.0,
+                    -1, -1)
+        return (identifier, icon, name, len(members),
                 sum(process.cpu for process in members), sum(process.memory for process in members),
                 total(process.disk_read for process in members), total(process.disk_write for process in members),
                 min(100.0, total(process.gpu for process in members)), sum(process.swap for process in members),
@@ -308,24 +271,83 @@ class AppsPage(ProcessTable, Gtk.Box):
                 min(100.0, total(process.video_decoder for process in members)),
                 min(process.started for process in members),
                 sum(1 for process in members if process.state in ("T", "t")))
+
+    def update(self, groups):
+        """Updates the rows of the tree in place, so that the selection and expanded applications stay."""
+        rows = {}
+        parents = {}
+        group_children = {}
+        self.members = {}
+        self.counts = {}
+        self.window_ids = {}
+        for identifier, (name, members, windows) in groups.items():
+            if len(windows) == 1:
+                # A single window is just an item, not a group with one child
+                window, window_members = windows[0]
+                rows[identifier] = self.row_values(identifier, self.window_icon(window, members), name, members)
+                parents[identifier] = None
+                group_children[identifier] = []
+                self.members[identifier] = [(process.pid, process.start) for process in members]
+                self.counts[identifier] = (len(members), sum(1 for process in members if process.state in ("T", "t")))
+                self.window_ids[identifier] = window.id
+                continue
+            # Windows that share the same process share its resources, and these can't be separated. For those
+            # windows the columns stay empty instead of showing the whole application repeated.
+            shares = {}
+            for _window, window_members in windows:
+                root = window_members[0].key if window_members else None
+                shares[root] = shares.get(root, 0) + 1
+            children = []
+            for window, window_members in windows:
+                key = "window:%s" % window.id
+                root = window_members[0].key if window_members else None
+                unknown = root is None or shares[root] > 1
+                rows[key] = self.row_values(key, self.window_icon(window, window_members),
+                                            window.title or window.wm_class or window.instance,
+                                            [] if unknown else window_members)
+                parents[key] = identifier
+                children.append(key)
+                self.members[key] = [(process.pid, process.start) for process in window_members]
+                self.counts[key] = (len(window_members), sum(1 for process in window_members
+                                                             if process.state in ("T", "t")))
+                self.window_ids[key] = window.id
+            rows[identifier] = self.row_values(identifier, self.window_icon(windows[0][0], members),
+                                                "(%d) %s" % (len(windows), name), members)
+            parents[identifier] = None
+            group_children[identifier] = children
             self.members[identifier] = [(process.pid, process.start) for process in members]
-        self.signaled &= set(rows)   # forget the applications that are gone
-        for row in [row for row in self.store if row[0] not in rows]:
-            self.store.remove(row.iter)
-        shown = set()
-        for row in self.store:
-            shown.add(row[0])
-            self.store.set(row.iter, list(range(18)), rows[row[0]])
-        for identifier, values in rows.items():
-            if identifier not in shown:
-                self.store.append(values)
+            self.counts[identifier] = (len(members), sum(1 for process in members if process.state in ("T", "t")))
+
+        old_children = self.group_children
+        self.group_children = group_children
+        self.signaled &= set(rows)   # forget the rows that are gone
+
+        def forget(key):
+            for child in old_children.get(key, ()):
+                forget(child)
+            self.iters.pop(key, None)
+            self.parents.pop(key, None)
+
+        # Remove the rows that are gone, or that moved to another application
+        for key in [key for key in self.iters if key not in rows or self.parents[key] != parents[key]]:
+            if key in self.iters:
+                self.store.remove(self.iters[key])
+                forget(key)
+        for key, iterator in self.iters.items():
+            self.store.set(iterator, list(range(18)), rows[key])
+        # Add the applications before their windows
+        for key in sorted((key for key in rows if key not in self.iters),
+                          key=lambda key: 0 if parents[key] is None else 1):
+            parent_iterator = self.iters.get(parents[key])
+            self.iters[key] = self.store.append(parent_iterator, rows[key])
+            self.parents[key] = parents[key] if parent_iterator is not None else None
 
     def update_actions(self, items):
-        """Enables the actions that make sense: a running application can be stopped, a stopped one can continue."""
+        """Enables the actions that make sense: a running window can be stopped, a stopped one can continue."""
         model, iterator = self.selection.get_selected()
         if iterator is None:
             return
-        stopped, count = model[iterator][17], model[iterator][3]
+        count, stopped = self.counts.get(model[iterator][0], (0, 0))
         for action, item in items.items():
             if action == "continue":
                 item.set_sensitive(stopped > 0)
@@ -333,12 +355,20 @@ class AppsPage(ProcessTable, Gtk.Box):
                 item.set_sensitive(stopped < count)
 
     def signal_selected(self, action):
-        """Applies an action to all the processes of the selected application. Asks first if work could be lost."""
+        """Applies an action to the selected window, or to all its processes if an application is selected."""
         model, iterator = self.selection.get_selected()
         if iterator is None:
             return
         _signal, _title, question, warning, button, _error = ACTIONS[action]
         key = model[iterator][0]
+        if action == "end" and model.iter_parent(iterator) is not None:
+            self.confirm_close(key, model[iterator][2])
+            return
+        if action == "kill" and model.iter_parent(iterator) is not None:
+            shared = self.shared_group(key)
+            if shared is not None:
+                self.confirm_kill_all(*shared)
+                return
         if question is None:
             self.send_signal(action, list(self.members.get(key, ())), key)
             return
@@ -354,13 +384,65 @@ class AppsPage(ProcessTable, Gtk.Box):
         confirmation.connect("response", self.on_signal_response, action, list(self.members.get(key, ())), key)
         confirmation.present()
 
+    def confirm_close(self, key, title):
+        """Asks before closing a single window, without touching the other windows of its application."""
+        _signal, _title, question, _warning, button, _error = ACTIONS["end"]
+        confirmation = Gtk.MessageDialog(transient_for=self.window, modal=True,
+                                         message_type=Gtk.MessageType.QUESTION, buttons=Gtk.ButtonsType.NONE,
+                                         text=question % title)
+        confirmation.add_button(_("Cancel"), Gtk.ResponseType.CANCEL)
+        confirm = confirmation.add_button(button, Gtk.ResponseType.ACCEPT)
+        confirm.get_style_context().add_class("destructive-action")
+        confirmation.set_default_response(Gtk.ResponseType.ACCEPT)
+        confirmation.get_widget_for_response(Gtk.ResponseType.ACCEPT).grab_focus()
+        confirmation.connect("response", self.on_close_response, key)
+        confirmation.present()
+
+    def on_close_response(self, dialog, response, key):
+        dialog.destroy()
+        if response == Gtk.ResponseType.ACCEPT:
+            close_window(self.window_ids.get(key, -1))
+            self.refresh()
+
+    def shared_group(self, key):
+        """Returns the application of a window when all its windows use the same processes, and how many there are."""
+        group = self.parents.get(key)
+        if group is None:
+            return None
+        children = self.group_children.get(group, ())
+        members = set(self.members.get(key, ()))
+        if len(children) < 2 or not members:
+            return None
+        if not all(set(self.members.get(child, ())) == members for child in children):
+            return None
+        return group, len(children)
+
+    def confirm_kill_all(self, group, count):
+        """Asks before killing the processes that all the windows of an application share."""
+        iterator = self.iters.get(group)
+        if iterator is None:
+            return
+        group_name = WINDOW_COUNT.sub("", self.store[iterator][2])
+        confirmation = Gtk.MessageDialog(transient_for=self.window, modal=True,
+                                         message_type=Gtk.MessageType.QUESTION, buttons=Gtk.ButtonsType.NONE,
+                                         text=_('Kill "%s"?') % group_name)
+        confirmation.format_secondary_text(
+            _("All %d windows of this application will be closed immediately. Unsaved work may be lost.") % count)
+        confirmation.add_button(_("Cancel"), Gtk.ResponseType.CANCEL)
+        confirm = confirmation.add_button(ACTIONS["kill"][4], Gtk.ResponseType.ACCEPT)
+        confirm.get_style_context().add_class("destructive-action")
+        confirmation.set_default_response(Gtk.ResponseType.ACCEPT)
+        confirmation.get_widget_for_response(Gtk.ResponseType.ACCEPT).grab_focus()
+        confirmation.connect("response", self.on_signal_response, "kill", list(self.members.get(group, ())), group)
+        confirmation.present()
+
     def on_signal_response(self, dialog, response, action, members, key):
         dialog.destroy()
         if response == Gtk.ResponseType.ACCEPT:
             self.send_signal(action, members, key)
 
     def send_signal(self, action, members, key):
-        """Sends the signal of an action to each process of an application."""
+        """Sends the signal of an action to each process of a window."""
         failure = None
         sent = False
         for pid, start in members:
@@ -380,6 +462,7 @@ class AppsPage(ProcessTable, Gtk.Box):
                     os.close(descriptor)
         if sent and action in ("end", "kill"):
             self.signaled.add(key)
+            self.signaled.update(self.group_children.get(key, ()))
             self.view.queue_draw()
         if failure is not None:
             error_dialog = Gtk.MessageDialog(transient_for=self.window, modal=True,

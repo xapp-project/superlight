@@ -133,6 +133,7 @@ class ProcessesPage(ProcessTable, Gtk.Box):
             column.set_expand(key in ("name", "command", "unit"))
             column.key = key
             column.get_button().connect("button-press-event", self.on_header_pressed)
+            column.connect_after("clicked", self.on_column_clicked)
             self.columns[key] = column
             view.append_column(column)
         self.view = view
@@ -144,6 +145,7 @@ class ProcessesPage(ProcessTable, Gtk.Box):
             STORE_COLUMNS.get(sort_column, STORE_COLUMNS["memory"]),
             Gtk.SortType.ASCENDING if self.settings.get_boolean("processes-sort-order-ascending") else Gtk.SortType.DESCENDING)
         self.sorted_store.connect("sort-column-changed", self.on_sort_changed)
+        self.last_sort_column = self.sorted_store.get_sort_column_id()[0]
         self.process_selection = view.get_selection()
         self.process_selection.set_mode(Gtk.SelectionMode.SINGLE)
         self.process_selection.connect("changed", self.process_selected)

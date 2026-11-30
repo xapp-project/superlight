@@ -6,11 +6,12 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: linuxmint\n"
-"Report-Msgid-Bugs-To: FULL NAME <EMAIL@ADDRESS>\n"
-"POT-Creation-Date: 2026-10-26 13:29+0000\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-30 12:55-0300\n"
 "PO-Revision-Date: 2026-11-23 20:15+0000\n"
 "Last-Translator: Jung-Kyu Park <bagjunggyu@gmail.com>\n"
 "Language-Team: Korean <ko@li.org>\n"
+"Language: ko\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -18,30 +19,30 @@ msgstr ""
 "X-Launchpad-Export-Date: 2026-11-24 12:02+0000\n"
 "X-Generator: Launchpad (build 012091084314157d19ae714f55ef4c582ff0feb5)\n"
 
-#: data/org.x.superlight.desktop.in:2 superlight/application.py:22
+#: data/org.x.superlight.desktop.in:3 superlight/application.py:23
 #: superlight/application.py:35 superlight/application.py:164
 #: superlight/application.py:174
 msgid "System Monitor"
 msgstr "시스템 모니터"
 
-#: data/org.x.superlight.desktop.in:3
+#: data/org.x.superlight.desktop.in:4
 msgid "Monitor system resources and processes"
 msgstr "시스템 자원 및 프로세스를 모니터링합니다"
 
-#: data/org.x.superlight.desktop.in:9
+#: data/org.x.superlight.desktop.in:10
 msgid "system;monitor;resources;processes;cpu;memory;task manager;"
 msgstr "시스템;모니터;자원;프로세스;cpu;메모리;task manager;"
 
-#: data/org.x.superlight.desktop.in:15 superlight/application.py:47
+#: data/org.x.superlight.desktop.in:16 superlight/application.py:47
 msgid "Resources"
 msgstr "자원"
 
-#: data/org.x.superlight.desktop.in:19 superlight/application.py:51
+#: data/org.x.superlight.desktop.in:20 superlight/application.py:51
 #: superlight/page_apps.py:18
 msgid "Processes"
 msgstr "프로세스"
 
-#: data/org.x.superlight.desktop.in:23 superlight/application.py:52
+#: data/org.x.superlight.desktop.in:24 superlight/application.py:52
 msgid "Storage"
 msgstr "저장 장치"
 
@@ -101,7 +102,7 @@ msgstr "팬 %d"
 msgid "%d RPM"
 msgstr "%d RPM"
 
-#: superlight/common_process.py:268
+#: superlight/common_process.py:280
 msgid "Use Default"
 msgstr "기본값 사용"
 
@@ -248,70 +249,82 @@ msgstr "비디오 인코더"
 msgid "Video Decoder"
 msgstr "비디오 디코더"
 
-#: superlight/page_apps.py:48 superlight/page_apps.py:49
-#: superlight/page_apps.py:216
+#: superlight/page_apps.py:44 superlight/page_apps.py:45
+#: superlight/page_apps.py:150
 msgid "End Application"
 msgstr "애플리케이션 끝내기"
 
-#: superlight/page_apps.py:48 superlight/page_processes.py:50
+#: superlight/page_apps.py:44 superlight/page_processes.py:50
 #, python-format
 msgid "End \"%s\"?"
 msgstr "\"%s\" 끝낼까요?"
 
-#: superlight/page_apps.py:49
+#: superlight/page_apps.py:45
 msgid "All its processes will be asked to quit. They may lose unsaved work."
-msgstr "모든 관련 프로세스에 종료를 요청합니다. 저장하지 않은 작업은 잃을 수 있습니다."
+msgstr ""
+"모든 관련 프로세스에 종료를 요청합니다. 저장하지 않은 작업은 잃을 수 있습니"
+"다."
 
-#: superlight/page_apps.py:50
+#: superlight/page_apps.py:46
 msgid "Could not end the application"
 msgstr "애플리케이션을 끝낼 수 없습니다"
 
-#: superlight/page_apps.py:51 superlight/page_apps.py:52
+#: superlight/page_apps.py:47 superlight/page_apps.py:48
 msgid "Kill Application"
 msgstr "애플리케이션 강제 종료"
 
-#: superlight/page_apps.py:51 superlight/page_processes.py:53
+#: superlight/page_apps.py:47 superlight/page_apps.py:428
+#: superlight/page_processes.py:53
 #, python-format
 msgid "Kill \"%s\"?"
 msgstr "\"%s\" 강제 종료할까요?"
 
-#: superlight/page_apps.py:52
+#: superlight/page_apps.py:48
 msgid "All its processes will stop immediately. Unsaved work may be lost."
-msgstr "모든 프로세스를 바로 멈출 겁니다. 저장하지 않은 작업은 잃을 수 있습니다."
+msgstr ""
+"모든 프로세스를 바로 멈출 겁니다. 저장하지 않은 작업은 잃을 수 있습니다."
 
-#: superlight/page_apps.py:53
+#: superlight/page_apps.py:49
 msgid "Could not kill the application"
 msgstr "애플리케이션 강제 종료를 할 수 없습니다"
 
-#: superlight/page_apps.py:54
+#: superlight/page_apps.py:50
 msgid "Stop Application"
 msgstr "애플리케이션 중지"
 
-#: superlight/page_apps.py:54
+#: superlight/page_apps.py:50
 msgid "Could not stop the application"
 msgstr "애플리케이션을 멈출 수 없습니다"
 
-#: superlight/page_apps.py:55
+#: superlight/page_apps.py:51
 msgid "Continue Application"
 msgstr "애플리케이션 계속 실행"
 
-#: superlight/page_apps.py:56
+#: superlight/page_apps.py:52
 msgid "Could not continue the application"
 msgstr "애플리케이션을 계속 실행할 수 없습니다"
 
-#: superlight/page_apps.py:147
+#: superlight/page_apps.py:70
 msgid "Pauses the application"
 msgstr "애플리케이션 일시 정지"
 
-#: superlight/page_apps.py:210 superlight/page_processes.py:157
+#: superlight/page_apps.py:144 superlight/page_processes.py:159
 msgid "Search"
 msgstr "검색"
 
-#: superlight/page_apps.py:336 superlight/page_processes.py:350
+#: superlight/page_apps.py:379 superlight/page_apps.py:393
+#: superlight/page_apps.py:431 superlight/page_processes.py:352
 #: superlight/page_storage.py:366 superlight/view_folders.py:349
 #: superlight/view_folders.py:372
 msgid "Cancel"
 msgstr "취소"
+
+#: superlight/page_apps.py:430
+#, python-format
+msgid ""
+"All %d windows of this application will be closed immediately. Unsaved work "
+"may be lost."
+msgstr ""
 
 #: superlight/page_battery.py:18
 msgid "Uninterruptible Power Supply"
@@ -580,7 +593,7 @@ msgid "Shared Memory"
 msgstr "공유 메모리"
 
 #: superlight/page_processes.py:50 superlight/page_processes.py:51
-#: superlight/page_processes.py:174
+#: superlight/page_processes.py:176
 msgid "End Process"
 msgstr "프로세스 끝내기"
 
@@ -636,15 +649,15 @@ msgstr "활성 프로세스"
 msgid "Pauses the process"
 msgstr "프로세스 일시 중지"
 
-#: superlight/page_processes.py:169
+#: superlight/page_processes.py:171
 msgid "Process tree"
 msgstr "프로세스 트리"
 
-#: superlight/page_processes.py:170
+#: superlight/page_processes.py:172
 msgid "Show each process under the one that started it"
 msgstr "각 프로세스를 시작한 프로세스 아래에 표시합니다"
 
-#: superlight/page_processes.py:369
+#: superlight/page_processes.py:371
 msgid "The selected process has already exited."
 msgstr "선택하신 프로세스는 이미 종료되었습니다."
 
@@ -739,7 +752,8 @@ msgstr "%s 남음"
 #: superlight/page_storage.py:241
 #, python-format
 msgid "%s are kept by the file system for the system and can't be used."
-msgstr "%s는 파일 시스템이 시스템을 위해 예약해 둔 공간이므로 사용할 수 없습니다."
+msgstr ""
+"%s는 파일 시스템이 시스템을 위해 예약해 둔 공간이므로 사용할 수 없습니다."
 
 #: superlight/page_storage.py:290
 msgid "Measuring…"
@@ -886,7 +900,9 @@ msgstr "캐시를 비울까요?"
 msgid ""
 "%s of temporary files will be deleted. Programs can be slower the first time "
 "they start afterwards."
-msgstr "%s의 임시 파일이 삭제됩니다. 이후 프로그램을 처음 시작할 때 실행 속도가 느려질 수 있습니다."
+msgstr ""
+"%s의 임시 파일이 삭제됩니다. 이후 프로그램을 처음 시작할 때 실행 속도가 느려"
+"질 수 있습니다."
 
 #: superlight/chunks/cache.py:23
 msgid "Clear Cache"

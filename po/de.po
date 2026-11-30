@@ -6,11 +6,12 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: linuxmint\n"
-"Report-Msgid-Bugs-To: FULL NAME <EMAIL@ADDRESS>\n"
-"POT-Creation-Date: 2026-10-26 13:29+0000\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-30 12:55-0300\n"
 "PO-Revision-Date: 2026-10-11 19:50+0000\n"
 "Last-Translator: Luka <Unknown>\n"
 "Language-Team: German <de@li.org>\n"
+"Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -18,30 +19,30 @@ msgstr ""
 "X-Launchpad-Export-Date: 2026-11-24 12:02+0000\n"
 "X-Generator: Launchpad (build 012091084314157d19ae714f55ef4c582ff0feb5)\n"
 
-#: data/org.x.superlight.desktop.in:2 superlight/application.py:22
+#: data/org.x.superlight.desktop.in:3 superlight/application.py:23
 #: superlight/application.py:35 superlight/application.py:164
 #: superlight/application.py:174
 msgid "System Monitor"
 msgstr ""
 
-#: data/org.x.superlight.desktop.in:3
+#: data/org.x.superlight.desktop.in:4
 msgid "Monitor system resources and processes"
 msgstr ""
 
-#: data/org.x.superlight.desktop.in:9
+#: data/org.x.superlight.desktop.in:10
 msgid "system;monitor;resources;processes;cpu;memory;task manager;"
 msgstr ""
 
-#: data/org.x.superlight.desktop.in:15 superlight/application.py:47
+#: data/org.x.superlight.desktop.in:16 superlight/application.py:47
 msgid "Resources"
 msgstr ""
 
-#: data/org.x.superlight.desktop.in:19 superlight/application.py:51
+#: data/org.x.superlight.desktop.in:20 superlight/application.py:51
 #: superlight/page_apps.py:18
 msgid "Processes"
 msgstr ""
 
-#: data/org.x.superlight.desktop.in:23 superlight/application.py:52
+#: data/org.x.superlight.desktop.in:24 superlight/application.py:52
 msgid "Storage"
 msgstr ""
 
@@ -101,7 +102,7 @@ msgstr ""
 msgid "%d RPM"
 msgstr ""
 
-#: superlight/common_process.py:268
+#: superlight/common_process.py:280
 msgid "Use Default"
 msgstr ""
 
@@ -248,74 +249,83 @@ msgstr "Videokodierer"
 msgid "Video Decoder"
 msgstr "Videodekodierer"
 
-#: superlight/page_apps.py:48 superlight/page_apps.py:49
-#: superlight/page_apps.py:216
+#: superlight/page_apps.py:44 superlight/page_apps.py:45
+#: superlight/page_apps.py:150
 msgid "End Application"
 msgstr "Anwendung beenden"
 
-#: superlight/page_apps.py:48 superlight/page_processes.py:50
+#: superlight/page_apps.py:44 superlight/page_processes.py:50
 #, python-format
 msgid "End \"%s\"?"
 msgstr "\"%s\" beenden?"
 
-#: superlight/page_apps.py:49
+#: superlight/page_apps.py:45
 msgid "All its processes will be asked to quit. They may lose unsaved work."
 msgstr ""
 "Alle prozesse werden gefragt zu schließen. Sie werden vielleicht "
 "ungespeicherte Änderungen verlieren."
 
-#: superlight/page_apps.py:50
+#: superlight/page_apps.py:46
 msgid "Could not end the application"
 msgstr "Anwendung konnte nicht beendet werden"
 
-#: superlight/page_apps.py:51 superlight/page_apps.py:52
+#: superlight/page_apps.py:47 superlight/page_apps.py:48
 msgid "Kill Application"
 msgstr "Anwendung töten"
 
-#: superlight/page_apps.py:51 superlight/page_processes.py:53
+#: superlight/page_apps.py:47 superlight/page_apps.py:428
+#: superlight/page_processes.py:53
 #, python-format
 msgid "Kill \"%s\"?"
 msgstr "\"%s\" Töten?"
 
-#: superlight/page_apps.py:52
+#: superlight/page_apps.py:48
 msgid "All its processes will stop immediately. Unsaved work may be lost."
 msgstr ""
 "Alle prozesse werden sofort beendet. Sie werden vielleicht ungespeicherte "
 "Änderungen verlieren."
 
-#: superlight/page_apps.py:53
+#: superlight/page_apps.py:49
 msgid "Could not kill the application"
 msgstr "Anwendung konnte nicht getötet werden"
 
-#: superlight/page_apps.py:54
+#: superlight/page_apps.py:50
 msgid "Stop Application"
 msgstr "Anwendung anhalten"
 
-#: superlight/page_apps.py:54
+#: superlight/page_apps.py:50
 msgid "Could not stop the application"
 msgstr "Anwendung konnte nicht angehalten werden"
 
-#: superlight/page_apps.py:55
+#: superlight/page_apps.py:51
 msgid "Continue Application"
 msgstr "Anwendung weiterführen"
 
-#: superlight/page_apps.py:56
+#: superlight/page_apps.py:52
 msgid "Could not continue the application"
 msgstr "Anwendung konnte nicht weitergeführt werden"
 
-#: superlight/page_apps.py:147
+#: superlight/page_apps.py:70
 msgid "Pauses the application"
 msgstr "Hält die Anwendung an"
 
-#: superlight/page_apps.py:210 superlight/page_processes.py:157
+#: superlight/page_apps.py:144 superlight/page_processes.py:159
 msgid "Search"
 msgstr "Suche"
 
-#: superlight/page_apps.py:336 superlight/page_processes.py:350
+#: superlight/page_apps.py:379 superlight/page_apps.py:393
+#: superlight/page_apps.py:431 superlight/page_processes.py:352
 #: superlight/page_storage.py:366 superlight/view_folders.py:349
 #: superlight/view_folders.py:372
 msgid "Cancel"
 msgstr "Abbrechen"
+
+#: superlight/page_apps.py:430
+#, python-format
+msgid ""
+"All %d windows of this application will be closed immediately. Unsaved work "
+"may be lost."
+msgstr ""
 
 #: superlight/page_battery.py:18
 msgid "Uninterruptible Power Supply"
@@ -586,7 +596,7 @@ msgid "Shared Memory"
 msgstr ""
 
 #: superlight/page_processes.py:50 superlight/page_processes.py:51
-#: superlight/page_processes.py:174
+#: superlight/page_processes.py:176
 msgid "End Process"
 msgstr ""
 
@@ -642,15 +652,15 @@ msgstr ""
 msgid "Pauses the process"
 msgstr ""
 
-#: superlight/page_processes.py:169
+#: superlight/page_processes.py:171
 msgid "Process tree"
 msgstr ""
 
-#: superlight/page_processes.py:170
+#: superlight/page_processes.py:172
 msgid "Show each process under the one that started it"
 msgstr ""
 
-#: superlight/page_processes.py:369
+#: superlight/page_processes.py:371
 msgid "The selected process has already exited."
 msgstr ""
 

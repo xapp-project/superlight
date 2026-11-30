@@ -29,6 +29,7 @@ install_data(
   'superlight/common_graphs.py',
   'superlight/common_proc.py',
   'superlight/common_process.py',
+  'superlight/common_windows.py',
   'superlight/page_apps.py',
   'superlight/page_battery.py',
   'superlight/page_processes.py',
