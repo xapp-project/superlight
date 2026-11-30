@@ -250,8 +250,11 @@ class AppsPage(ProcessTable, Gtk.Box):
         if members:
             names.extend((members[0].name, members[0].executable))
         for name in names:
-            if name and self.icon_theme.has_icon(name.lower()):
-                return Gio.ThemedIcon.new(name.lower())
+            if not name:
+                continue
+            for icon_name in (name, name.lower()):
+                if self.icon_theme.has_icon(icon_name):
+                    return Gio.ThemedIcon.new(icon_name)
         return Gio.ThemedIcon.new("application-x-executable")
 
     @staticmethod
