@@ -11,9 +11,10 @@ from superlight.config import VERSION
 from superlight.common_process import ProcessScanner
 from superlight.page_resources import ResourcesPage
 from superlight.page_battery import BatteryPage, PowerMonitor
-from superlight.page_apps import AppsPage, Catalog, group_apps
+from superlight.page_apps import AppsPage
 from superlight.page_processes import ProcessesPage
 from superlight.page_storage import StoragePage
+from superlight.window_providers import current_provider
 
 PAGES = ("resources", "apps", "processes", "battery", "storage")
 
@@ -29,8 +30,7 @@ class SuperlightWindow(Gtk.ApplicationWindow):
         self.processes = ProcessesPage(self, self.settings, self.scanner)
         self.battery_page = BatteryPage(self.settings)
         self.storage_page = StoragePage(self)
-        self.catalog = Catalog()
-        self.apps_page = AppsPage(self, self.settings, self.scanner, self.catalog)
+        self.apps_page = AppsPage(self, self.settings, self.scanner, current_provider())
 
         header = Gtk.HeaderBar(title=_("System Monitor"), show_close_button=True)
         menu = Gtk.Menu()
@@ -45,9 +45,8 @@ class SuperlightWindow(Gtk.ApplicationWindow):
 
         self.stack = Gtk.Stack(transition_type=Gtk.StackTransitionType.SLIDE_UP_DOWN)
         self.stack.add_titled(self.resources, "resources", _("Resources"))
-        if group_apps(self.scanner.scan_now({"unit", "command"}), GLib.get_user_name(), self.catalog):
-            self.stack.add_titled(self.apps_page, "apps", _("Apps"))
-            self.stack.child_set_property(self.apps_page, "icon-name", "xsi-apps-symbolic")
+        self.stack.add_titled(self.apps_page, "apps", _("Apps"))
+        self.stack.child_set_property(self.apps_page, "icon-name", "xsi-apps-symbolic")
         self.stack.add_titled(self.processes, "processes", _("Processes"))
         self.stack.add_titled(self.storage_page, "storage", _("Storage"))
         self.stack.child_set_property(self.storage_page, "icon-name", "xsi-drive-harddisk-symbolic")

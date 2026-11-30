@@ -30,5 +30,6 @@ Depends:
  xapp-symbolic-icons,
 Recommends:
  gir1.2-flatpak-1.0,
+ gir1.2-wnck-3.0,
 Description: System Monitor for Linux desktops
  Monitor the resources used by the system and the processes running on it.
