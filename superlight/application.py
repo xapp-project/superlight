@@ -110,7 +110,6 @@ class SuperlightWindow(Gtk.ApplicationWindow):
     def stop_timers(self, _window):
         GLib.source_remove(self.sample_timer)
         self.storage_page.stop()
-        self.resources.stop()
 
     def refresh(self):
         self.resources.refresh()
