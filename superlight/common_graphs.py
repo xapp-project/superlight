@@ -25,7 +25,7 @@ TEMPERATURE_SERIES = {"cpu": ("CPU", rgb("#3373D9")),
                       "disk": ("Disk", rgb("#E6801A"))}
 MINIMUM_RATE = 100_000   # smallest maximum of the vertical scale of a RateGraph, in bytes per second
 MINIMUM_SPEED = 1000     # smallest maximum of the vertical scale of a FanGraph, in RPM
-IDLE_RATE = 1000         # RateGraph treats rates below this value (bytes per second) as zero
+IDLE_RATE = 1024         # RateGraph treats rates below this value (bytes per second) as zero
 
 
 def time_to_x(age_seconds, width, span=60):
@@ -40,10 +40,10 @@ def time_to_x(age_seconds, width, span=60):
 
 
 def format_rate(rate):
-    """Returns a rate in bytes per second as text, such as "12 MB/s". Rates under IDLE_RATE give "< 1 kB/s"."""
+    """Returns a rate in bytes per second as text, such as "12 MiB/s". Rates under IDLE_RATE give "< 1 KiB/s"."""
     if rate < IDLE_RATE:
-        return _("< 1 kB/s")
-    # "100.0 kB/s" becomes "100 kB/s"
+        return _("< 1 KiB/s")
+    # "100.0 KiB/s" becomes "100 KiB/s"
     return _("%s/s") % re.sub(r"[.,]0(?=\D|$)", "", format_size(rate))
 
 
