@@ -124,11 +124,16 @@ def group_apps(processes, user, catalog):
         known[process.key] = None   # stops the search from going around in circles
         if process.user != user and not started_by_user(process):
             return None
+        parent = by_pid.get(process.parent)
         app = catalog.from_unit(process.unit) if process.unit else None
+        # Ignore orphaned subprocesses
+        if app is not None and process.unit.endswith(".scope") \
+                and (process.parent == 1 or (parent is not None and parent.name == "systemd" and parent.user == user)) \
+                and (process.user != user or catalog.from_process(process) is None):
+            app = None
         if process.user == user:
             app = app or catalog.from_process(process)
         if app is None:
-            parent = by_pid.get(process.parent)
             if parent is not None and parent is not process:
                 app = app_of(parent)
         known[process.key] = app
