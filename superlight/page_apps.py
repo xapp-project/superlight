@@ -187,11 +187,11 @@ class AppsPage(ProcessTable, Gtk.Box):
         view.connect("button-press-event", self.on_view_pressed)
         self.columns = {}
         for key, title, number, kind, _default in COLUMNS:
-            renderer = Gtk.CellRendererText(ellipsize=Pango.EllipsizeMode.END, width_chars=12)
+            renderer = Gtk.CellRendererText(ellipsize=Pango.EllipsizeMode.END, width_chars=12, xpad=3, ypad=3)
             column = Gtk.TreeViewColumn(title)
             if key == "name":
-                icon_renderer = Gtk.CellRendererPixbuf()
-                icon_renderer.set_property("stock-size", Gtk.IconSize.MENU)
+                icon_renderer = Gtk.CellRendererPixbuf(xpad=3, ypad=3)
+                icon_renderer.set_property("stock-size", Gtk.IconSize.LARGE_TOOLBAR)
                 column.pack_start(icon_renderer, False)
                 column.add_attribute(icon_renderer, "gicon", 1)
                 column.set_cell_data_func(icon_renderer, self.style_icon)
