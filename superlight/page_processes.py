@@ -100,6 +100,7 @@ class ProcessesPage(ProcessTable, Gtk.Box):
         self.show_tree = self.settings.get_boolean("processes-tree")
         self.iters = {}      # the row of each process in the store, by (pid, start)
         self.parents = {}    # the parent of each process in the store, as (pid, start), or None
+        self.last_values = {}   # the values of each row, to update only the ones that changed
         self.expand_when_filled = self.show_tree
         self.view_mode = self.settings.get_string("processes-view")
         self.user = username(os.getuid())
@@ -201,6 +202,7 @@ class ProcessesPage(ProcessTable, Gtk.Box):
         def forget(key):
             self.iters.pop(key, None)
             self.parents.pop(key, None)
+            self.last_values.pop(key, None)
             for child in children.get(key, ()):
                 forget(child)
 
@@ -208,8 +210,13 @@ class ProcessesPage(ProcessTable, Gtk.Box):
             if key in self.iters:
                 store.remove(self.iters[key])
                 forget(key)
+        # Each set() makes the view redraw the row, so only update the rows whose values changed. The icon is left
+        # out: a new Gio.Icon is made for some processes on each scan, even when they look the same.
         for key, iterator in self.iters.items():
-            store.set(iterator, list(range(26)), rows[key])
+            values = rows[key][:6] + rows[key][7:]
+            if self.last_values.get(key) != values:
+                store.set(iterator, list(range(26)), rows[key])
+                self.last_values[key] = values
 
         def depth(key):
             levels = 0
@@ -223,6 +230,7 @@ class ProcessesPage(ProcessTable, Gtk.Box):
             parent_iterator = self.iters.get(desired[key])
             self.iters[key] = store.append(parent_iterator, rows[key])
             self.parents[key] = desired[key] if parent_iterator is not None else None
+            self.last_values[key] = rows[key][:6] + rows[key][7:]
 
     def row_matches(self, row):
         """Returns True if the row is allowed by the selected view (all, mine, active) and by the search text, which
@@ -260,6 +268,7 @@ class ProcessesPage(ProcessTable, Gtk.Box):
         self.process_store.clear()
         self.iters = {}
         self.parents = {}
+        self.last_values = {}
         self.refresh()
         self.expand_when_filled = self.show_tree
 
