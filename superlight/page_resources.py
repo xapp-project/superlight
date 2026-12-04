@@ -63,12 +63,6 @@ class ResourcesPage(Gtk.ScrolledWindow):
             page.pack_start(self.section("fans", _("Fan Speed"), self.fan_graph, legend), False, True, 0)
         self.add(page)
 
-        self.ticks = [(graph, graph.add_tick_callback(graph.animate)) for graph in self.graphs]
-
-    def stop(self):
-        for graph, tick in self.ticks:
-            graph.remove_tick_callback(tick)
-
     def section(self, key, title, graph, legend):
         """Returns an expander with a title, which hides or shows a graph and its legend. The state is saved."""
         label = Gtk.Label(label=title, xalign=0)

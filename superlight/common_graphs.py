@@ -111,11 +111,6 @@ class Graph(Gtk.DrawingArea):
             self.samples.pop(0)
         self.queue_draw()
 
-    def animate(self, _widget, _frame_clock):
-        """Tick callback (Gtk.Widget.add_tick_callback) that redraws on every frame, to scroll smoothly."""
-        self.queue_draw()
-        return True
-
     def axis_maximum(self):
         """Returns the top value of the vertical scale. Subclasses override it."""
         return 100
@@ -205,7 +200,9 @@ class Graph(Gtk.DrawingArea):
             cr.move_to(x - label_width / 2, height + 8)
             PangoCairo.show_layout(cr, label)
 
-        now = GLib.get_monotonic_time()
+        # Anchor the time axis to the newest reading instead of the current time, and only redraw when a reading is
+        # added: the graph scrolls one step per update, instead of moving at every frame between updates.
+        now = self.samples[-1][0] if self.samples else GLib.get_monotonic_time()
         cr.save()
         cr.rectangle(0, 0, width, height)
         cr.clip()
