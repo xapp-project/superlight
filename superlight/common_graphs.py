@@ -515,19 +515,80 @@ def draw_swatch(widget, cr, rgb):
     return False
 
 
-def build_legend(columns, spacing, entries, labels):
-    """Returns a Gtk.FlowBox with a colored line and a label for each (rgb, text) in entries.
+def rounded_rectangle(cr, x, y, width, height, radius):
+    """Adds a rounded rectangle to the current path of cr."""
+    radius = min(radius, width / 2, height / 2)
+    cr.new_sub_path()
+    cr.arc(x + width - radius, y + radius, radius, -3.14159265 / 2, 0)
+    cr.arc(x + width - radius, y + height - radius, radius, 0, 3.14159265 / 2)
+    cr.arc(x + radius, y + height - radius, radius, 3.14159265 / 2, 3.14159265)
+    cr.arc(x + radius, y + radius, radius, 3.14159265, 3 * 3.14159265 / 2)
+    cr.close_path()
+
+
+class UsageBar(Gtk.DrawingArea):
+    """A small vertical bar filled from the bottom in proportion to a fraction, used as a legend marker.
+
+    The bar has a track in a lighter tone of the series color and a fill in the series color.
+    fraction is a value from 0 to 1, or None to show only the track.
+    """
+
+    def __init__(self, rgb):
+        super().__init__()
+        self.rgb = rgb
+        self.fraction = None
+        self.set_size_request(20, -1)
+        self.set_valign(Gtk.Align.FILL)
+        self.connect("draw", self.on_draw)
+
+    def set_fraction(self, fraction):
+        """Sets the part of the bar to fill, from 0 to 1, or None for an empty bar."""
+        fraction = None if fraction is None else max(0.0, min(1.0, fraction))
+        if fraction != self.fraction:
+            self.fraction = fraction
+            self.queue_draw()
+
+    def on_draw(self, _widget, cr):
+        width, height = self.get_allocated_width(), self.get_allocated_height()
+        bar_width = min(10, width)
+        left = (width - bar_width) / 2
+        top = 1.0
+        bar_height = height - 2
+        # The whole bar is the track, in a lighter tone of the color of the series
+        rounded_rectangle(cr, left, top, bar_width, bar_height, 2)
+        cr.set_source_rgba(*self.rgb, 0.25)
+        cr.fill()
+        # The bottom part in the color of the series shows the percentage
+        if self.fraction:
+            cr.save()
+            rounded_rectangle(cr, left, top, bar_width, bar_height, 2)
+            cr.clip()
+            filled = bar_height * self.fraction
+            cr.rectangle(left, top + bar_height - filled, bar_width, filled)
+            cr.set_source_rgb(*self.rgb)
+            cr.fill()
+            cr.restore()
+        return False
+
+
+def build_legend(columns, spacing, entries, labels, markers=None):
+    """Returns a Gtk.FlowBox with a colored marker and a label for each (rgb, text) in entries.
 
     columns: maximum number of entries per row. spacing: space between columns, in pixels.
     The labels are appended to the list labels, in order, so that the caller can update their text.
+    If markers is given, the markers are UsageBar widgets, which are also appended to it, instead of lines.
     """
     legend = Gtk.FlowBox(selection_mode=Gtk.SelectionMode.NONE, max_children_per_line=columns,
                          column_spacing=spacing)
     for rgb, text in entries:
         row = Gtk.Box(spacing=8)
-        swatch = Gtk.DrawingArea()
-        swatch.set_size_request(20, 12)
-        swatch.connect("draw", draw_swatch, rgb)
+        if markers is None:
+            swatch = Gtk.DrawingArea()
+            swatch.set_size_request(20, 12)
+            swatch.connect("draw", draw_swatch, rgb)
+        else:
+            swatch = UsageBar(rgb)
+            markers.append(swatch)
         row.pack_start(swatch, False, False, 0)
         label = Gtk.Label(label=text, xalign=0)
         row.pack_start(label, False, False, 0)
@@ -549,5 +610,30 @@ def set_legend(label, text, widest=None):
         if candidate:
             layout.set_text(candidate, -1)
             width = max(width, layout.get_pixel_size()[0])
+    if width > label.get_size_request()[0]:
+        label.set_size_request(width, -1)
+
+
+def format_legend_name(name, rgb=None):
+    """Returns Pango markup for a bold legend name, in the color rgb, (r, g, b) from 0 to 1, if given."""
+    if rgb is None:
+        return "<b>%s</b>" % GLib.markup_escape_text(name)
+    color = "#%02x%02x%02x" % tuple(max(0, min(255, round(channel * 255))) for channel in rgb)
+    return "<b><span foreground=\"%s\">%s</span></b>" % (color, GLib.markup_escape_text(name))
+
+
+def set_named_legend(label, name, value, widest=None):
+    """Sets a legend label to the name in bold, with the value below it in the normal font.
+
+    The label is given a minimum width: the widest of the values it showed, and of widest if given, both below the
+    name. This stops the widgets next to it from moving when the value changes.
+    """
+    layout = label.create_pango_layout("")
+    width = 0
+    for candidate in (value, widest):
+        if candidate is not None:
+            layout.set_markup("%s\n%s" % (format_legend_name(name), GLib.markup_escape_text(candidate)), -1)
+            width = max(width, layout.get_pixel_size()[0])
+    label.set_markup("%s\n%s" % (format_legend_name(name), GLib.markup_escape_text(value)))
     if width > label.get_size_request()[0]:
         label.set_size_request(width, -1)
