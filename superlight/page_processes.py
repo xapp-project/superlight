@@ -132,12 +132,14 @@ class ProcessesPage(ProcessTable, Gtk.Box):
                 renderer.set_property("xalign", 1.0)
             column.set_sort_column_id(number)
             column.set_resizable(True)
+            column.set_sizing(Gtk.TreeViewColumnSizing.FIXED)
             column.set_reorderable(True)
             column.set_expand(key in ("name", "command", "unit"))
             column.key = key
             column.get_button().connect("button-press-event", self.on_header_pressed)
             self.columns[key] = column
             view.append_column(column)
+        view.set_fixed_height_mode(True)
         self.view = view
         view.set_expander_column(self.columns["name"])
         self.restore_columns()
