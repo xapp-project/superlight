@@ -1,3 +1,23 @@
+superlight (1.0.6) adrien; urgency=medium
+
+  [ Anthony D'Agostino ]
+  * l10n: Load the translation catalog once
+  * graphs: Redraw once the lines have scrolled a pixel
+  * gpu: Count the RC6p sleep state of Ivy Bridge GPUs
+
+  [ Clement Lefebvre ]
+  * apps/processes: Larger icons, more padding
+  * Small improvements to previous commit
+  * resources: Don't render the graph when it's not visible
+  * processes: Give all the rows the same height
+
+  [ eduwoll ]
+  * processes: Update only the rows that changed (#17)
+  * resources: Use vertical bars and stacked labels in graph legends (#15)
+  * resources: Keep section titles clickable after toggling (#16)
+
+ -- Clement Lefebvre <root@linuxmint.com>  Fri, 04 Dec 2026 13:11:39 +0000
+
 superlight (1.0.5) adrien; urgency=medium
 
   [ Michael Webster ]
