@@ -8,7 +8,7 @@ import gi
 
 gi.require_version("Gtk", "3.0")
 gi.require_version("PangoCairo", "1.0")
-from gi.repository import GLib, Gtk, PangoCairo
+from gi.repository import Gdk, GLib, Gtk, PangoCairo
 
 from superlight import _, format_size, rgb
 from superlight.common_proc import (TEMPERATURE_CHIPS, gpu_name, read_core_times, read_cpu_times, read_disk_bytes,
@@ -58,6 +58,14 @@ def nice_maximum(peak, minimum):
             if peak <= step * factor:
                 return step * factor
         step *= 10
+
+
+def is_showing(widget):
+    """Returns True if the widget can be seen: its page is shown, and its window is not minimized."""
+    window = widget.get_toplevel().get_window()
+    if window is None or not widget.get_mapped():
+        return False
+    return not (window.get_state() & Gdk.WindowState.ICONIFIED)
 
 
 class Alignment:
@@ -110,7 +118,8 @@ class Graph(Gtk.DrawingArea):
         # Keep one reading beyond the left edge, so that the line reaches it
         while len(self.samples) > 2 and self.samples[1][0] < now - 60_000_000:
             self.samples.pop(0)
-        self.queue_draw()
+        if is_showing(self):
+            self.queue_draw()
 
     def animate(self, _widget, frame_clock):
         """Tick callback (Gtk.Widget.add_tick_callback) that redraws once the lines have scrolled a pixel."""

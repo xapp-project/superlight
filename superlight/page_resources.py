@@ -6,7 +6,7 @@ from gi.repository import Gtk, Pango
 from superlight import MARGIN, _, format_size
 from superlight.common_graphs import (DISK_SERIES, NETWORK_SERIES, SERIES, Alignment, CoreGraph, CpuGraph, DiskGraph,
                                       FanGraph, NetworkGraph, TemperatureGraph, build_legend, draw_swatch,
-                                      format_legend_name, format_rate, set_legend, set_named_legend)
+                                      format_legend_name, format_rate, is_showing, set_legend, set_named_legend)
 
 
 class ResourcesPage(Gtk.ScrolledWindow):
@@ -65,12 +65,29 @@ class ResourcesPage(Gtk.ScrolledWindow):
                                  self.fan_labels)
             page.pack_start(self.section("fans", _("Fan Speed"), self.fan_graph, legend), False, True, 0)
         self.add(page)
+        self.has_readings = False   # True once the graphs have been read, so that the legends have something to show
+        self.connect("map", self.on_mapped)
+        self.connect("unmap", self.update_ticks)
+        self.connect("realize", self.on_realized)
+        self.ticks = []   # (graph, tick callback) for each graph. Empty while the graphs can't be seen.
 
-        self.ticks = [(graph, graph.add_tick_callback(graph.animate)) for graph in self.graphs]
+    def on_realized(self, _widget):
+        """Follows the window, to know when it is minimized."""
+        self.get_toplevel().connect("window-state-event", self.update_ticks)
+
+    def update_ticks(self, *_arguments):
+        """Redraws the graphs at every frame only while they can be seen. A tick callback keeps the frame clock
+        running, which wakes the program about 60 times a second even if nothing needs drawing."""
+        if is_showing(self):
+            if not self.ticks:
+                self.ticks = [(graph, graph.add_tick_callback(graph.animate)) for graph in self.graphs]
+        else:
+            self.stop()
 
     def stop(self):
         for graph, tick in self.ticks:
             graph.remove_tick_callback(tick)
+        self.ticks = []
 
     def section(self, key, title, graph, legend):
         """Returns an expander with a title, which hides or shows a graph and its legend. The state is saved."""
@@ -127,8 +144,20 @@ class ResourcesPage(Gtk.ScrolledWindow):
         return legend
 
     def refresh(self):
+        """Reads the new values into the graphs, and shows them in the legends if the page can be seen."""
         for graph in self.graphs:
             graph.refresh()
+        self.has_readings = True
+        if is_showing(self):
+            self.update_legends()
+
+    def on_mapped(self, _widget):
+        """The legends are not updated while the page is hidden, so show the latest readings as it appears."""
+        self.update_ticks()
+        if self.has_readings:
+            self.update_legends()
+
+    def update_legends(self):
         for (name, _rgb), label, marker, value in zip(
                 self.core_graph.series, self.core_labels, self.core_markers, self.core_graph.current_usage):
             text = _("Offline") if value is None else "%.0f%%" % value
