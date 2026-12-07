@@ -154,7 +154,7 @@ class SuperlightApplication(Gtk.Application):
         if page is not None and page not in PAGES:
             cmdline.printerr_literal("Unknown page: %s\n" % page)
             return 1
-        self.activate()
+        self.do_activate()
         if page is not None:
             self.window.show_page(page)
         return 0
