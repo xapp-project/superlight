@@ -19,7 +19,42 @@ Process = namedtuple("Process", (
 # The GPU engines for each kind of work. For each kind, the busiest engine is the one that counts.
 GPU_ENGINES = {"gpu": ("gfx", "render", "compute"), "video-encoder": ("enc",), "video-decoder": ("dec",)}
 GAP = 5_000_000   # microseconds. After this long without a scan, rates start again from zero
+# Intel Xe reports cycles instead of time, per engine class. vcs does both decoding and encoding
+XE_CLASSES = ("rcs", "vcs", "vecs", "bcs", "ccs")
+XE_ENGINES = {"gpu": ("xe-rcs", "xe-ccs"), "video-encoder": ("xe-vcs",), "video-decoder": ("xe-vcs",)}
 UNITS = {"B": 1, "KiB": 1024, "MiB": 1024 ** 2, "GiB": 1024 ** 3}
+
+
+def parse_xe_fdinfo(fields):
+    """Returns {class: (busy cycles, total cycles, capacity)} from the fdinfo fields of an Xe client. The classes
+    without cycles are left out. The capacity is the number of engines of the class, 1 when it is not given."""
+    result = {}
+    for engine_class in XE_CLASSES:
+        try:
+            cycles = int(fields[f"drm-cycles-{engine_class}"].split()[0])
+            total = int(fields[f"drm-total-cycles-{engine_class}"].split()[0])
+        except (KeyError, ValueError, IndexError):
+            continue
+        try:
+            capacity = max(1, int(fields[f"drm-engine-capacity-{engine_class}"].split()[0]))
+        except (KeyError, ValueError, IndexError):
+            capacity = 1
+        result[engine_class] = (cycles, total, capacity)
+    return result
+
+
+def xe_usage(old, new):
+    """Returns {class: percent} between two readings of parse_xe_fdinfo(). A class is left out when its counters
+    went backwards or the total did not grow."""
+    result = {}
+    for engine_class, (cycles, total, capacity) in new.items():
+        if engine_class not in old:
+            continue
+        old_cycles, old_total, _capacity = old[engine_class]
+        if cycles < old_cycles or total <= old_total:
+            continue
+        result[engine_class] = min(100.0, (cycles - old_cycles) * 100 / ((total - old_total) * capacity))
+    return result
 
 
 class ProcessScanner:
@@ -35,6 +70,7 @@ class ProcessScanner:
         self.previous_ticks = {}
         self.previous_io = {}
         self.previous_engines = {}
+        self.previous_xe = {}
 
     def request(self, features, callback):
         """Scans in a thread, then calls callback with the list of processes, in the main loop.
@@ -139,6 +175,7 @@ class ProcessScanner:
                         fds = None
                     if fds is not None:
                         engines = {}
+                        xe = {}
                         video_memory = 0
                         clients = set()
                         for fd in fds:
@@ -154,6 +191,10 @@ class ProcessScanner:
                             if client in clients:
                                 continue
                             clients.add(client)
+                            for engine_class, (cycles, total, capacity) in parse_xe_fdinfo(fields).items():
+                                # Clients of one process share the device counters: add the cycles, not the totals
+                                old = xe.get(engine_class, (0, 0, 1))
+                                xe[engine_class] = old[0] + cycles, max(old[1], total), max(old[2], capacity)
                             for key, value in fields.items():
                                 try:
                                     number, _separator, unit_name = value.strip().partition(" ")
@@ -163,7 +204,7 @@ class ProcessScanner:
                                         video_memory += int(number) * UNITS.get(unit_name, 1)
                                 except ValueError:
                                     continue
-                        gpu = engines, video_memory
+                        gpu = engines, video_memory, xe
                 found.append((pid, start, parent, name, executable, username(entry.stat().st_uid), state, nice, ticks,
                               ticks / ticks_per_second, started_at + int(start) // ticks_per_second,
                               max(0, resident - shared) * page_size, virtual, resident * page_size,
@@ -188,13 +229,14 @@ class ProcessScanner:
         if self.last_time is None or now - self.last_time > GAP:
             # There is nothing to compare with, all the rates are zero
             self.previous_ticks, self.previous_io, self.previous_engines = {}, {}, {}
+            self.previous_xe = {}
             elapsed = 1.0
         else:
             elapsed = max(0.000001, (now - self.last_time) / 1_000_000)
         ticks_per_second = os.sysconf("SC_CLK_TCK")
         processors = os.cpu_count() or 1
         wall = elapsed * 1_000_000_000   # nanoseconds that passed, the most an engine can be busy
-        ticks_now, io_now, engines_now = {}, {}, {}
+        ticks_now, io_now, engines_now, xe_now = {}, {}, {}, {}
         processes = []
         for (pid, start, parent, name, executable, user, state, nice, ticks, cpu_time, started, memory, virtual,
              resident, shared, swap, command, unit, io, gpu) in found:
@@ -209,12 +251,15 @@ class ProcessScanner:
             else:
                 io_rates = (-1.0, -1.0)
             if gpu is not None:
-                engines, video_memory = gpu
+                engines, video_memory, xe = gpu
                 engines_now[key] = engines
+                xe_now[key] = xe
                 old = self.previous_engines.get(key, engines)
                 busy = {engine: min(100.0, max(0, ns - old.get(engine, ns)) / wall * 100)
                         for engine, ns in engines.items()}
-                busiest = {kind: max((busy.get(engine, 0) for engine in names), default=0)
+                for engine_class, percent in xe_usage(self.previous_xe.get(key, xe), xe).items():
+                    busy[f"xe-{engine_class}"] = percent
+                busiest = {kind: max((busy.get(engine, 0) for engine in names + XE_ENGINES[kind]), default=0)
                            for kind, names in GPU_ENGINES.items()}
                 gpu_values = (busiest["gpu"], video_memory, busiest["video-encoder"], busiest["video-decoder"])
             else:
@@ -223,6 +268,7 @@ class ProcessScanner:
                                      started, memory, virtual, resident, shared, swap, command, unit, *io_rates,
                                      *io, *gpu_values))
         self.previous_ticks, self.previous_io, self.previous_engines = ticks_now, io_now, engines_now
+        self.previous_xe = xe_now
         self.last_time = now
         return processes
 
