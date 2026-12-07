@@ -13,6 +13,7 @@ from gi.repository import Gdk, GLib, Gtk, PangoCairo
 from superlight import _, format_size, rgb
 from superlight.common_proc import (TEMPERATURE_CHIPS, gpu_name, read_core_times, read_cpu_times, read_disk_bytes,
                                     read_fans, read_memory_usage, read_network_bytes, read_temperature, read_text)
+from superlight.common_process import parse_xe_fdinfo, xe_usage
 
 SERIES = (("CPU", rgb("#3373D9")),
           ("GPU", rgb("#9959BF")),
@@ -285,6 +286,9 @@ class CpuGraph(Graph):
         # residency counter lets us derive the proportion of time the GPU was
         # awake between refreshes instead.
         self.previous_gpu_rc6 = {}
+        # Intel's Xe driver only reports the cycles of each client in fdinfo, so the usage of the GPU is the sum of
+        # the usage of the clients. {(pdev, pid, client): cycles}
+        self.previous_xe = {}
 
     def refresh(self):
         idle, total = read_cpu_times()
@@ -338,11 +342,51 @@ class CpuGraph(Graph):
                         readings.append((100 * (elapsed - sleep) / elapsed, gpu_name(path)))
                 except (OSError, ValueError):
                     continue
+        readings.extend(self.read_xe_usage())
         self.gpu_usage = max(readings) if readings else (None, None)
         self.add_sample((max(0, min(100, usage)),
                          self.gpu_usage[0],
                          100 * memory_used / memory_total if memory_total else 0,
                          100 * swap_used / swap_total if swap_total else 0))
+
+    def read_xe_usage(self):
+        """Returns [(percent, name)] for the Intel Xe GPUs, from the fdinfo of the clients in all the processes.
+        Only the processes that the user can read are counted."""
+        cards = {}
+        for card in os.listdir("/sys/class/drm"):
+            if card.startswith("card") and card[4:].isdigit():
+                path = os.path.realpath(f"/sys/class/drm/{card}/device")
+                if os.path.basename(os.path.realpath(f"{path}/driver")) == "xe":
+                    cards[os.path.basename(path)] = path
+        if not cards:
+            self.previous_xe = {}
+            return []
+        current = {}
+        usage = {pdev: {} for pdev in cards}
+        for pid in filter(str.isdigit, os.listdir("/proc")):
+            try:
+                fds = os.listdir(f"/proc/{pid}/fd")
+            except OSError:
+                continue
+            for fd in fds:
+                try:
+                    if not os.readlink(f"/proc/{pid}/fd/{fd}").startswith("/dev/dri/"):
+                        continue
+                    with open(f"/proc/{pid}/fdinfo/{fd}", encoding="utf-8") as source:
+                        fields = dict(line.split(":", 1) for line in source.read().splitlines() if ":" in line)
+                except OSError:
+                    continue
+                pdev = fields.get("drm-pdev", "").strip()
+                client = (pdev, pid, fields.get("drm-client-id", "").strip())
+                if fields.get("drm-driver", "").strip() != "xe" or pdev not in cards or client in current:
+                    continue
+                current[client] = parse_xe_fdinfo(fields)
+                for engine_class, percent in xe_usage(self.previous_xe.get(client, {}), current[client]).items():
+                    usage[pdev][engine_class] = usage[pdev].get(engine_class, 0) + percent
+        self.previous_xe = current
+        # Rendering and computing feed the same unit and can be busy at the same time, so the busier one counts
+        return [(min(100.0, max(classes.get("rcs", 0), classes.get("ccs", 0))), gpu_name(cards[pdev]))
+                for pdev, classes in usage.items()]
 
 
 class CoreGraph(Graph):
