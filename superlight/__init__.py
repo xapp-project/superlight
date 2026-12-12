@@ -22,14 +22,14 @@ def format_decimal(value):
     return locale.format_string("%.1f", round(value, 1))
 
 def format_size(size):
-    """One decimal between 0 and 10, none otherwise."""
-    if size < 1000:
-        return GLib.format_size(size)
+    """One decimal between 0 and 10, none otherwise. Uses binary units (KiB, MiB, GiB...)."""
+    if size < 1024:
+        return GLib.format_size_full(size, GLib.FormatSizeFlags.IEC_UNITS)
     value = float(size)
-    units = ("kB", "MB", "GB", "TB", "PB")
+    units = ("KiB", "MiB", "GiB", "TiB", "PiB")
     for unit in units:
-        value /= 1000
-        if round(value, 1) < 1000 or unit == units[-1]:
+        value /= 1024
+        if round(value, 1) < 1024 or unit == units[-1]:
             break
     return "%s\u00a0%s" % (format_decimal(value), unit)
 
