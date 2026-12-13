@@ -14,6 +14,19 @@ except OSError:
 # pixels between page content and edges, and between tables and their button box
 MARGIN = 10
 
+SIZE_UNITS = (
+    # Translators: Abbreviation for kilobytes (1000 bytes)
+    _("kB"),
+    # Translators: Abbreviation for megabytes (1000 kilobytes)
+    _("MB"),
+    # Translators: Abbreviation for gigabytes (1000 megabytes)
+    _("GB"),
+    # Translators: Abbreviation for terabytes (1000 gigabytes)
+    _("TB"),
+    # Translators: Abbreviation for petabytes (1000 terabytes)
+    _("PB"),
+)
+
 
 def format_decimal(value):
     """One decimal between 0 and 10, none otherwise."""
@@ -26,10 +39,9 @@ def format_size(size):
     if size < 1000:
         return GLib.format_size(size)
     value = float(size)
-    units = ("kB", "MB", "GB", "TB", "PB")
-    for unit in units:
+    for unit in SIZE_UNITS:
         value /= 1000
-        if round(value, 1) < 1000 or unit == units[-1]:
+        if round(value, 1) < 1000 or unit == SIZE_UNITS[-1]:
             break
     return "%s\u00a0%s" % (format_decimal(value), unit)
 

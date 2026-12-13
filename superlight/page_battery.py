@@ -155,7 +155,8 @@ class HistoryGraph(Graph):
     def format_tick(self, value):
         if self.kind == "charge":
             return "%d%%" % round(value)
-        return format_number(value, "W")
+        # Translators: Abbreviation for watts
+        return format_number(value, _("W"))
 
     def format_age(self, seconds):
         if seconds % 86400 == 0:
@@ -319,13 +320,16 @@ class BatteryPage(Gtk.Box):
         self.show_row("vendor", props.vendor)
         self.show_row("model", props.model)
         self.show_row("technology", TECHNOLOGIES.get(props.technology))
-        self.show_row("energy", format_number(props.energy, "Wh") if props.energy > 0 else None)
-        self.show_row("energy-full", format_number(props.energy_full, "Wh") if props.energy_full > 0 else None)
+        # Translators: Abbreviation for watt-hours
+        self.show_row("energy", format_number(props.energy, _("Wh")) if props.energy > 0 else None)
+        self.show_row("energy-full", format_number(props.energy_full, _("Wh")) if props.energy_full > 0 else None)
         self.show_row("capacity", format_number(props.capacity, "%") if props.capacity > 0 else None)
-        self.show_row("rate", format_number(props.energy_rate, "W") if props.energy_rate > 0 else None)
-        self.show_row("voltage", format_number(props.voltage, "V") if props.voltage > 0 else None)
+        self.show_row("rate", format_number(props.energy_rate, _("W")) if props.energy_rate > 0 else None)
+        # Translators: Abbreviation for volts
+        self.show_row("voltage", format_number(props.voltage, _("V")) if props.voltage > 0 else None)
         self.show_row("charge-cycles", str(props.charge_cycles) if props.charge_cycles > 0 else None)
-        self.show_row("temperature", format_number(props.temperature, "°C") if props.temperature > 0 else None)
+        # Translators: Abbreviation for degrees Celsius
+        self.show_row("temperature", format_number(props.temperature, _("°C")) if props.temperature > 0 else None)
 
     def show_row(self, name, text):
         """Shows a line of details with this text, or hides it if there is no text."""
