@@ -278,7 +278,7 @@ class BatteryPage(Gtk.Box):
             elif props.model and sum(1 for other in self.devices if other.props.kind == Kind.BATTERY) > 1:
                 name = "%s (%s)" % (name, props.model)
             # Other devices often report no level, and UPower then gives them the "battery missing" icon
-            row[0] = self.icon_name(props.icon_name if props.kind == Kind.BATTERY else "battery-symbolic")
+            row[0] = self.icon_name(props.icon_name if props.kind == Kind.BATTERY else "xsi-battery-symbolic")
             row[1] = name
             row[2] = "%.0f%%" % props.percentage
 
@@ -286,9 +286,9 @@ class BatteryPage(Gtk.Box):
     def icon_name(name):
         """Returns the name of the icon, from the theme or, if the theme has none, from xapp-symbolic-icons."""
         if not name:
-            return "battery-symbolic"
+            return "xsi-battery-symbolic"
         theme = Gtk.IconTheme.get_default()
-        return next((icon for icon in ("xsi-" + name, name) if theme.has_icon(icon)), "battery-symbolic")
+        return next((icon for icon in ("xsi-" + name, name) if theme.has_icon(icon)), "xsi-battery-symbolic")
 
     def on_device_selected(self, combo):
         if combo.get_active() < 0:
