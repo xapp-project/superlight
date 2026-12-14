@@ -7,16 +7,16 @@ msgid ""
 msgstr ""
 "Project-Id-Version: linuxmint\n"
 "Report-Msgid-Bugs-To: FULL NAME <EMAIL@ADDRESS>\n"
-"POT-Creation-Date: 2026-10-26 13:29+0000\n"
-"PO-Revision-Date: 2026-10-17 10:42+0000\n"
+"POT-Creation-Date: 2026-12-13 11:31+0000\n"
+"PO-Revision-Date: 2026-12-06 10:13+0000\n"
 "Last-Translator: Marek Hladík <mhladik@seznam.cz>\n"
 "Language-Team: Czech <cs@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
-"X-Launchpad-Export-Date: 2026-11-24 12:02+0000\n"
-"X-Generator: Launchpad (build 012091084314157d19ae714f55ef4c582ff0feb5)\n"
+"X-Launchpad-Export-Date: 2026-12-14 12:50+0000\n"
+"X-Generator: Launchpad (build f0ec40ff678377d166ab3b4f3cbe1631738a6d91)\n"
 
 #: data/org.x.superlight.desktop.in:2 superlight/application.py:22
 #: superlight/application.py:35 superlight/application.py:164
@@ -58,7 +58,7 @@ msgid "Apps"
 msgstr "Aplikace"
 
 #: superlight/application.py:84 superlight/page_battery.py:18
-#: superlight/page_battery.py:273
+#: superlight/page_battery.py:274
 msgid "Battery"
 msgstr "Akumulátor"
 
@@ -70,33 +70,33 @@ msgstr "Systémový disk"
 msgid "< 1 kB/s"
 msgstr "< 1 kB/s"
 
-#: superlight/common_graphs.py:47 superlight/__init__.py:48
+#: superlight/common_graphs.py:47 superlight/__init__.py:65
 #, python-format
 msgid "%s/s"
 msgstr "%s/s"
 
-#: superlight/common_graphs.py:138
+#: superlight/common_graphs.py:150
 msgid "1 min"
 msgstr "1 min"
 
-#: superlight/common_graphs.py:138
+#: superlight/common_graphs.py:150
 #, python-format
 msgid "%d secs"
 msgstr "%d s"
 
-#: superlight/common_graphs.py:458 superlight/page_resources.py:148
-#: superlight/page_resources.py:149
+#: superlight/common_graphs.py:477 superlight/page_resources.py:194
+#: superlight/page_resources.py:195
 #, python-format
 msgid "%d °C"
 msgstr "%d °C"
 
-#: superlight/common_graphs.py:479
+#: superlight/common_graphs.py:498
 #, python-format
 msgid "Fan %d"
 msgstr "Ventilátor %d"
 
-#: superlight/common_graphs.py:495 superlight/page_resources.py:157
-#: superlight/page_resources.py:158
+#: superlight/common_graphs.py:514 superlight/page_resources.py:199
+#: superlight/page_resources.py:200
 #, python-format
 msgid "%d RPM"
 msgstr "%d ot/min"
@@ -107,785 +107,841 @@ msgstr "Použít výchozí"
 
 #: superlight/common_proc.py:45 superlight/common_proc.py:50
 msgid "Unknown GPU"
+msgstr "Neznámý GPU"
+
+#. Translators: Abbreviation for kilobytes (1000 bytes)
+#: superlight/__init__.py:19
+msgid "kB"
+msgstr ""
+
+#. Translators: Abbreviation for megabytes (1000 kilobytes)
+#: superlight/__init__.py:21
+msgid "MB"
+msgstr ""
+
+#. Translators: Abbreviation for gigabytes (1000 megabytes)
+#: superlight/__init__.py:23
+msgid "GB"
+msgstr ""
+
+#. Translators: Abbreviation for terabytes (1000 gigabytes)
+#: superlight/__init__.py:25
+msgid "TB"
+msgstr ""
+
+#. Translators: Abbreviation for petabytes (1000 terabytes)
+#: superlight/__init__.py:27
+msgid "PB"
 msgstr ""
 
 #. Translators: Priority
-#: superlight/__init__.py:56
+#: superlight/__init__.py:73
 msgid "Very High"
-msgstr ""
+msgstr "Velmi vysoká"
 
 #. Translators: Priority
-#: superlight/__init__.py:59
-msgid "High"
-msgstr ""
-
-#. Translators: Priority
-#: superlight/__init__.py:62
-msgid "Normal"
-msgstr ""
-
-#. Translators: Priority
-#: superlight/__init__.py:65
-msgid "Low"
-msgstr ""
-
-#. Translators: Priority
-#: superlight/__init__.py:67
-msgid "Very Low"
-msgstr ""
-
 #: superlight/__init__.py:76
+msgid "High"
+msgstr "Vysoká"
+
+#. Translators: Priority
+#: superlight/__init__.py:79
+msgid "Normal"
+msgstr "Normální"
+
+#. Translators: Priority
+#: superlight/__init__.py:82
+msgid "Low"
+msgstr "Nízká"
+
+#. Translators: Priority
+#: superlight/__init__.py:84
+msgid "Very Low"
+msgstr "Velmi nízká"
+
+#: superlight/__init__.py:93
 #, python-format
 msgid "Today, %s"
-msgstr ""
+msgstr "Dnes, %s"
 
-#: superlight/__init__.py:78
+#: superlight/__init__.py:95
 #, python-format
 msgid "Yesterday, %s"
-msgstr ""
+msgstr "Včera, %s"
 
 #. Translators: Process
-#: superlight/__init__.py:83
+#: superlight/__init__.py:100
 msgid "Running"
-msgstr ""
+msgstr "Běžící"
 
 #. Translators: Process
-#: superlight/__init__.py:85
+#: superlight/__init__.py:102
 msgid "Sleeping"
-msgstr ""
+msgstr "Spící"
 
-#: superlight/__init__.py:86
+#: superlight/__init__.py:103
 msgid "Disk Sleep"
-msgstr ""
+msgstr "Uspaný disk"
 
 #. Translators: Process
-#: superlight/__init__.py:88
+#: superlight/__init__.py:105
 msgid "Stopped"
-msgstr ""
+msgstr "Zastavené"
 
-#: superlight/__init__.py:89
+#: superlight/__init__.py:106
 msgid "Tracing Stop"
-msgstr ""
+msgstr "Stop sledování"
 
-#: superlight/__init__.py:90
+#: superlight/__init__.py:107
 msgid "Zombie"
-msgstr ""
+msgstr "Zombie"
 
 #. Translators: Process
-#: superlight/__init__.py:92
+#: superlight/__init__.py:109
 msgid "Dead"
-msgstr ""
+msgstr "Mrtvé"
 
 #. Translators: Process
-#: superlight/__init__.py:94
+#: superlight/__init__.py:111
 msgctxt "process state"
 msgid "Idle"
-msgstr ""
+msgstr "Nečinné"
 
 #: superlight/page_apps.py:17 superlight/page_processes.py:16
 #: superlight/view_folders.py:61 superlight/chunks/flatpak.py:64
 #: superlight/chunks/steam.py:89
 msgid "Name"
-msgstr ""
+msgstr "Název"
 
 #. Translators: Application
 #. Translators: Process
 #: superlight/page_apps.py:20 superlight/page_processes.py:22
 msgid "Started"
-msgstr ""
+msgstr "Spuštěno"
 
 #: superlight/page_apps.py:21 superlight/page_processes.py:25
-#: superlight/page_resources.py:127
+#: superlight/page_resources.py:170
 msgid "CPU"
-msgstr ""
+msgstr "CPU procesor"
 
 #: superlight/page_apps.py:22 superlight/page_processes.py:26
 msgid "CPU Time"
-msgstr ""
+msgstr "Čas CPU"
 
 #: superlight/page_apps.py:23 superlight/page_processes.py:27
-#: superlight/page_resources.py:134 superlight/page_resources.py:135
+#: superlight/page_resources.py:179
 msgid "Memory"
-msgstr ""
+msgstr "Paměť"
 
 #: superlight/page_apps.py:24 superlight/page_processes.py:31
-#: superlight/page_resources.py:137 superlight/page_resources.py:139
-#: superlight/page_resources.py:141 superlight/chunks/swap.py:11
+#: superlight/page_resources.py:183 superlight/page_resources.py:188
+#: superlight/chunks/swap.py:11
 msgid "Swap"
-msgstr ""
+msgstr "Swap"
 
 #: superlight/page_apps.py:25 superlight/page_processes.py:32
 msgid "Disk Read"
-msgstr ""
+msgstr "Čtení z disku"
 
 #: superlight/page_apps.py:26 superlight/page_processes.py:33
 msgid "Disk Write"
-msgstr ""
+msgstr "Zápis na disk"
 
 #: superlight/page_apps.py:27 superlight/page_processes.py:34
 msgid "Disk Read Total"
-msgstr ""
+msgstr "Čtení disku celkem"
 
 #: superlight/page_apps.py:28 superlight/page_processes.py:35
 msgid "Disk Write Total"
-msgstr ""
+msgstr "Zápis na disk celkem"
 
 #: superlight/page_apps.py:29 superlight/page_processes.py:36
-#: superlight/page_resources.py:130 superlight/page_resources.py:131
-#: superlight/page_resources.py:133
+#: superlight/page_resources.py:174 superlight/page_resources.py:177
 msgid "GPU"
-msgstr ""
+msgstr "GPU"
 
 #: superlight/page_apps.py:30 superlight/page_processes.py:37
 msgid "Video Memory"
-msgstr ""
+msgstr "Paměť videa"
 
 #: superlight/page_apps.py:31 superlight/page_processes.py:38
 msgid "Video Encoder"
-msgstr ""
+msgstr "Enkodér videa"
 
 #: superlight/page_apps.py:32 superlight/page_processes.py:39
 msgid "Video Decoder"
-msgstr ""
+msgstr "Dekodér videa"
 
 #: superlight/page_apps.py:48 superlight/page_apps.py:49
-#: superlight/page_apps.py:216
+#: superlight/page_apps.py:234
 msgid "End Application"
-msgstr ""
+msgstr "Konec aplikace"
 
 #: superlight/page_apps.py:48 superlight/page_processes.py:50
 #, python-format
 msgid "End \"%s\"?"
-msgstr ""
+msgstr "Ukončit \"%s\"?"
 
 #: superlight/page_apps.py:49
 msgid "All its processes will be asked to quit. They may lose unsaved work."
 msgstr ""
+"Všechny související procesy budou vyzvány k ukončení. Můžete přijít o "
+"neuloženou práci."
 
 #: superlight/page_apps.py:50
 msgid "Could not end the application"
-msgstr ""
+msgstr "Aplikaci se nepodařilo ukončit"
 
 #: superlight/page_apps.py:51 superlight/page_apps.py:52
 msgid "Kill Application"
-msgstr ""
+msgstr "Ukončit aplikaci"
 
 #: superlight/page_apps.py:51 superlight/page_processes.py:53
 #, python-format
 msgid "Kill \"%s\"?"
-msgstr ""
+msgstr "Ukončit „%s“?"
 
 #: superlight/page_apps.py:52
 msgid "All its processes will stop immediately. Unsaved work may be lost."
 msgstr ""
+"Všechny související procesy se okamžitě zastaví. Neuložená práce může být "
+"ztracena."
 
 #: superlight/page_apps.py:53
 msgid "Could not kill the application"
-msgstr ""
+msgstr "Aplikaci se nepodařilo ukončit"
 
 #: superlight/page_apps.py:54
 msgid "Stop Application"
-msgstr ""
+msgstr "Zastavit aplikaci"
 
 #: superlight/page_apps.py:54
 msgid "Could not stop the application"
-msgstr ""
+msgstr "Aplikaci se nepodařilo zastavit"
 
 #: superlight/page_apps.py:55
 msgid "Continue Application"
-msgstr ""
+msgstr "Pokračování aplikace"
 
 #: superlight/page_apps.py:56
 msgid "Could not continue the application"
-msgstr ""
+msgstr "V aplikaci nebylo možné pokračovat"
 
-#: superlight/page_apps.py:147
+#: superlight/page_apps.py:165
 msgid "Pauses the application"
-msgstr ""
+msgstr "Pozastavit aplikaci"
 
-#: superlight/page_apps.py:210 superlight/page_processes.py:157
+#: superlight/page_apps.py:228 superlight/page_processes.py:162
 msgid "Search"
-msgstr ""
+msgstr "Hledat"
 
-#: superlight/page_apps.py:336 superlight/page_processes.py:350
+#: superlight/page_apps.py:354 superlight/page_processes.py:361
 #: superlight/page_storage.py:366 superlight/view_folders.py:349
 #: superlight/view_folders.py:372
 msgid "Cancel"
-msgstr ""
+msgstr "Zrušit"
 
 #: superlight/page_battery.py:18
 msgid "Uninterruptible Power Supply"
-msgstr ""
+msgstr "Zdroj nepřerušitelného napájení UPS"
 
 #: superlight/page_battery.py:18
 msgid "Mouse"
-msgstr ""
+msgstr "Myš"
 
 #: superlight/page_battery.py:19
 msgid "Keyboard"
-msgstr ""
+msgstr "Klávesnice"
 
 #: superlight/page_battery.py:19
 msgid "Game Controller"
-msgstr ""
+msgstr "Herní ovladač"
 
 #: superlight/page_battery.py:19
 msgid "Phone"
-msgstr ""
+msgstr "Telefon"
 
 #: superlight/page_battery.py:20
 msgid "Tablet"
-msgstr ""
+msgstr "Tablet"
 
 #: superlight/page_battery.py:20
 msgid "Pen"
-msgstr ""
+msgstr "Pero"
 
 #: superlight/page_battery.py:20
 msgid "Touchpad"
-msgstr ""
+msgstr "Touchpad"
 
 #: superlight/page_battery.py:21
 msgid "Headset"
-msgstr ""
+msgstr "Sluchátka s mikrofonem"
 
 #: superlight/page_battery.py:21
 msgid "Headphones"
-msgstr ""
+msgstr "Sluchátka"
 
 #: superlight/page_battery.py:21
 msgid "Speakers"
-msgstr ""
+msgstr "Reproduktory"
 
 #: superlight/page_battery.py:22
 msgid "Media Player"
-msgstr ""
+msgstr "Přehrávač médií"
 
 #: superlight/page_battery.py:22
 msgid "Personal Digital Assistant"
-msgstr ""
+msgstr "Osobní digitální asistent PDA"
 
 #: superlight/page_battery.py:23
 msgid "Computer"
-msgstr ""
+msgstr "Počítač"
 
 #: superlight/page_battery.py:23
 msgid "Remote Control"
-msgstr ""
+msgstr "Dálkové ovládání"
 
 #. Translators: Battery
 #: superlight/page_battery.py:26 superlight/page_battery.py:47
 msgid "Charging"
-msgstr ""
+msgstr "Nabíjení"
 
 #. Translators: Battery
 #: superlight/page_battery.py:28 superlight/page_battery.py:45
 msgid "Discharging"
-msgstr ""
+msgstr "Vybíjení"
 
 #. Translators: Battery
 #: superlight/page_battery.py:30
 msgctxt "battery state"
 msgid "Empty"
-msgstr ""
+msgstr "Vybito"
 
 #. Translators: Battery
 #: superlight/page_battery.py:32
 msgid "Fully charged"
-msgstr ""
+msgstr "Plně nabito"
 
 #. Translators: Battery
 #: superlight/page_battery.py:34
 msgid "Waiting to charge"
-msgstr ""
+msgstr "Čeká na nabití"
 
 #. Translators: Battery
 #: superlight/page_battery.py:36
 msgid "Waiting to discharge"
-msgstr ""
+msgstr "Čeká na vybití"
 
 #: superlight/page_battery.py:38
 msgid "Lithium Ion"
-msgstr ""
+msgstr "Lithium-iontová"
 
 #: superlight/page_battery.py:38
 msgid "Lithium Polymer"
-msgstr ""
+msgstr "Lithium polymerová"
 
 #: superlight/page_battery.py:39
 msgid "Lithium Iron Phosphate"
-msgstr ""
+msgstr "Lithium železo fosfátová"
 
 #: superlight/page_battery.py:40
 msgid "Lead acid"
-msgstr ""
+msgstr "Olověná"
 
 #: superlight/page_battery.py:40
 msgid "Nickel Cadmium"
-msgstr ""
+msgstr "Nikl-kadmiová"
 
 #: superlight/page_battery.py:41
 msgid "Nickel metal hydride"
-msgstr ""
+msgstr "nikl-metalhydridová"
 
 #. Translators: Battery
 #: superlight/page_battery.py:49
 msgctxt "battery history"
 msgid "Idle"
-msgstr ""
+msgstr "Nečinná"
 
 #: superlight/page_battery.py:55
 msgid "30 minutes"
-msgstr ""
+msgstr "30 minut"
 
 #: superlight/page_battery.py:55
 msgid "3 hours"
-msgstr ""
+msgstr "3 hodiny"
 
 #: superlight/page_battery.py:55
 msgid "8 hours"
-msgstr ""
+msgstr "8 hodin"
 
 #: superlight/page_battery.py:56
 msgid "1 day"
-msgstr ""
+msgstr "1 den"
 
 #: superlight/page_battery.py:56
 msgid "1 week"
-msgstr ""
+msgstr "1 týden"
 
 #: superlight/page_battery.py:57
 msgid "Charge"
-msgstr ""
+msgstr "Náboj"
 
-#: superlight/page_battery.py:57 superlight/page_battery.py:217
+#: superlight/page_battery.py:57 superlight/page_battery.py:218
 msgid "Power"
-msgstr ""
+msgstr "Výkon"
 
 #: superlight/page_battery.py:69
 #, python-format
 msgid "%d hour"
 msgid_plural "%d hours"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d hodina"
+msgstr[1] "%d hodiny"
+msgstr[2] "%d hodin"
 
 #: superlight/page_battery.py:71
 #, python-format
 msgid "%d minute"
 msgid_plural "%d minutes"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d minuta"
+msgstr[1] "%d minuty"
+msgstr[2] "%d minut"
 
-#: superlight/page_battery.py:162
+#. Translators: Abbreviation for watts
+#: superlight/page_battery.py:159 superlight/page_battery.py:327
+msgid "W"
+msgstr ""
+
+#: superlight/page_battery.py:163
 #, python-format
 msgid "%d d"
-msgstr ""
-
-#: superlight/page_battery.py:164
-#, python-format
-msgid "%s h"
-msgstr ""
+msgstr "%d d"
 
 #: superlight/page_battery.py:165
 #, python-format
+msgid "%s h"
+msgstr "%s hod"
+
+#: superlight/page_battery.py:166
+#, python-format
 msgid "%d min"
-msgstr ""
+msgstr "%d min"
 
-#: superlight/page_battery.py:205
+#: superlight/page_battery.py:206
 msgid "Details"
-msgstr ""
+msgstr "Podrobnosti"
 
-#: superlight/page_battery.py:215
+#: superlight/page_battery.py:216
 msgid "Vendor"
-msgstr ""
+msgstr "Výrobce"
 
-#: superlight/page_battery.py:215
+#: superlight/page_battery.py:216
 msgid "Model"
-msgstr ""
+msgstr "Model"
 
-#: superlight/page_battery.py:215
+#: superlight/page_battery.py:216
 msgid "Technology"
-msgstr ""
+msgstr "Technologie"
 
-#: superlight/page_battery.py:216
+#: superlight/page_battery.py:217
 msgid "Energy"
-msgstr ""
+msgstr "Energie"
 
-#: superlight/page_battery.py:216
+#: superlight/page_battery.py:217
 msgid "Energy when full"
-msgstr ""
-
-#: superlight/page_battery.py:217
-msgid "Health"
-msgstr ""
-
-#: superlight/page_battery.py:217
-msgid "Voltage"
-msgstr ""
+msgstr "Energie při plném nabití"
 
 #: superlight/page_battery.py:218
+msgid "Health"
+msgstr "Kondice"
+
+#: superlight/page_battery.py:218
+msgid "Voltage"
+msgstr "Napětí"
+
+#: superlight/page_battery.py:219
 msgid "Charge cycles"
-msgstr ""
+msgstr "Nabíjecí cykly"
 
-#: superlight/page_battery.py:218 superlight/page_resources.py:57
+#: superlight/page_battery.py:219 superlight/page_resources.py:60
 msgid "Temperature"
-msgstr ""
+msgstr "Teplota"
 
-#: superlight/page_battery.py:245
+#: superlight/page_battery.py:246
 msgid "No history is available for this device yet"
-msgstr ""
+msgstr "Pro toto zařízení zatím není k dispozici žádná historie."
 
-#: superlight/page_battery.py:313
+#: superlight/page_battery.py:314
 #, python-format
 msgid "%(state)s, %(time)s remaining"
-msgstr ""
+msgstr "%(state)s, zbývá %(time)s"
 
-#: superlight/page_battery.py:315
+#: superlight/page_battery.py:316
 #, python-format
 msgid "%(state)s, %(time)s until full"
+msgstr "%(state)s, %(time)s do plného nabití"
+
+#. Translators: Abbreviation for watt-hours
+#: superlight/page_battery.py:324 superlight/page_battery.py:325
+msgid "Wh"
+msgstr ""
+
+#. Translators: Abbreviation for volts
+#: superlight/page_battery.py:329
+msgid "V"
+msgstr ""
+
+#. Translators: Abbreviation for degrees Celsius
+#: superlight/page_battery.py:332
+msgid "°C"
 msgstr ""
 
 #: superlight/page_processes.py:17
 msgid "PID"
-msgstr ""
+msgstr "PID"
 
 #: superlight/page_processes.py:18 superlight/chunks/flatpak.py:132
 msgid "User"
-msgstr ""
+msgstr "Uživatel"
 
 #: superlight/page_processes.py:19
 msgid "State"
-msgstr ""
+msgstr "Stav"
 
 #: superlight/page_processes.py:20
 msgid "Priority"
-msgstr ""
+msgstr "Priorita"
 
 #: superlight/page_processes.py:23
 msgid "Systemd Unit"
-msgstr ""
+msgstr "Jednotka Systemd"
 
 #: superlight/page_processes.py:24
 msgid "Command Line"
-msgstr ""
+msgstr "Příkazový řádek"
 
 #: superlight/page_processes.py:28
 msgid "Virtual Memory"
-msgstr ""
+msgstr "Virtuální paměť"
 
 #: superlight/page_processes.py:29
 msgid "Resident Memory"
-msgstr ""
+msgstr "Rezidentní paměť"
 
 #: superlight/page_processes.py:30
 msgid "Shared Memory"
-msgstr ""
+msgstr "Sdílená paměť"
 
 #: superlight/page_processes.py:50 superlight/page_processes.py:51
-#: superlight/page_processes.py:174
+#: superlight/page_processes.py:179
 msgid "End Process"
-msgstr ""
+msgstr "Ukončit proces"
 
 #: superlight/page_processes.py:51
 msgid "The process will be asked to quit. It may lose unsaved work."
-msgstr ""
+msgstr "Proces bude vyzván k ukončení. Může dojít ke ztrátě neuložené práce."
 
 #: superlight/page_processes.py:52
 msgid "Could not end the process"
-msgstr ""
+msgstr "Proces se nepodařilo ukončit"
 
 #: superlight/page_processes.py:53 superlight/page_processes.py:54
 msgid "Kill Process"
-msgstr ""
+msgstr "Vynutit konec procesu"
 
 #: superlight/page_processes.py:54
 msgid "The process will stop immediately. Unsaved work may be lost."
-msgstr ""
+msgstr "Proces se okamžitě zastaví. Neuložená práce může být ztracena."
 
 #: superlight/page_processes.py:55
 msgid "Could not kill the process"
-msgstr ""
+msgstr "Proces se nepodařilo ukončit"
 
 #: superlight/page_processes.py:56
 msgid "Stop Process"
-msgstr ""
+msgstr "Zastavit proces"
 
 #: superlight/page_processes.py:56
 msgid "Could not stop the process"
-msgstr ""
+msgstr "Proces se nepodařilo zastavit"
 
 #: superlight/page_processes.py:57
 msgid "Continue Process"
-msgstr ""
+msgstr "Pokračovat v procesu"
 
 #: superlight/page_processes.py:58
 msgid "Could not continue the process"
-msgstr ""
+msgstr "Pokračování v procesu nebylo možné"
 
 #: superlight/page_processes.py:60
 msgid "All Processes"
-msgstr ""
+msgstr "Všechny procesy"
 
 #: superlight/page_processes.py:60
 msgid "My Processes"
-msgstr ""
+msgstr "Moje procesy"
 
 #: superlight/page_processes.py:60
 msgid "Active Processes"
-msgstr ""
+msgstr "Aktivní procesy"
 
 #: superlight/page_processes.py:70
 msgid "Pauses the process"
-msgstr ""
+msgstr "Pozastavit proces"
 
-#: superlight/page_processes.py:169
+#: superlight/page_processes.py:174
 msgid "Process tree"
-msgstr ""
+msgstr "Strom procesu"
 
-#: superlight/page_processes.py:170
+#: superlight/page_processes.py:175
 msgid "Show each process under the one that started it"
-msgstr ""
+msgstr "Zobrazí každý proces pod procesem, který jej spustil."
 
-#: superlight/page_processes.py:369
+#: superlight/page_processes.py:380
 msgid "The selected process has already exited."
-msgstr ""
+msgstr "Vybraný proces již skončil."
 
-#: superlight/page_resources.py:37 superlight/page_resources.py:55
-#: superlight/page_resources.py:61
+#: superlight/page_resources.py:39 superlight/page_resources.py:58
+#: superlight/page_resources.py:64
 msgid "Collecting data…"
-msgstr ""
+msgstr "Shromažďování dat…"
 
-#: superlight/page_resources.py:39
+#: superlight/page_resources.py:41
 msgid "Overall usage"
-msgstr ""
+msgstr "Celkové využití"
 
-#: superlight/page_resources.py:43
+#: superlight/page_resources.py:46
 msgid "CPU cores"
-msgstr ""
+msgstr "CPU jádra"
 
-#: superlight/page_resources.py:45
+#: superlight/page_resources.py:48
 msgid "Receiving"
-msgstr ""
+msgstr "Příchozí"
 
-#: superlight/page_resources.py:45
+#: superlight/page_resources.py:48
 msgid "Total Received"
-msgstr ""
+msgstr "Celkem přijato"
 
-#: superlight/page_resources.py:46
+#: superlight/page_resources.py:49
 msgid "Sending"
-msgstr ""
+msgstr "Odchozí"
 
-#: superlight/page_resources.py:46
+#: superlight/page_resources.py:49
 msgid "Total Sent"
-msgstr ""
+msgstr "Celkem odesláno"
 
-#: superlight/page_resources.py:47
+#: superlight/page_resources.py:50
 msgid "Network"
-msgstr ""
+msgstr "Síť"
 
-#: superlight/page_resources.py:49
+#: superlight/page_resources.py:52
 msgid "Reading"
-msgstr ""
+msgstr "Čtení"
 
-#: superlight/page_resources.py:49
+#: superlight/page_resources.py:52
 msgid "Total Read"
-msgstr ""
+msgstr "Celkem přečteno"
 
-#: superlight/page_resources.py:50
+#: superlight/page_resources.py:53
 msgid "Writing"
-msgstr ""
+msgstr "Zápis"
 
-#: superlight/page_resources.py:50
+#: superlight/page_resources.py:53
 msgid "Total Written"
-msgstr ""
+msgstr "Celkem zapsáno"
 
-#: superlight/page_resources.py:51
+#: superlight/page_resources.py:54
 msgid "Disk"
-msgstr ""
+msgstr "Disk"
 
-#: superlight/page_resources.py:63
+#: superlight/page_resources.py:66
 msgid "Fan Speed"
-msgstr ""
+msgstr "Otáčky ventilátoru"
 
-#: superlight/page_resources.py:120
+#: superlight/page_resources.py:163
 msgid "Offline"
-msgstr ""
+msgstr "Odpojeno"
 
-#: superlight/page_resources.py:133
+#: superlight/page_resources.py:177
 msgid "Usage unavailable from driver"
-msgstr ""
+msgstr "Informace z ovladače nejsou dostupné"
 
-#: superlight/page_resources.py:141
+#: superlight/page_resources.py:188
 msgid "Not configured"
-msgstr ""
+msgstr "Nenakonfigurováno"
 
-#: superlight/page_resources.py:146 superlight/page_resources.py:155
+#: superlight/page_resources.py:194 superlight/page_resources.py:199
 msgid "Unavailable"
-msgstr ""
+msgstr "Nedostupné"
 
 #: superlight/page_storage.py:113 superlight/view_folders.py:41
 #: superlight/chunks/flatpak.py:50 superlight/chunks/steam.py:75
 msgid "Measure again"
-msgstr ""
+msgstr "Znovu změřit"
 
 #: superlight/page_storage.py:237
 #, python-format
 msgid "used of %s"
-msgstr ""
+msgstr "využito z %s"
 
 #: superlight/page_storage.py:238
 #, python-format
 msgid "%s free"
-msgstr ""
+msgstr "%s volných"
 
 #: superlight/page_storage.py:241
 #, python-format
 msgid "%s are kept by the file system for the system and can't be used."
 msgstr ""
+"%s jsou vyhrazeny souborovým systémem pro potřeby systému a nelze je použít."
 
 #: superlight/page_storage.py:290
 msgid "Measuring…"
-msgstr ""
+msgstr "Měření…"
 
 #: superlight/page_storage.py:292
 msgid "There is nothing on this drive."
-msgstr ""
+msgstr "Na tomto disku nic není."
 
 #: superlight/page_storage.py:410
 msgid "Some files could not be deleted"
-msgstr ""
+msgstr "Některé soubory se nepodařilo odstranit"
 
 #: superlight/page_storage.py:421
 msgid "Explore Home Folder…"
-msgstr ""
+msgstr "Prozkoumat domovskou složku…"
 
 #: superlight/page_storage.py:424
 msgid "Explore File System…"
-msgstr ""
+msgstr "Prozkoumat souborový systém…"
 
 #: superlight/page_storage.py:424
 msgid "Explore Folders…"
-msgstr ""
+msgstr "Prozkoumat složky…"
 
 #: superlight/view_folders.py:29 superlight/chunks/flatpak.py:41
 msgid "Back to the overview"
-msgstr ""
+msgstr "Zpět na přehled"
 
 #: superlight/view_folders.py:75
 msgid "Share"
-msgstr ""
+msgstr "Sdílení"
 
 #: superlight/view_folders.py:80 superlight/chunks/flatpak.py:75
 #: superlight/chunks/steam.py:99
 msgid "Size"
-msgstr ""
+msgstr "Velikost"
 
 #. Translators: File or folder
 #: superlight/view_folders.py:87
 msgid "Modified"
-msgstr ""
+msgstr "Změněno"
 
 #: superlight/view_folders.py:109
 msgid "Show in File Manager"
-msgstr ""
+msgstr "Zobrazit ve správci souborů"
 
 #: superlight/view_folders.py:112 superlight/view_folders.py:290
 #: superlight/view_folders.py:350
 msgid "Move to Trash"
-msgstr ""
+msgstr "Přesunout do koše"
 
 #: superlight/view_folders.py:151
 msgid "Home"
-msgstr ""
+msgstr "Domů"
 
 #: superlight/view_folders.py:155
 msgid "File System"
-msgstr ""
+msgstr "Souborový systém"
 
 #: superlight/view_folders.py:230
 msgid "There is nothing in this folder."
-msgstr ""
+msgstr "Tato složka je prázdná"
 
 #: superlight/view_folders.py:233
 msgid "Folders you can't read are left out of the sizes."
 msgstr ""
+"Složky, ke kterým nemáte přístup pro čtení, nejsou do velikostí zahrnuty."
 
 #: superlight/view_folders.py:253
 msgid "Can't be read"
-msgstr ""
+msgstr "Nelze přečíst"
 
 #: superlight/view_folders.py:291 superlight/view_folders.py:373
 msgid "Delete"
-msgstr ""
+msgstr "Smazat"
 
 #: superlight/view_folders.py:331 superlight/chunks/flatpak.py:183
 #: superlight/chunks/steam.py:282
 #, python-format
 msgid "%(count)d selected, %(size)s"
 msgid_plural "%(count)d selected, %(size)s"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%(count)d vybraná, %(size)s"
+msgstr[1] "%(count)d vybrané, %(size)s"
+msgstr[2] "%(count)d vybraných, %(size)s"
 
 #: superlight/view_folders.py:334
 #, python-format
 msgid "%(count)d item, %(size)s"
 msgid_plural "%(count)d items, %(size)s"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%(count)d položka, %(size)s"
+msgstr[1] "%(count)d položky, %(size)s"
+msgstr[2] "%(count)d položek, %(size)s"
 
 #: superlight/view_folders.py:343
 #, python-format
 msgid "Move \"%s\" to the trash?"
-msgstr ""
+msgstr "Přesunout „%s“ do koše?"
 
 #: superlight/view_folders.py:345
 #, python-format
 msgid "Move %d item to the trash?"
 msgid_plural "Move %d items to the trash?"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Přesunout %d položku do koše?"
+msgstr[1] "Přesunout %d položky do koše?"
+msgstr[2] "Přesunout %d položek do koše?"
 
 #: superlight/view_folders.py:348
 #, python-format
 msgid "%s will be freed when the trash is emptied."
-msgstr ""
+msgstr "Po vysypání koše bude uvolněno %s."
 
 #: superlight/view_folders.py:359
 msgid "Could not move it to the trash"
-msgstr ""
+msgstr "Přesunutí do koše se nepodařilo"
 
 #: superlight/view_folders.py:366
 #, python-format
 msgid "Permanently delete \"%s\"?"
-msgstr ""
+msgstr "Trvale odstranit „%s“?"
 
 #: superlight/view_folders.py:368
 #, python-format
 msgid "Permanently delete %d item?"
 msgid_plural "Permanently delete %d items?"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Trvale odstranit %d položku?"
+msgstr[1] "Trvale odstranit %d položky?"
+msgstr[2] "Trvale odstranit %d položek?"
 
 #: superlight/view_folders.py:371
 #, python-format
 msgid "%s will be freed. This can't be undone."
-msgstr ""
+msgstr "Bude uvolněno %s. Toto nelze vrátit zpět."
 
 #: superlight/view_folders.py:382
 msgid "Could not delete it"
-msgstr ""
+msgstr "Mazání se nepodařilo"
 
 #: superlight/chunks/cache.py:10
 msgid "Cache"
-msgstr ""
+msgstr "Mezipaměť"
 
 #: superlight/chunks/cache.py:20
 msgid "Clear Cache…"
-msgstr ""
+msgstr "Vyprázdnit mezipaměť…"
 
 #: superlight/chunks/cache.py:20
 msgid "Clear the cache?"
-msgstr ""
+msgstr "Vymazat mezipaměť?"
 
 #: superlight/chunks/cache.py:21
 #, python-format
@@ -893,128 +949,132 @@ msgid ""
 "%s of temporary files will be deleted. Programs can be slower the first time "
 "they start afterwards."
 msgstr ""
+"Bude odstraněno %s dočasných souborů. Programy mohou být při prvním "
+"následném spuštění pomalejší."
 
 #: superlight/chunks/cache.py:23
 msgid "Clear Cache"
-msgstr ""
+msgstr "Vymazat mezipaměť"
 
 #: superlight/chunks/flatpak.py:44 superlight/chunks/flatpak.py:201
 msgid "Flatpak"
-msgstr ""
+msgstr "Flatpak"
 
 #: superlight/chunks/flatpak.py:70
 msgid "Type"
-msgstr ""
+msgstr "Typ"
 
 #: superlight/chunks/flatpak.py:70
 msgid "Installation"
-msgstr ""
+msgstr "Instalace"
 
 #: superlight/chunks/flatpak.py:131
 msgid "App"
-msgstr ""
+msgstr "Aplikace"
 
 #: superlight/chunks/flatpak.py:131
 msgid "Runtime"
-msgstr ""
+msgstr "Prostředí"
 
 #: superlight/chunks/flatpak.py:132
 msgid "System"
-msgstr ""
+msgstr "Systém"
 
 #: superlight/chunks/flatpak.py:187
 #, python-format
 msgid "%(count)d app, %(size)s"
 msgid_plural "%(count)d apps, %(size)s"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%(count)d aplikace, %(size)s"
+msgstr[1] "%(count)d aplikace, %(size)s"
+msgstr[2] "%(count)d aplikací, %(size)s"
 
 #: superlight/chunks/hidden_files.py:12
 msgid "Hidden files"
-msgstr ""
+msgstr "Skryté soubory"
 
 #: superlight/chunks/logs.py:8
 msgid "Log files"
-msgstr ""
+msgstr "Log soubory"
 
 #: superlight/chunks/other.py:10
 msgid "Other"
-msgstr ""
+msgstr "Ostatní"
 
 #: superlight/chunks/personal_files.py:14
 msgid "Personal files"
-msgstr ""
+msgstr "Osobní soubory"
 
 #: superlight/chunks/snapshots.py:14
 msgid "System Snapshots"
-msgstr ""
+msgstr "Body obnovení systému"
 
 #: superlight/chunks/steam.py:66
 msgid "Back"
-msgstr ""
+msgstr "Zpět"
 
 #: superlight/chunks/steam.py:69
 msgid "Steam games"
-msgstr ""
+msgstr "Steam hry"
 
 #: superlight/chunks/steam.py:95
 msgid "Drive"
-msgstr ""
+msgstr "Zařízení"
 
 #: superlight/chunks/steam.py:105
 msgid "Last played"
-msgstr ""
+msgstr "Naposledy hráno"
 
 #: superlight/chunks/steam.py:215
 msgid "Left over from removed games"
-msgstr ""
+msgstr "Pozůstatky po odstraněných hrách"
 
 #: superlight/chunks/steam.py:269
 msgid "Never"
-msgstr ""
+msgstr "Nikdy"
 
 #: superlight/chunks/steam.py:286
 #, python-format
 msgid "%(count)d game, %(size)s"
 msgid_plural "%(count)d games, %(size)s"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%(count)d hra, %(size)s"
+msgstr[1] "%(count)d hry, %(size)s"
+msgstr[2] "%(count)d her, %(size)s"
 
 #: superlight/chunks/steam.py:300
 msgid "Steam"
-msgstr ""
+msgstr "Steam"
 
 #: superlight/chunks/system_cache.py:8
 msgid "System cache"
-msgstr ""
+msgstr "Systémová mezipaměť"
 
 #: superlight/chunks/temp_files.py:8
 msgid "Temp files"
-msgstr ""
+msgstr "Dočasné soubory"
 
 #: superlight/chunks/trash.py:15
 msgid "Trash"
-msgstr ""
+msgstr "Koš"
 
 #. Translators: Trash
 #: superlight/chunks/trash.py:50
 msgctxt "trash"
 msgid "Empty"
-msgstr ""
+msgstr "Prázdný"
 
 #: superlight/chunks/trash.py:69
 msgid "Empty Trash…"
-msgstr ""
+msgstr "Vysypat koš…"
 
 #: superlight/chunks/trash.py:69
 msgid "Empty the trash?"
-msgstr ""
+msgstr "Vysypat koš?"
 
 #: superlight/chunks/trash.py:70
 #, python-format
 msgid "%s will be deleted for good."
-msgstr ""
+msgstr "%s bude nadobro smazáno."
 
 #: superlight/chunks/trash.py:70
 msgid "Empty Trash"
-msgstr ""
+msgstr "Vysypat Koš"

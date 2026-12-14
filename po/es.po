@@ -7,22 +7,22 @@ msgid ""
 msgstr ""
 "Project-Id-Version: linuxmint\n"
 "Report-Msgid-Bugs-To: FULL NAME <EMAIL@ADDRESS>\n"
-"POT-Creation-Date: 2026-10-26 13:29+0000\n"
-"PO-Revision-Date: 2026-10-29 17:29+0000\n"
+"POT-Creation-Date: 2026-12-13 11:31+0000\n"
+"PO-Revision-Date: 2026-12-14 01:08+0000\n"
 "Last-Translator: Marcos Sánchez <Unknown>\n"
 "Language-Team: Spanish <es@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Launchpad-Export-Date: 2026-11-24 12:02+0000\n"
-"X-Generator: Launchpad (build 012091084314157d19ae714f55ef4c582ff0feb5)\n"
+"X-Launchpad-Export-Date: 2026-12-14 12:50+0000\n"
+"X-Generator: Launchpad (build f0ec40ff678377d166ab3b4f3cbe1631738a6d91)\n"
 
 #: data/org.x.superlight.desktop.in:2 superlight/application.py:22
 #: superlight/application.py:35 superlight/application.py:164
 #: superlight/application.py:174
 msgid "System Monitor"
-msgstr "Monitor del sistema"
+msgstr "Monitor de sistema"
 
 #: data/org.x.superlight.desktop.in:3
 msgid "Monitor system resources and processes"
@@ -58,7 +58,7 @@ msgid "Apps"
 msgstr "Aplicaciones"
 
 #: superlight/application.py:84 superlight/page_battery.py:18
-#: superlight/page_battery.py:273
+#: superlight/page_battery.py:274
 msgid "Battery"
 msgstr "Batería"
 
@@ -70,33 +70,33 @@ msgstr "Unidad del sistema"
 msgid "< 1 kB/s"
 msgstr "< 1 kB/s"
 
-#: superlight/common_graphs.py:47 superlight/__init__.py:48
+#: superlight/common_graphs.py:47 superlight/__init__.py:65
 #, python-format
 msgid "%s/s"
 msgstr "%s/s"
 
-#: superlight/common_graphs.py:138
+#: superlight/common_graphs.py:150
 msgid "1 min"
 msgstr "1 minuto"
 
-#: superlight/common_graphs.py:138
+#: superlight/common_graphs.py:150
 #, python-format
 msgid "%d secs"
 msgstr "%d seg"
 
-#: superlight/common_graphs.py:458 superlight/page_resources.py:148
-#: superlight/page_resources.py:149
+#: superlight/common_graphs.py:477 superlight/page_resources.py:194
+#: superlight/page_resources.py:195
 #, python-format
 msgid "%d °C"
 msgstr "%d °C"
 
-#: superlight/common_graphs.py:479
+#: superlight/common_graphs.py:498
 #, python-format
 msgid "Fan %d"
 msgstr "Ventilador %d"
 
-#: superlight/common_graphs.py:495 superlight/page_resources.py:157
-#: superlight/page_resources.py:158
+#: superlight/common_graphs.py:514 superlight/page_resources.py:199
+#: superlight/page_resources.py:200
 #, python-format
 msgid "%d RPM"
 msgstr "%d RPM"
@@ -109,75 +109,100 @@ msgstr "Usar valores predeterminados"
 msgid "Unknown GPU"
 msgstr "GPU desconocida"
 
+#. Translators: Abbreviation for kilobytes (1000 bytes)
+#: superlight/__init__.py:19
+msgid "kB"
+msgstr "kB"
+
+#. Translators: Abbreviation for megabytes (1000 kilobytes)
+#: superlight/__init__.py:21
+msgid "MB"
+msgstr "MB"
+
+#. Translators: Abbreviation for gigabytes (1000 megabytes)
+#: superlight/__init__.py:23
+msgid "GB"
+msgstr "GB"
+
+#. Translators: Abbreviation for terabytes (1000 gigabytes)
+#: superlight/__init__.py:25
+msgid "TB"
+msgstr "TB"
+
+#. Translators: Abbreviation for petabytes (1000 terabytes)
+#: superlight/__init__.py:27
+msgid "PB"
+msgstr "PB"
+
 #. Translators: Priority
-#: superlight/__init__.py:56
+#: superlight/__init__.py:73
 msgid "Very High"
 msgstr "Muy alta"
 
 #. Translators: Priority
-#: superlight/__init__.py:59
+#: superlight/__init__.py:76
 msgid "High"
 msgstr "Alta"
 
 #. Translators: Priority
-#: superlight/__init__.py:62
+#: superlight/__init__.py:79
 msgid "Normal"
 msgstr "Normal"
 
 #. Translators: Priority
-#: superlight/__init__.py:65
+#: superlight/__init__.py:82
 msgid "Low"
 msgstr "Baja"
 
 #. Translators: Priority
-#: superlight/__init__.py:67
+#: superlight/__init__.py:84
 msgid "Very Low"
 msgstr "Muy baja"
 
-#: superlight/__init__.py:76
+#: superlight/__init__.py:93
 #, python-format
 msgid "Today, %s"
 msgstr "Hoy, %s"
 
-#: superlight/__init__.py:78
+#: superlight/__init__.py:95
 #, python-format
 msgid "Yesterday, %s"
 msgstr "Ayer, %s"
 
 #. Translators: Process
-#: superlight/__init__.py:83
+#: superlight/__init__.py:100
 msgid "Running"
 msgstr "Corriendo"
 
 #. Translators: Process
-#: superlight/__init__.py:85
+#: superlight/__init__.py:102
 msgid "Sleeping"
 msgstr "Durmiendo"
 
-#: superlight/__init__.py:86
+#: superlight/__init__.py:103
 msgid "Disk Sleep"
 msgstr "Suspensión del disco"
 
 #. Translators: Process
-#: superlight/__init__.py:88
+#: superlight/__init__.py:105
 msgid "Stopped"
 msgstr "Detenido"
 
-#: superlight/__init__.py:89
+#: superlight/__init__.py:106
 msgid "Tracing Stop"
 msgstr "Detención del trazado"
 
-#: superlight/__init__.py:90
+#: superlight/__init__.py:107
 msgid "Zombie"
 msgstr "Zombie"
 
 #. Translators: Process
-#: superlight/__init__.py:92
+#: superlight/__init__.py:109
 msgid "Dead"
 msgstr "Muerto"
 
 #. Translators: Process
-#: superlight/__init__.py:94
+#: superlight/__init__.py:111
 msgctxt "process state"
 msgid "Idle"
 msgstr "En reposo"
@@ -195,7 +220,7 @@ msgid "Started"
 msgstr "Iniciado"
 
 #: superlight/page_apps.py:21 superlight/page_processes.py:25
-#: superlight/page_resources.py:127
+#: superlight/page_resources.py:170
 msgid "CPU"
 msgstr "CPU"
 
@@ -204,13 +229,13 @@ msgid "CPU Time"
 msgstr "Tiempo de CPU"
 
 #: superlight/page_apps.py:23 superlight/page_processes.py:27
-#: superlight/page_resources.py:134 superlight/page_resources.py:135
+#: superlight/page_resources.py:179
 msgid "Memory"
 msgstr "Memoria"
 
 #: superlight/page_apps.py:24 superlight/page_processes.py:31
-#: superlight/page_resources.py:137 superlight/page_resources.py:139
-#: superlight/page_resources.py:141 superlight/chunks/swap.py:11
+#: superlight/page_resources.py:183 superlight/page_resources.py:188
+#: superlight/chunks/swap.py:11
 msgid "Swap"
 msgstr "Intercambio"
 
@@ -231,8 +256,7 @@ msgid "Disk Write Total"
 msgstr "Escritura total en el disco"
 
 #: superlight/page_apps.py:29 superlight/page_processes.py:36
-#: superlight/page_resources.py:130 superlight/page_resources.py:131
-#: superlight/page_resources.py:133
+#: superlight/page_resources.py:174 superlight/page_resources.py:177
 msgid "GPU"
 msgstr "GPU"
 
@@ -249,7 +273,7 @@ msgid "Video Decoder"
 msgstr "Decodificador de video"
 
 #: superlight/page_apps.py:48 superlight/page_apps.py:49
-#: superlight/page_apps.py:216
+#: superlight/page_apps.py:234
 msgid "End Application"
 msgstr "Cerrar la aplicación"
 
@@ -303,15 +327,15 @@ msgstr "Continuar con la aplicación"
 msgid "Could not continue the application"
 msgstr "No se ha podido continuar con la aplicación"
 
-#: superlight/page_apps.py:147
+#: superlight/page_apps.py:165
 msgid "Pauses the application"
 msgstr "Pausa la aplicación"
 
-#: superlight/page_apps.py:210 superlight/page_processes.py:157
+#: superlight/page_apps.py:228 superlight/page_processes.py:162
 msgid "Search"
 msgstr "Buscar"
 
-#: superlight/page_apps.py:336 superlight/page_processes.py:350
+#: superlight/page_apps.py:354 superlight/page_processes.py:361
 #: superlight/page_storage.py:366 superlight/view_folders.py:349
 #: superlight/view_folders.py:372
 msgid "Cancel"
@@ -462,7 +486,7 @@ msgstr "1 semana"
 msgid "Charge"
 msgstr "Carga"
 
-#: superlight/page_battery.py:57 superlight/page_battery.py:217
+#: superlight/page_battery.py:57 superlight/page_battery.py:218
 msgid "Power"
 msgstr "Energía"
 
@@ -480,74 +504,94 @@ msgid_plural "%d minutes"
 msgstr[0] "%d minuto"
 msgstr[1] "%d minutos"
 
-#: superlight/page_battery.py:162
+#. Translators: Abbreviation for watts
+#: superlight/page_battery.py:159 superlight/page_battery.py:327
+msgid "W"
+msgstr "W"
+
+#: superlight/page_battery.py:163
 #, python-format
 msgid "%d d"
 msgstr "%d día"
 
-#: superlight/page_battery.py:164
+#: superlight/page_battery.py:165
 #, python-format
 msgid "%s h"
 msgstr "%s hora"
 
-#: superlight/page_battery.py:165
+#: superlight/page_battery.py:166
 #, python-format
 msgid "%d min"
 msgstr "%d min"
 
-#: superlight/page_battery.py:205
+#: superlight/page_battery.py:206
 msgid "Details"
 msgstr "Detalles"
 
-#: superlight/page_battery.py:215
+#: superlight/page_battery.py:216
 msgid "Vendor"
 msgstr "Marca"
 
-#: superlight/page_battery.py:215
+#: superlight/page_battery.py:216
 msgid "Model"
 msgstr "Modelo"
 
-#: superlight/page_battery.py:215
+#: superlight/page_battery.py:216
 msgid "Technology"
 msgstr "Tecnología"
 
-#: superlight/page_battery.py:216
+#: superlight/page_battery.py:217
 msgid "Energy"
 msgstr "Energía"
 
-#: superlight/page_battery.py:216
+#: superlight/page_battery.py:217
 msgid "Energy when full"
 msgstr "Energía con la batería llena"
 
-#: superlight/page_battery.py:217
+#: superlight/page_battery.py:218
 msgid "Health"
 msgstr "Estado"
 
-#: superlight/page_battery.py:217
+#: superlight/page_battery.py:218
 msgid "Voltage"
 msgstr "Voltaje"
 
-#: superlight/page_battery.py:218
+#: superlight/page_battery.py:219
 msgid "Charge cycles"
 msgstr "Ciclos de carga"
 
-#: superlight/page_battery.py:218 superlight/page_resources.py:57
+#: superlight/page_battery.py:219 superlight/page_resources.py:60
 msgid "Temperature"
 msgstr "Temperatura"
 
-#: superlight/page_battery.py:245
+#: superlight/page_battery.py:246
 msgid "No history is available for this device yet"
 msgstr "Aún no hay historial disponible para este dispositivo"
 
-#: superlight/page_battery.py:313
+#: superlight/page_battery.py:314
 #, python-format
 msgid "%(state)s, %(time)s remaining"
 msgstr "%(state)s, %(time)s restantes"
 
-#: superlight/page_battery.py:315
+#: superlight/page_battery.py:316
 #, python-format
 msgid "%(state)s, %(time)s until full"
 msgstr "%(state)s, %(time)s hasta que se llene"
+
+#. Translators: Abbreviation for watt-hours
+#: superlight/page_battery.py:324 superlight/page_battery.py:325
+msgid "Wh"
+msgstr "Wh"
+
+#. Translators: Abbreviation for volts
+#: superlight/page_battery.py:329
+msgid "V"
+msgstr "V"
+
+#. Translators: Abbreviation for degrees Celsius
+#: superlight/page_battery.py:332
+msgid "°C"
+msgstr "°C"
 
 #: superlight/page_processes.py:17
 msgid "PID"
@@ -586,7 +630,7 @@ msgid "Shared Memory"
 msgstr "Memoria compartida"
 
 #: superlight/page_processes.py:50 superlight/page_processes.py:51
-#: superlight/page_processes.py:174
+#: superlight/page_processes.py:179
 msgid "End Process"
 msgstr "Terminar proceso"
 
@@ -646,88 +690,88 @@ msgstr "Procesos activos"
 msgid "Pauses the process"
 msgstr "Pausar el proceso"
 
-#: superlight/page_processes.py:169
+#: superlight/page_processes.py:174
 msgid "Process tree"
 msgstr "Árbol de procesos"
 
-#: superlight/page_processes.py:170
+#: superlight/page_processes.py:175
 msgid "Show each process under the one that started it"
 msgstr "Muestra cada proceso debajo del que lo inició"
 
-#: superlight/page_processes.py:369
+#: superlight/page_processes.py:380
 msgid "The selected process has already exited."
 msgstr "El proceso seleccionado ya ha salido."
 
-#: superlight/page_resources.py:37 superlight/page_resources.py:55
-#: superlight/page_resources.py:61
+#: superlight/page_resources.py:39 superlight/page_resources.py:58
+#: superlight/page_resources.py:64
 msgid "Collecting data…"
 msgstr "Recopilando datos…"
 
-#: superlight/page_resources.py:39
+#: superlight/page_resources.py:41
 msgid "Overall usage"
 msgstr "Uso general"
 
-#: superlight/page_resources.py:43
+#: superlight/page_resources.py:46
 msgid "CPU cores"
 msgstr "Núcleos de CPU"
 
-#: superlight/page_resources.py:45
+#: superlight/page_resources.py:48
 msgid "Receiving"
 msgstr "Recibido"
 
-#: superlight/page_resources.py:45
+#: superlight/page_resources.py:48
 msgid "Total Received"
 msgstr "Total recibido"
 
-#: superlight/page_resources.py:46
+#: superlight/page_resources.py:49
 msgid "Sending"
 msgstr "Enviando"
 
-#: superlight/page_resources.py:46
+#: superlight/page_resources.py:49
 msgid "Total Sent"
 msgstr "Total enviado"
 
-#: superlight/page_resources.py:47
+#: superlight/page_resources.py:50
 msgid "Network"
 msgstr "Red"
 
-#: superlight/page_resources.py:49
+#: superlight/page_resources.py:52
 msgid "Reading"
 msgstr "Lectura"
 
-#: superlight/page_resources.py:49
+#: superlight/page_resources.py:52
 msgid "Total Read"
 msgstr "Lectura total"
 
-#: superlight/page_resources.py:50
+#: superlight/page_resources.py:53
 msgid "Writing"
 msgstr "Escritura"
 
-#: superlight/page_resources.py:50
+#: superlight/page_resources.py:53
 msgid "Total Written"
 msgstr "Total de escritura"
 
-#: superlight/page_resources.py:51
+#: superlight/page_resources.py:54
 msgid "Disk"
 msgstr "Disco"
 
-#: superlight/page_resources.py:63
+#: superlight/page_resources.py:66
 msgid "Fan Speed"
 msgstr "Velocidad del ventilador"
 
-#: superlight/page_resources.py:120
+#: superlight/page_resources.py:163
 msgid "Offline"
 msgstr "Desconectado"
 
-#: superlight/page_resources.py:133
+#: superlight/page_resources.py:177
 msgid "Usage unavailable from driver"
-msgstr "El controlador no infomra del uso"
+msgstr "El controlador no informa el uso"
 
-#: superlight/page_resources.py:141
+#: superlight/page_resources.py:188
 msgid "Not configured"
 msgstr "Sin configurar"
 
-#: superlight/page_resources.py:146 superlight/page_resources.py:155
+#: superlight/page_resources.py:194 superlight/page_resources.py:199
 msgid "Unavailable"
 msgstr "No disponible"
 

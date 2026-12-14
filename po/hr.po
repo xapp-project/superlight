@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: linuxmint\n"
 "Report-Msgid-Bugs-To: FULL NAME <EMAIL@ADDRESS>\n"
-"POT-Creation-Date: 2026-10-26 13:29+0000\n"
-"PO-Revision-Date: 2026-11-21 11:17+0000\n"
+"POT-Creation-Date: 2026-12-13 11:31+0000\n"
+"PO-Revision-Date: 2026-12-11 11:44+0000\n"
 "Last-Translator: Niko Košćina <nikokoscina@icloud.com>\n"
 "Language-Team: Croatian <hr@li.org>\n"
 "MIME-Version: 1.0\n"
@@ -16,8 +16,8 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
 "n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
-"X-Launchpad-Export-Date: 2026-11-24 12:02+0000\n"
-"X-Generator: Launchpad (build 012091084314157d19ae714f55ef4c582ff0feb5)\n"
+"X-Launchpad-Export-Date: 2026-12-14 12:50+0000\n"
+"X-Generator: Launchpad (build f0ec40ff678377d166ab3b4f3cbe1631738a6d91)\n"
 
 #: data/org.x.superlight.desktop.in:2 superlight/application.py:22
 #: superlight/application.py:35 superlight/application.py:164
@@ -27,7 +27,7 @@ msgstr "Nadgledatelj sustava"
 
 #: data/org.x.superlight.desktop.in:3
 msgid "Monitor system resources and processes"
-msgstr ""
+msgstr "Pratite sustavne resurse i procese"
 
 #: data/org.x.superlight.desktop.in:9
 msgid "system;monitor;resources;processes;cpu;memory;task manager;"
@@ -59,7 +59,7 @@ msgid "Apps"
 msgstr "Aplikacije"
 
 #: superlight/application.py:84 superlight/page_battery.py:18
-#: superlight/page_battery.py:273
+#: superlight/page_battery.py:274
 msgid "Battery"
 msgstr "Baterija"
 
@@ -71,33 +71,33 @@ msgstr "Sustavni pogon"
 msgid "< 1 kB/s"
 msgstr "< 1 kB/s"
 
-#: superlight/common_graphs.py:47 superlight/__init__.py:48
+#: superlight/common_graphs.py:47 superlight/__init__.py:65
 #, python-format
 msgid "%s/s"
 msgstr "%s/s"
 
-#: superlight/common_graphs.py:138
+#: superlight/common_graphs.py:150
 msgid "1 min"
 msgstr "1 min"
 
-#: superlight/common_graphs.py:138
+#: superlight/common_graphs.py:150
 #, python-format
 msgid "%d secs"
 msgstr "%d sekundi"
 
-#: superlight/common_graphs.py:458 superlight/page_resources.py:148
-#: superlight/page_resources.py:149
+#: superlight/common_graphs.py:477 superlight/page_resources.py:194
+#: superlight/page_resources.py:195
 #, python-format
 msgid "%d °C"
 msgstr "%d °C"
 
-#: superlight/common_graphs.py:479
+#: superlight/common_graphs.py:498
 #, python-format
 msgid "Fan %d"
 msgstr "Ventilator %d"
 
-#: superlight/common_graphs.py:495 superlight/page_resources.py:157
-#: superlight/page_resources.py:158
+#: superlight/common_graphs.py:514 superlight/page_resources.py:199
+#: superlight/page_resources.py:200
 #, python-format
 msgid "%d RPM"
 msgstr "%d RPM"
@@ -110,75 +110,100 @@ msgstr "Koristi uobičajeno"
 msgid "Unknown GPU"
 msgstr "Nepoznata GPU"
 
+#. Translators: Abbreviation for kilobytes (1000 bytes)
+#: superlight/__init__.py:19
+msgid "kB"
+msgstr ""
+
+#. Translators: Abbreviation for megabytes (1000 kilobytes)
+#: superlight/__init__.py:21
+msgid "MB"
+msgstr ""
+
+#. Translators: Abbreviation for gigabytes (1000 megabytes)
+#: superlight/__init__.py:23
+msgid "GB"
+msgstr ""
+
+#. Translators: Abbreviation for terabytes (1000 gigabytes)
+#: superlight/__init__.py:25
+msgid "TB"
+msgstr ""
+
+#. Translators: Abbreviation for petabytes (1000 terabytes)
+#: superlight/__init__.py:27
+msgid "PB"
+msgstr ""
+
 #. Translators: Priority
-#: superlight/__init__.py:56
+#: superlight/__init__.py:73
 msgid "Very High"
 msgstr "Vrlo visoka"
 
 #. Translators: Priority
-#: superlight/__init__.py:59
+#: superlight/__init__.py:76
 msgid "High"
 msgstr "Visoka"
 
 #. Translators: Priority
-#: superlight/__init__.py:62
+#: superlight/__init__.py:79
 msgid "Normal"
 msgstr "Normalno"
 
 #. Translators: Priority
-#: superlight/__init__.py:65
+#: superlight/__init__.py:82
 msgid "Low"
 msgstr "Niska"
 
 #. Translators: Priority
-#: superlight/__init__.py:67
+#: superlight/__init__.py:84
 msgid "Very Low"
 msgstr "Vrlo nizak"
 
-#: superlight/__init__.py:76
+#: superlight/__init__.py:93
 #, python-format
 msgid "Today, %s"
 msgstr "Danas, %s"
 
-#: superlight/__init__.py:78
+#: superlight/__init__.py:95
 #, python-format
 msgid "Yesterday, %s"
 msgstr "Jučer, %s"
 
 #. Translators: Process
-#: superlight/__init__.py:83
+#: superlight/__init__.py:100
 msgid "Running"
 msgstr "U tijeku"
 
 #. Translators: Process
-#: superlight/__init__.py:85
+#: superlight/__init__.py:102
 msgid "Sleeping"
 msgstr "Spavanje"
 
-#: superlight/__init__.py:86
+#: superlight/__init__.py:103
 msgid "Disk Sleep"
-msgstr ""
+msgstr "Mirovanje diska"
 
 #. Translators: Process
-#: superlight/__init__.py:88
+#: superlight/__init__.py:105
 msgid "Stopped"
 msgstr "Zaustavljeno"
 
-#: superlight/__init__.py:89
+#: superlight/__init__.py:106
 msgid "Tracing Stop"
-msgstr ""
+msgstr "Zaustavljanje praćenja"
 
-#: superlight/__init__.py:90
+#: superlight/__init__.py:107
 msgid "Zombie"
 msgstr "Zombi"
 
 #. Translators: Process
-#: superlight/__init__.py:92
+#: superlight/__init__.py:109
 msgid "Dead"
 msgstr "Mrtav"
 
 #. Translators: Process
-#: superlight/__init__.py:94
+#: superlight/__init__.py:111
 msgctxt "process state"
 msgid "Idle"
 msgstr "Mirovanje"
@@ -196,7 +221,7 @@ msgid "Started"
 msgstr "Pokrenuto"
 
 #: superlight/page_apps.py:21 superlight/page_processes.py:25
-#: superlight/page_resources.py:127
+#: superlight/page_resources.py:170
 msgid "CPU"
 msgstr "CPU"
 
@@ -205,35 +230,34 @@ msgid "CPU Time"
 msgstr "CPU vrijeme"
 
 #: superlight/page_apps.py:23 superlight/page_processes.py:27
-#: superlight/page_resources.py:134 superlight/page_resources.py:135
+#: superlight/page_resources.py:179
 msgid "Memory"
 msgstr "Memorija"
 
 #: superlight/page_apps.py:24 superlight/page_processes.py:31
-#: superlight/page_resources.py:137 superlight/page_resources.py:139
-#: superlight/page_resources.py:141 superlight/chunks/swap.py:11
+#: superlight/page_resources.py:183 superlight/page_resources.py:188
+#: superlight/chunks/swap.py:11
 msgid "Swap"
 msgstr "Swap (Virtualna memorija)"
 
 #: superlight/page_apps.py:25 superlight/page_processes.py:32
 msgid "Disk Read"
-msgstr ""
+msgstr "Čitanje diska"
 
 #: superlight/page_apps.py:26 superlight/page_processes.py:33
 msgid "Disk Write"
-msgstr ""
+msgstr "Zapisivanje na disk"
 
 #: superlight/page_apps.py:27 superlight/page_processes.py:34
 msgid "Disk Read Total"
-msgstr ""
+msgstr "Ukupno čitanje diska"
 
 #: superlight/page_apps.py:28 superlight/page_processes.py:35
 msgid "Disk Write Total"
-msgstr ""
+msgstr "Ukupno zapisivanje na disk"
 
 #: superlight/page_apps.py:29 superlight/page_processes.py:36
-#: superlight/page_resources.py:130 superlight/page_resources.py:131
-#: superlight/page_resources.py:133
+#: superlight/page_resources.py:174 superlight/page_resources.py:177
 msgid "GPU"
 msgstr "GPU"
 
@@ -243,14 +267,14 @@ msgstr "Video memorija"
 
 #: superlight/page_apps.py:31 superlight/page_processes.py:38
 msgid "Video Encoder"
-msgstr ""
+msgstr "Video koder"
 
 #: superlight/page_apps.py:32 superlight/page_processes.py:39
 msgid "Video Decoder"
-msgstr ""
+msgstr "Video dekoder"
 
 #: superlight/page_apps.py:48 superlight/page_apps.py:49
-#: superlight/page_apps.py:216
+#: superlight/page_apps.py:234
 msgid "End Application"
 msgstr "Završi Aplikaciju"
 
@@ -262,10 +286,11 @@ msgstr "Završi \"%s\"?"
 #: superlight/page_apps.py:49
 msgid "All its processes will be asked to quit. They may lose unsaved work."
 msgstr ""
+"Svi njegovi procesi će biti zatraženi da prestanu. Možda izgube nečuvan rad."
 
 #: superlight/page_apps.py:50
 msgid "Could not end the application"
-msgstr ""
+msgstr "Nije moguće završiti aplikaciju"
 
 #: superlight/page_apps.py:51 superlight/page_apps.py:52
 msgid "Kill Application"
@@ -279,10 +304,12 @@ msgstr "Ubi \"%s\"?"
 #: superlight/page_apps.py:52
 msgid "All its processes will stop immediately. Unsaved work may be lost."
 msgstr ""
+"Svi njegovi procesi će se odmah zaustaviti. Nespremljeni rad može biti "
+"izgubljen."
 
 #: superlight/page_apps.py:53
 msgid "Could not kill the application"
-msgstr ""
+msgstr "Nije moguće prekinuti aplikaciju"
 
 #: superlight/page_apps.py:54
 msgid "Stop Application"
@@ -290,7 +317,7 @@ msgstr "Zaustavi aplikaciju"
 
 #: superlight/page_apps.py:54
 msgid "Could not stop the application"
-msgstr ""
+msgstr "Nije moguće zaustaviti aplikaciju"
 
 #: superlight/page_apps.py:55
 msgid "Continue Application"
@@ -300,15 +327,15 @@ msgstr "Nastavi aplikaciju"
 msgid "Could not continue the application"
 msgstr ""
 
-#: superlight/page_apps.py:147
+#: superlight/page_apps.py:165
 msgid "Pauses the application"
-msgstr ""
+msgstr "Pauzira aplikaciju"
 
-#: superlight/page_apps.py:210 superlight/page_processes.py:157
+#: superlight/page_apps.py:228 superlight/page_processes.py:162
 msgid "Search"
 msgstr "Pretraži"
 
-#: superlight/page_apps.py:336 superlight/page_processes.py:350
+#: superlight/page_apps.py:354 superlight/page_processes.py:361
 #: superlight/page_storage.py:366 superlight/view_folders.py:349
 #: superlight/view_folders.py:372
 msgid "Cancel"
@@ -316,7 +343,7 @@ msgstr "Otkaži"
 
 #: superlight/page_battery.py:18
 msgid "Uninterruptible Power Supply"
-msgstr ""
+msgstr "Neprekidno napajanje"
 
 #: superlight/page_battery.py:18
 msgid "Mouse"
@@ -459,7 +486,7 @@ msgstr "1 tjedan"
 msgid "Charge"
 msgstr "Napunjenost"
 
-#: superlight/page_battery.py:57 superlight/page_battery.py:217
+#: superlight/page_battery.py:57 superlight/page_battery.py:218
 msgid "Power"
 msgstr "Snaga"
 
@@ -479,73 +506,93 @@ msgstr[0] "%d minuta"
 msgstr[1] "%d minute"
 msgstr[2] "%d minuta"
 
-#: superlight/page_battery.py:162
+#. Translators: Abbreviation for watts
+#: superlight/page_battery.py:159 superlight/page_battery.py:327
+msgid "W"
+msgstr ""
+
+#: superlight/page_battery.py:163
 #, python-format
 msgid "%d d"
 msgstr "%d d"
 
-#: superlight/page_battery.py:164
+#: superlight/page_battery.py:165
 #, python-format
 msgid "%s h"
 msgstr "%s h"
 
-#: superlight/page_battery.py:165
+#: superlight/page_battery.py:166
 #, python-format
 msgid "%d min"
 msgstr "%d min"
 
-#: superlight/page_battery.py:205
+#: superlight/page_battery.py:206
 msgid "Details"
 msgstr "Detalji"
 
-#: superlight/page_battery.py:215
+#: superlight/page_battery.py:216
 msgid "Vendor"
 msgstr "Proizvođač"
 
-#: superlight/page_battery.py:215
+#: superlight/page_battery.py:216
 msgid "Model"
 msgstr "Model"
 
-#: superlight/page_battery.py:215
+#: superlight/page_battery.py:216
 msgid "Technology"
 msgstr "Tehnologija"
 
-#: superlight/page_battery.py:216
+#: superlight/page_battery.py:217
 msgid "Energy"
 msgstr "Energija"
 
-#: superlight/page_battery.py:216
+#: superlight/page_battery.py:217
 msgid "Energy when full"
 msgstr "Energija kada je napunjena"
 
-#: superlight/page_battery.py:217
+#: superlight/page_battery.py:218
 msgid "Health"
 msgstr "Zdravlje"
 
-#: superlight/page_battery.py:217
+#: superlight/page_battery.py:218
 msgid "Voltage"
 msgstr "Voltaža"
 
-#: superlight/page_battery.py:218
+#: superlight/page_battery.py:219
 msgid "Charge cycles"
 msgstr "Ciklus punjenja"
 
-#: superlight/page_battery.py:218 superlight/page_resources.py:57
+#: superlight/page_battery.py:219 superlight/page_resources.py:60
 msgid "Temperature"
 msgstr "Temperatura"
 
-#: superlight/page_battery.py:245
+#: superlight/page_battery.py:246
 msgid "No history is available for this device yet"
 msgstr ""
 
-#: superlight/page_battery.py:313
+#: superlight/page_battery.py:314
 #, python-format
 msgid "%(state)s, %(time)s remaining"
-msgstr ""
+msgstr "%(state)s, %(time)s preostalo"
 
-#: superlight/page_battery.py:315
+#: superlight/page_battery.py:316
 #, python-format
 msgid "%(state)s, %(time)s until full"
+msgstr "%(state)s, %(time)s do pune"
+
+#. Translators: Abbreviation for watt-hours
+#: superlight/page_battery.py:324 superlight/page_battery.py:325
+msgid "Wh"
+msgstr ""
+
+#. Translators: Abbreviation for volts
+#: superlight/page_battery.py:329
+msgid "V"
+msgstr ""
+
+#. Translators: Abbreviation for degrees Celsius
+#: superlight/page_battery.py:332
+msgid "°C"
 msgstr ""
 
 #: superlight/page_processes.py:17
@@ -585,17 +632,18 @@ msgid "Shared Memory"
 msgstr "Dijeljena memorija"
 
 #: superlight/page_processes.py:50 superlight/page_processes.py:51
-#: superlight/page_processes.py:174
+#: superlight/page_processes.py:179
 msgid "End Process"
 msgstr "Završi proces"
 
 #: superlight/page_processes.py:51
 msgid "The process will be asked to quit. It may lose unsaved work."
 msgstr ""
+"Proces će biti zatražen da prestane. Možda će izgubiti nespremljeni rad."
 
 #: superlight/page_processes.py:52
 msgid "Could not end the process"
-msgstr ""
+msgstr "Nije moguće završiti proces"
 
 #: superlight/page_processes.py:53 superlight/page_processes.py:54
 msgid "Kill Process"
@@ -603,7 +651,7 @@ msgstr "Uništi proces"
 
 #: superlight/page_processes.py:54
 msgid "The process will stop immediately. Unsaved work may be lost."
-msgstr ""
+msgstr "Proces će odmah prestati. Nespremljeni rad može biti izgubljen."
 
 #: superlight/page_processes.py:55
 msgid "Could not kill the process"
@@ -615,7 +663,7 @@ msgstr "Zaustavi proces"
 
 #: superlight/page_processes.py:56
 msgid "Could not stop the process"
-msgstr ""
+msgstr "Nije moguće zaustaviti proces"
 
 #: superlight/page_processes.py:57
 msgid "Continue Process"
@@ -623,7 +671,7 @@ msgstr "Nastavi proces"
 
 #: superlight/page_processes.py:58
 msgid "Could not continue the process"
-msgstr ""
+msgstr "Nije moguće nastaviti proces"
 
 #: superlight/page_processes.py:60
 msgid "All Processes"
@@ -639,102 +687,102 @@ msgstr "Aktivne procese"
 
 #: superlight/page_processes.py:70
 msgid "Pauses the process"
-msgstr ""
+msgstr "Pauzira proces"
 
-#: superlight/page_processes.py:169
+#: superlight/page_processes.py:174
 msgid "Process tree"
-msgstr ""
+msgstr "Stablo procesa"
 
-#: superlight/page_processes.py:170
+#: superlight/page_processes.py:175
 msgid "Show each process under the one that started it"
 msgstr ""
 
-#: superlight/page_processes.py:369
+#: superlight/page_processes.py:380
 msgid "The selected process has already exited."
-msgstr ""
+msgstr "Odabrani proces je već završio."
 
-#: superlight/page_resources.py:37 superlight/page_resources.py:55
-#: superlight/page_resources.py:61
+#: superlight/page_resources.py:39 superlight/page_resources.py:58
+#: superlight/page_resources.py:64
 msgid "Collecting data…"
-msgstr ""
+msgstr "Prikupljanje podataka..."
 
-#: superlight/page_resources.py:39
+#: superlight/page_resources.py:41
 msgid "Overall usage"
 msgstr "Ukupna upotreba"
 
-#: superlight/page_resources.py:43
+#: superlight/page_resources.py:46
 msgid "CPU cores"
 msgstr "CPU jezgre"
 
-#: superlight/page_resources.py:45
+#: superlight/page_resources.py:48
 msgid "Receiving"
 msgstr "Primanje"
 
-#: superlight/page_resources.py:45
+#: superlight/page_resources.py:48
 msgid "Total Received"
 msgstr "Ukupno preuzeto"
 
-#: superlight/page_resources.py:46
+#: superlight/page_resources.py:49
 msgid "Sending"
 msgstr "Slanje"
 
-#: superlight/page_resources.py:46
+#: superlight/page_resources.py:49
 msgid "Total Sent"
 msgstr "Ukupno poslano"
 
-#: superlight/page_resources.py:47
+#: superlight/page_resources.py:50
 msgid "Network"
 msgstr "Mreža"
 
-#: superlight/page_resources.py:49
+#: superlight/page_resources.py:52
 msgid "Reading"
 msgstr "Čitanje"
 
-#: superlight/page_resources.py:49
+#: superlight/page_resources.py:52
 msgid "Total Read"
-msgstr ""
+msgstr "Ukupno pročitano"
 
-#: superlight/page_resources.py:50
+#: superlight/page_resources.py:53
 msgid "Writing"
 msgstr "Zapisivanje"
 
-#: superlight/page_resources.py:50
+#: superlight/page_resources.py:53
 msgid "Total Written"
-msgstr ""
+msgstr "Ukupno napisano"
 
-#: superlight/page_resources.py:51
+#: superlight/page_resources.py:54
 msgid "Disk"
 msgstr "Disk"
 
-#: superlight/page_resources.py:63
+#: superlight/page_resources.py:66
 msgid "Fan Speed"
 msgstr "Brzina ventilatora"
 
-#: superlight/page_resources.py:120
+#: superlight/page_resources.py:163
 msgid "Offline"
 msgstr "Izvanmreže"
 
-#: superlight/page_resources.py:133
+#: superlight/page_resources.py:177
 msgid "Usage unavailable from driver"
-msgstr ""
+msgstr "Upotreba nedostupna od upravljačkog programa"
 
-#: superlight/page_resources.py:141
+#: superlight/page_resources.py:188
 msgid "Not configured"
 msgstr "Nije konfigurirano"
 
-#: superlight/page_resources.py:146 superlight/page_resources.py:155
+#: superlight/page_resources.py:194 superlight/page_resources.py:199
 msgid "Unavailable"
 msgstr "Nedostupno"
 
 #: superlight/page_storage.py:113 superlight/view_folders.py:41
 #: superlight/chunks/flatpak.py:50 superlight/chunks/steam.py:75
 msgid "Measure again"
-msgstr ""
+msgstr "Ponovno izmjerite"
 
 #: superlight/page_storage.py:237
 #, python-format
 msgid "used of %s"
-msgstr ""
+msgstr "korišten od %s"
 
 #: superlight/page_storage.py:238
 #, python-format
@@ -744,7 +792,7 @@ msgstr "%s slobodno"
 #: superlight/page_storage.py:241
 #, python-format
 msgid "%s are kept by the file system for the system and can't be used."
-msgstr ""
+msgstr "%s čuva sustav datoteka za sustav i ne može se koristiti."
 
 #: superlight/page_storage.py:290
 msgid "Measuring…"
@@ -752,15 +800,15 @@ msgstr "Mjerenje..."
 
 #: superlight/page_storage.py:292
 msgid "There is nothing on this drive."
-msgstr ""
+msgstr "Nema ništa na ovom disku."
 
 #: superlight/page_storage.py:410
 msgid "Some files could not be deleted"
-msgstr ""
+msgstr "Neke datoteke nisu mogle biti izbrisane"
 
 #: superlight/page_storage.py:421
 msgid "Explore Home Folder…"
-msgstr ""
+msgstr "Istražite kućnu mapu…"
 
 #: superlight/page_storage.py:424
 msgid "Explore File System…"
@@ -768,11 +816,11 @@ msgstr "Istraži Datotačni sustav..."
 
 #: superlight/page_storage.py:424
 msgid "Explore Folders…"
-msgstr ""
+msgstr "Istraži mape..."
 
 #: superlight/view_folders.py:29 superlight/chunks/flatpak.py:41
 msgid "Back to the overview"
-msgstr ""
+msgstr "Povratak na pregled"
 
 #: superlight/view_folders.py:75
 msgid "Share"
@@ -790,7 +838,7 @@ msgstr "Mijenjano"
 
 #: superlight/view_folders.py:109
 msgid "Show in File Manager"
-msgstr ""
+msgstr "Prikaz u upravitelju datoteka"
 
 #: superlight/view_folders.py:112 superlight/view_folders.py:290
 #: superlight/view_folders.py:350
@@ -807,7 +855,7 @@ msgstr "Datotečni sustav"
 
 #: superlight/view_folders.py:230
 msgid "There is nothing in this folder."
-msgstr ""
+msgstr "Nema ništa u ovoj mapi."
 
 #: superlight/view_folders.py:233
 msgid "Folders you can't read are left out of the sizes."
@@ -815,7 +863,7 @@ msgstr ""
 
 #: superlight/view_folders.py:253
 msgid "Can't be read"
-msgstr ""
+msgstr "Ne može se pročitati"
 
 #: superlight/view_folders.py:291 superlight/view_folders.py:373
 msgid "Delete"
@@ -888,7 +936,7 @@ msgstr "Obriši predmemoriju…"
 
 #: superlight/chunks/cache.py:20
 msgid "Clear the cache?"
-msgstr ""
+msgstr "Očisti predmemoriju?"
 
 #: superlight/chunks/cache.py:21
 #, python-format
@@ -989,7 +1037,7 @@ msgstr "Steam"
 
 #: superlight/chunks/system_cache.py:8
 msgid "System cache"
-msgstr ""
+msgstr "Predmemorija sustava"
 
 #: superlight/chunks/temp_files.py:8
 msgid "Temp files"
@@ -1016,7 +1064,7 @@ msgstr "Isprazni smeće?"
 #: superlight/chunks/trash.py:70
 #, python-format
 msgid "%s will be deleted for good."
-msgstr ""
+msgstr "%s će biti trajno izbrisan."
 
 #: superlight/chunks/trash.py:70
 msgid "Empty Trash"

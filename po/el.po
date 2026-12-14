@@ -7,16 +7,16 @@ msgid ""
 msgstr ""
 "Project-Id-Version: linuxmint\n"
 "Report-Msgid-Bugs-To: FULL NAME <EMAIL@ADDRESS>\n"
-"POT-Creation-Date: 2026-10-26 13:29+0000\n"
-"PO-Revision-Date: 2026-11-21 12:34+0000\n"
+"POT-Creation-Date: 2026-12-13 11:31+0000\n"
+"PO-Revision-Date: 2026-12-11 10:57+0000\n"
 "Last-Translator: Dimitris Spentzos <Unknown>\n"
 "Language-Team: Greek <el@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Launchpad-Export-Date: 2026-11-24 12:02+0000\n"
-"X-Generator: Launchpad (build 012091084314157d19ae714f55ef4c582ff0feb5)\n"
+"X-Launchpad-Export-Date: 2026-12-14 12:50+0000\n"
+"X-Generator: Launchpad (build f0ec40ff678377d166ab3b4f3cbe1631738a6d91)\n"
 
 #: data/org.x.superlight.desktop.in:2 superlight/application.py:22
 #: superlight/application.py:35 superlight/application.py:164
@@ -26,7 +26,7 @@ msgstr "Εποπτεία συστήματος"
 
 #: data/org.x.superlight.desktop.in:3
 msgid "Monitor system resources and processes"
-msgstr ""
+msgstr "Εποπτεία πόρων συστήματος και διεργασιών"
 
 #: data/org.x.superlight.desktop.in:9
 msgid "system;monitor;resources;processes;cpu;memory;task manager;"
@@ -60,7 +60,7 @@ msgid "Apps"
 msgstr "Εφαρμογές"
 
 #: superlight/application.py:84 superlight/page_battery.py:18
-#: superlight/page_battery.py:273
+#: superlight/page_battery.py:274
 msgid "Battery"
 msgstr "Μπαταρία"
 
@@ -72,33 +72,33 @@ msgstr "Δίσκος συστήματος"
 msgid "< 1 kB/s"
 msgstr "< 1 kB/δ"
 
-#: superlight/common_graphs.py:47 superlight/__init__.py:48
+#: superlight/common_graphs.py:47 superlight/__init__.py:65
 #, python-format
 msgid "%s/s"
 msgstr "%s/δ"
 
-#: superlight/common_graphs.py:138
+#: superlight/common_graphs.py:150
 msgid "1 min"
 msgstr "1 λεπτό"
 
-#: superlight/common_graphs.py:138
+#: superlight/common_graphs.py:150
 #, python-format
 msgid "%d secs"
 msgstr "%d δευτ."
 
-#: superlight/common_graphs.py:458 superlight/page_resources.py:148
-#: superlight/page_resources.py:149
+#: superlight/common_graphs.py:477 superlight/page_resources.py:194
+#: superlight/page_resources.py:195
 #, python-format
 msgid "%d °C"
 msgstr "%d °C"
 
-#: superlight/common_graphs.py:479
+#: superlight/common_graphs.py:498
 #, python-format
 msgid "Fan %d"
 msgstr "Ανεμιστήρας %d"
 
-#: superlight/common_graphs.py:495 superlight/page_resources.py:157
-#: superlight/page_resources.py:158
+#: superlight/common_graphs.py:514 superlight/page_resources.py:199
+#: superlight/page_resources.py:200
 #, python-format
 msgid "%d RPM"
 msgstr "%d RPM"
@@ -111,78 +111,103 @@ msgstr "Χρήση προεπιλογής"
 msgid "Unknown GPU"
 msgstr "Άγνωστη GPU"
 
+#. Translators: Abbreviation for kilobytes (1000 bytes)
+#: superlight/__init__.py:19
+msgid "kB"
+msgstr ""
+
+#. Translators: Abbreviation for megabytes (1000 kilobytes)
+#: superlight/__init__.py:21
+msgid "MB"
+msgstr ""
+
+#. Translators: Abbreviation for gigabytes (1000 megabytes)
+#: superlight/__init__.py:23
+msgid "GB"
+msgstr ""
+
+#. Translators: Abbreviation for terabytes (1000 gigabytes)
+#: superlight/__init__.py:25
+msgid "TB"
+msgstr ""
+
+#. Translators: Abbreviation for petabytes (1000 terabytes)
+#: superlight/__init__.py:27
+msgid "PB"
+msgstr ""
+
 #. Translators: Priority
-#: superlight/__init__.py:56
+#: superlight/__init__.py:73
 msgid "Very High"
 msgstr "Πολύ υψηλή"
 
 #. Translators: Priority
-#: superlight/__init__.py:59
+#: superlight/__init__.py:76
 msgid "High"
 msgstr "Υψηλή"
 
 #. Translators: Priority
-#: superlight/__init__.py:62
+#: superlight/__init__.py:79
 msgid "Normal"
 msgstr "Κανονική"
 
 #. Translators: Priority
-#: superlight/__init__.py:65
+#: superlight/__init__.py:82
 msgid "Low"
 msgstr "Χαμηλή"
 
 #. Translators: Priority
-#: superlight/__init__.py:67
+#: superlight/__init__.py:84
 msgid "Very Low"
 msgstr "Πολύ χαμηλή"
 
-#: superlight/__init__.py:76
+#: superlight/__init__.py:93
 #, python-format
 msgid "Today, %s"
 msgstr "Σήμερα, %s"
 
-#: superlight/__init__.py:78
+#: superlight/__init__.py:95
 #, python-format
 msgid "Yesterday, %s"
 msgstr "Χθες, %s"
 
 #. Translators: Process
-#: superlight/__init__.py:83
+#: superlight/__init__.py:100
 msgid "Running"
 msgstr "Σε λειτουργία"
 
 #. Translators: Process
-#: superlight/__init__.py:85
+#: superlight/__init__.py:102
 msgid "Sleeping"
 msgstr "Σε αναστολή"
 
-#: superlight/__init__.py:86
+#: superlight/__init__.py:103
 msgid "Disk Sleep"
 msgstr "Αδράνεια δίσκου"
 
 #. Translators: Process
-#: superlight/__init__.py:88
+#: superlight/__init__.py:105
 msgid "Stopped"
-msgstr ""
+msgstr "Διακόπηκε"
 
-#: superlight/__init__.py:89
+#: superlight/__init__.py:106
 msgid "Tracing Stop"
 msgstr ""
 
-#: superlight/__init__.py:90
+#: superlight/__init__.py:107
 msgid "Zombie"
 msgstr ""
 
 #. Translators: Process
-#: superlight/__init__.py:92
+#: superlight/__init__.py:109
 msgid "Dead"
 msgstr ""
 
 #. Translators: Process
-#: superlight/__init__.py:94
+#: superlight/__init__.py:111
 msgctxt "process state"
 msgid "Idle"
-msgstr ""
+msgstr "Σε αδράνεια"
 
 #: superlight/page_apps.py:17 superlight/page_processes.py:16
 #: superlight/view_folders.py:61 superlight/chunks/flatpak.py:64
@@ -197,7 +222,7 @@ msgid "Started"
 msgstr ""
 
 #: superlight/page_apps.py:21 superlight/page_processes.py:25
-#: superlight/page_resources.py:127
+#: superlight/page_resources.py:170
 msgid "CPU"
 msgstr "CPU"
 
@@ -206,13 +231,13 @@ msgid "CPU Time"
 msgstr "Χρόνος CPU"
 
 #: superlight/page_apps.py:23 superlight/page_processes.py:27
-#: superlight/page_resources.py:134 superlight/page_resources.py:135
+#: superlight/page_resources.py:179
 msgid "Memory"
 msgstr "Μνήμη"
 
 #: superlight/page_apps.py:24 superlight/page_processes.py:31
-#: superlight/page_resources.py:137 superlight/page_resources.py:139
-#: superlight/page_resources.py:141 superlight/chunks/swap.py:11
+#: superlight/page_resources.py:183 superlight/page_resources.py:188
+#: superlight/chunks/swap.py:11
 msgid "Swap"
 msgstr "Swap"
 
@@ -233,8 +258,7 @@ msgid "Disk Write Total"
 msgstr "Σύνολο εγγραφής δίσκου"
 
 #: superlight/page_apps.py:29 superlight/page_processes.py:36
-#: superlight/page_resources.py:130 superlight/page_resources.py:131
-#: superlight/page_resources.py:133
+#: superlight/page_resources.py:174 superlight/page_resources.py:177
 msgid "GPU"
 msgstr "GPU"
 
@@ -251,7 +275,7 @@ msgid "Video Decoder"
 msgstr "Αποκωδικοποιητής βίντεο"
 
 #: superlight/page_apps.py:48 superlight/page_apps.py:49
-#: superlight/page_apps.py:216
+#: superlight/page_apps.py:234
 msgid "End Application"
 msgstr "Τερματισμός εφαρμογής"
 
@@ -301,15 +325,15 @@ msgstr "Συνέχιση εφαρμογής"
 msgid "Could not continue the application"
 msgstr "Δεν ήταν δυνατή η συνέχιση της εφαρμογής"
 
-#: superlight/page_apps.py:147
+#: superlight/page_apps.py:165
 msgid "Pauses the application"
 msgstr "Θέτει την εφαρμογή σε παύση"
 
-#: superlight/page_apps.py:210 superlight/page_processes.py:157
+#: superlight/page_apps.py:228 superlight/page_processes.py:162
 msgid "Search"
 msgstr "Αναζήτηση"
 
-#: superlight/page_apps.py:336 superlight/page_processes.py:350
+#: superlight/page_apps.py:354 superlight/page_processes.py:361
 #: superlight/page_storage.py:366 superlight/view_folders.py:349
 #: superlight/view_folders.py:372
 msgid "Cancel"
@@ -378,12 +402,12 @@ msgstr ""
 #. Translators: Battery
 #: superlight/page_battery.py:26 superlight/page_battery.py:47
 msgid "Charging"
-msgstr "Φορτίζεται"
+msgstr "Φόρτιση"
 
 #. Translators: Battery
 #: superlight/page_battery.py:28 superlight/page_battery.py:45
 msgid "Discharging"
-msgstr "Αποφορτίζεται"
+msgstr "Αποφόρτιση"
 
 #. Translators: Battery
 #: superlight/page_battery.py:30
@@ -428,7 +452,7 @@ msgstr "Νικελίου καδμίου"
 
 #: superlight/page_battery.py:41
 msgid "Nickel metal hydride"
-msgstr ""
+msgstr "Υδριδίου νικελίου-μετάλλου"
 
 #. Translators: Battery
 #: superlight/page_battery.py:49
@@ -458,11 +482,11 @@ msgstr "1 εβδομάδα"
 
 #: superlight/page_battery.py:57
 msgid "Charge"
-msgstr ""
+msgstr "Φορτίο"
 
-#: superlight/page_battery.py:57 superlight/page_battery.py:217
+#: superlight/page_battery.py:57 superlight/page_battery.py:218
 msgid "Power"
-msgstr ""
+msgstr "Ισχύς"
 
 #: superlight/page_battery.py:69
 #, python-format
@@ -478,73 +502,93 @@ msgid_plural "%d minutes"
 msgstr[0] "%d λεπτό"
 msgstr[1] "%d λεπτά"
 
-#: superlight/page_battery.py:162
+#. Translators: Abbreviation for watts
+#: superlight/page_battery.py:159 superlight/page_battery.py:327
+msgid "W"
+msgstr ""
+
+#: superlight/page_battery.py:163
 #, python-format
 msgid "%d d"
 msgstr "%d η"
 
-#: superlight/page_battery.py:164
+#: superlight/page_battery.py:165
 #, python-format
 msgid "%s h"
 msgstr "%s ω"
 
-#: superlight/page_battery.py:165
+#: superlight/page_battery.py:166
 #, python-format
 msgid "%d min"
 msgstr "%d λ"
 
-#: superlight/page_battery.py:205
+#: superlight/page_battery.py:206
 msgid "Details"
 msgstr "Λεπτομέρειες"
 
-#: superlight/page_battery.py:215
+#: superlight/page_battery.py:216
 msgid "Vendor"
-msgstr ""
+msgstr "Προμηθευτής"
 
-#: superlight/page_battery.py:215
+#: superlight/page_battery.py:216
 msgid "Model"
 msgstr "Μοντέλο"
 
-#: superlight/page_battery.py:215
+#: superlight/page_battery.py:216
 msgid "Technology"
 msgstr "Τεχνολογία"
 
-#: superlight/page_battery.py:216
+#: superlight/page_battery.py:217
 msgid "Energy"
 msgstr "Ενέργεια"
 
-#: superlight/page_battery.py:216
+#: superlight/page_battery.py:217
 msgid "Energy when full"
 msgstr ""
 
-#: superlight/page_battery.py:217
+#: superlight/page_battery.py:218
 msgid "Health"
 msgstr "Υγεία"
 
-#: superlight/page_battery.py:217
+#: superlight/page_battery.py:218
 msgid "Voltage"
 msgstr "Τάση"
 
-#: superlight/page_battery.py:218
+#: superlight/page_battery.py:219
 msgid "Charge cycles"
 msgstr "Κύκλοι φόρτισης"
 
-#: superlight/page_battery.py:218 superlight/page_resources.py:57
+#: superlight/page_battery.py:219 superlight/page_resources.py:60
 msgid "Temperature"
 msgstr "Θερμοκρασία"
 
-#: superlight/page_battery.py:245
+#: superlight/page_battery.py:246
 msgid "No history is available for this device yet"
 msgstr "Δεν υπάρχει ακόμα ιστορικό για αυτήν τη συσκευή"
 
-#: superlight/page_battery.py:313
+#: superlight/page_battery.py:314
 #, python-format
 msgid "%(state)s, %(time)s remaining"
-msgstr ""
+msgstr "%(state)s, απομένουν %(time)s"
 
-#: superlight/page_battery.py:315
+#: superlight/page_battery.py:316
 #, python-format
 msgid "%(state)s, %(time)s until full"
+msgstr "%(state)s, %(time)s μέχρι την πλήρη φόρτιση"
+
+#. Translators: Abbreviation for watt-hours
+#: superlight/page_battery.py:324 superlight/page_battery.py:325
+msgid "Wh"
+msgstr ""
+
+#. Translators: Abbreviation for volts
+#: superlight/page_battery.py:329
+msgid "V"
+msgstr ""
+
+#. Translators: Abbreviation for degrees Celsius
+#: superlight/page_battery.py:332
+msgid "°C"
 msgstr ""
 
 #: superlight/page_processes.py:17
@@ -584,7 +628,7 @@ msgid "Shared Memory"
 msgstr "Κοινόχρηστη μνήμη"
 
 #: superlight/page_processes.py:50 superlight/page_processes.py:51
-#: superlight/page_processes.py:174
+#: superlight/page_processes.py:179
 msgid "End Process"
 msgstr "Τερματισμός διεργασίας"
 
@@ -598,7 +642,7 @@ msgstr "Δεν ήταν δυνατός ο τερματισμός της διερ
 
 #: superlight/page_processes.py:53 superlight/page_processes.py:54
 msgid "Kill Process"
-msgstr ""
+msgstr "Επιβολή τερματισμού διεργασίας"
 
 #: superlight/page_processes.py:54
 msgid "The process will stop immediately. Unsaved work may be lost."
@@ -606,7 +650,7 @@ msgstr ""
 
 #: superlight/page_processes.py:55
 msgid "Could not kill the process"
-msgstr ""
+msgstr "Δεν ήταν δυνατή η επιβολή τερματισμού της διεργασίας"
 
 #: superlight/page_processes.py:56
 msgid "Stop Process"
@@ -614,7 +658,7 @@ msgstr "Διακοπή διεργασίας"
 
 #: superlight/page_processes.py:56
 msgid "Could not stop the process"
-msgstr ""
+msgstr "Δεν ήταν δυνατή η διακοπή της διεργασίας"
 
 #: superlight/page_processes.py:57
 msgid "Continue Process"
@@ -622,7 +666,7 @@ msgstr "Συνέχιση διεργασίας"
 
 #: superlight/page_processes.py:58
 msgid "Could not continue the process"
-msgstr ""
+msgstr "Δεν ήταν δυνατή η συνέχιση της διεργασίας"
 
 #: superlight/page_processes.py:60
 msgid "All Processes"
@@ -640,88 +684,88 @@ msgstr "Ενεργές διεργασίες"
 msgid "Pauses the process"
 msgstr "Θέτει τη διεργασία σε παύση"
 
-#: superlight/page_processes.py:169
+#: superlight/page_processes.py:174
 msgid "Process tree"
 msgstr "Δένδρο διεργασιών"
 
-#: superlight/page_processes.py:170
+#: superlight/page_processes.py:175
 msgid "Show each process under the one that started it"
-msgstr ""
+msgstr "Εμφάνιση κάθε διεργασίας κάτω από αυτή που την ξεκίνησε"
 
-#: superlight/page_processes.py:369
+#: superlight/page_processes.py:380
 msgid "The selected process has already exited."
-msgstr ""
+msgstr "Έχει γίνει ήδη έξοδος από την επιλεγμένη διεργασία."
 
-#: superlight/page_resources.py:37 superlight/page_resources.py:55
-#: superlight/page_resources.py:61
+#: superlight/page_resources.py:39 superlight/page_resources.py:58
+#: superlight/page_resources.py:64
 msgid "Collecting data…"
 msgstr "Συλλογή δεδομένων…"
 
-#: superlight/page_resources.py:39
+#: superlight/page_resources.py:41
 msgid "Overall usage"
 msgstr "Συνολική χρήση"
 
-#: superlight/page_resources.py:43
+#: superlight/page_resources.py:46
 msgid "CPU cores"
 msgstr "Πυρήνες CPU"
 
-#: superlight/page_resources.py:45
+#: superlight/page_resources.py:48
 msgid "Receiving"
 msgstr "Λήψη"
 
-#: superlight/page_resources.py:45
+#: superlight/page_resources.py:48
 msgid "Total Received"
-msgstr ""
+msgstr "Σύνολο λήψεων"
 
-#: superlight/page_resources.py:46
+#: superlight/page_resources.py:49
 msgid "Sending"
 msgstr "Αποστολή"
 
-#: superlight/page_resources.py:46
+#: superlight/page_resources.py:49
 msgid "Total Sent"
-msgstr ""
+msgstr "Σύνολο αποστολών"
 
-#: superlight/page_resources.py:47
+#: superlight/page_resources.py:50
 msgid "Network"
 msgstr "Δίκτυο"
 
-#: superlight/page_resources.py:49
+#: superlight/page_resources.py:52
 msgid "Reading"
-msgstr ""
+msgstr "Ανάγνωση"
 
-#: superlight/page_resources.py:49
+#: superlight/page_resources.py:52
 msgid "Total Read"
-msgstr ""
+msgstr "Σύνολο αναγνώσεων"
 
-#: superlight/page_resources.py:50
+#: superlight/page_resources.py:53
 msgid "Writing"
-msgstr ""
+msgstr "Εγγραφή"
 
-#: superlight/page_resources.py:50
+#: superlight/page_resources.py:53
 msgid "Total Written"
-msgstr ""
+msgstr "Σύνολο εγγραφών"
 
-#: superlight/page_resources.py:51
+#: superlight/page_resources.py:54
 msgid "Disk"
 msgstr "Δίσκος"
 
-#: superlight/page_resources.py:63
+#: superlight/page_resources.py:66
 msgid "Fan Speed"
 msgstr "Ταχύτητα ανεμιστήρα"
 
-#: superlight/page_resources.py:120
+#: superlight/page_resources.py:163
 msgid "Offline"
 msgstr "Εκτός σύνδεσης"
 
-#: superlight/page_resources.py:133
+#: superlight/page_resources.py:177
 msgid "Usage unavailable from driver"
-msgstr ""
+msgstr "Μη διαθέσιμα δεδομένα χρήσης από το πρόγραμμα οδήγησης"
 
-#: superlight/page_resources.py:141
+#: superlight/page_resources.py:188
 msgid "Not configured"
 msgstr ""
 
-#: superlight/page_resources.py:146 superlight/page_resources.py:155
+#: superlight/page_resources.py:194 superlight/page_resources.py:199
 msgid "Unavailable"
 msgstr "Μη διαθέσιμο"
 
@@ -733,17 +777,19 @@ msgstr "Επανάληψη μέτρησης"
 #: superlight/page_storage.py:237
 #, python-format
 msgid "used of %s"
-msgstr ""
+msgstr "σε χρήση από τα %s"
 
 #: superlight/page_storage.py:238
 #, python-format
 msgid "%s free"
-msgstr ""
+msgstr "%s ελεύθερα"
 
 #: superlight/page_storage.py:241
 #, python-format
 msgid "%s are kept by the file system for the system and can't be used."
 msgstr ""
+"%s διατηρούνται από το σύστημα αρχείων για το σύστημα και δεν είναι δυνατή η "
+"χρήση τους."
 
 #: superlight/page_storage.py:290
 msgid "Measuring…"
@@ -775,7 +821,7 @@ msgstr "Επιστροφή στην επισκόπηση"
 
 #: superlight/view_folders.py:75
 msgid "Share"
-msgstr "Κοινή χρήση"
+msgstr "Μερίδιο"
 
 #: superlight/view_folders.py:80 superlight/chunks/flatpak.py:75
 #: superlight/chunks/steam.py:99
@@ -785,11 +831,11 @@ msgstr "Μέγεθος"
 #. Translators: File or folder
 #: superlight/view_folders.py:87
 msgid "Modified"
-msgstr ""
+msgstr "Ημερομηνία τροποποίησης"
 
 #: superlight/view_folders.py:109
 msgid "Show in File Manager"
-msgstr ""
+msgstr "Εμφάνιση στη Διαχείριση αρχείων"
 
 #: superlight/view_folders.py:112 superlight/view_folders.py:290
 #: superlight/view_folders.py:350
@@ -798,7 +844,7 @@ msgstr "Μετακίνηση στα απορρίμματα"
 
 #: superlight/view_folders.py:151
 msgid "Home"
-msgstr ""
+msgstr "Προσωπικός φάκελος"
 
 #: superlight/view_folders.py:155
 msgid "File System"
@@ -811,10 +857,11 @@ msgstr "Δεν υπάρχει τίποτα σε αυτόν τον φάκελο."
 #: superlight/view_folders.py:233
 msgid "Folders you can't read are left out of the sizes."
 msgstr ""
+"Οι φάκελοι που δεν μπορείτε να διαβάσετε δεν συμπεριλαμβάνονται στα μεγέθη."
 
 #: superlight/view_folders.py:253
 msgid "Can't be read"
-msgstr ""
+msgstr "Αδυναμία ανάγνωσης"
 
 #: superlight/view_folders.py:291 superlight/view_folders.py:373
 msgid "Delete"
@@ -850,7 +897,7 @@ msgstr[1] "Μετακίνηση %d στοιχείων στα απορρίμμα�
 #: superlight/view_folders.py:348
 #, python-format
 msgid "%s will be freed when the trash is emptied."
-msgstr ""
+msgstr "Θα απελευθερωθούν %s όταν αδειάσουν τα απορρίμματα."
 
 #: superlight/view_folders.py:359
 msgid "Could not move it to the trash"
@@ -872,6 +919,7 @@ msgstr[1] "Οριστική διαγραφή %d στοιχείων;"
 #, python-format
 msgid "%s will be freed. This can't be undone."
 msgstr ""
+"Θα απελευθερωθούν %s. Δεν είναι δυνατή η αναίρεση αυτής της ενέργειας."
 
 #: superlight/view_folders.py:382
 msgid "Could not delete it"
@@ -920,7 +968,7 @@ msgstr "Εφαρμογή"
 
 #: superlight/chunks/flatpak.py:131
 msgid "Runtime"
-msgstr ""
+msgstr "Περιβάλλον εκτέλεσης"
 
 #: superlight/chunks/flatpak.py:132
 msgid "System"
@@ -943,7 +991,7 @@ msgstr "Αρχεία καταγραφής"
 
 #: superlight/chunks/other.py:10
 msgid "Other"
-msgstr ""
+msgstr "Άλλα"
 
 #: superlight/chunks/personal_files.py:14
 msgid "Personal files"
@@ -971,7 +1019,7 @@ msgstr "Τελευταία εκτέλεση"
 
 #: superlight/chunks/steam.py:215
 msgid "Left over from removed games"
-msgstr ""
+msgstr "Υπολείμματα από διαγραμμένα παιχνίδια"
 
 #: superlight/chunks/steam.py:269
 msgid "Never"
@@ -1004,7 +1052,7 @@ msgstr "Απορρίμματα"
 #: superlight/chunks/trash.py:50
 msgctxt "trash"
 msgid "Empty"
-msgstr ""
+msgstr "Άδεια"
 
 #: superlight/chunks/trash.py:69
 msgid "Empty Trash…"
