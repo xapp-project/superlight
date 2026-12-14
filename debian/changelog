@@ -1,3 +1,9 @@
+superlight (1.0.11) adrien; urgency=medium
+
+  * l10n: Update translations
+
+ -- Clement Lefebvre <root@linuxmint.com>  Mon, 14 Dec 2026 13:13:45 +0000
+
 superlight (1.0.10) adrien; urgency=medium
 
   * battery: Fix formatting for battery health % in info popup
