@@ -328,7 +328,7 @@ class BatteryPage(Gtk.Box):
         # Translators: Abbreviation for watt-hours
         self.show_row("energy", format_number(props.energy, _("Wh")) if props.energy > 0 else None)
         self.show_row("energy-full", format_number(props.energy_full, _("Wh")) if props.energy_full > 0 else None)
-        self.show_row("capacity", format_number(props.capacity, "%") if props.capacity > 0 else None)
+        self.show_row("capacity", "%.0f%%" % props.capacity if props.capacity > 0 else None)
         self.show_row("rate", format_number(props.energy_rate, _("W")) if props.energy_rate > 0 else None)
         # Translators: Abbreviation for volts
         self.show_row("voltage", format_number(props.voltage, _("V")) if props.voltage > 0 else None)
