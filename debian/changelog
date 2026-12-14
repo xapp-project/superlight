@@ -1,3 +1,9 @@
+superlight (1.0.9) adrien; urgency=medium
+
+  * battery: Ensure the battery icons are always XSI
+
+ -- Clement Lefebvre <root@linuxmint.com>  Mon, 14 Dec 2026 09:46:05 +0000
+
 superlight (1.0.8) adrien; urgency=medium
 
   * l10n: Localize size units
