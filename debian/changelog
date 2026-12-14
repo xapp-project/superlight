@@ -1,3 +1,9 @@
+superlight (1.0.10) adrien; urgency=medium
+
+  * battery: Fix formatting for battery health % in info popup
+
+ -- Clement Lefebvre <root@linuxmint.com>  Mon, 14 Dec 2026 10:42:56 +0000
+
 superlight (1.0.9) adrien; urgency=medium
 
   * battery: Ensure the battery icons are always XSI
