@@ -1,4 +1,5 @@
 import colorsys
+import glob
 import os
 import re
 import time
@@ -26,6 +27,10 @@ TEMPERATURE_SERIES = {"cpu": ("CPU", rgb("#3373D9")),
 MINIMUM_RATE = 100_000   # smallest maximum of the vertical scale of a RateGraph, in bytes per second
 MINIMUM_SPEED = 1000     # smallest maximum of the vertical scale of a FanGraph, in RPM
 IDLE_RATE = 1000         # RateGraph treats rates below this value (bytes per second) as zero
+DRM_PATH = "/sys/class/drm"
+# Kernel idle residency counters are integer-truncated milliseconds read separately from monotonic time,
+# so a 100%-idle interval can overshoot elapsed time by up to 2 ms (1 ms per counter file).
+IDLE_QUANTIZATION_MS = 2
 
 
 def time_to_x(age_seconds, width, span=60):
@@ -281,10 +286,85 @@ class CpuGraph(Graph):
         self.gpu_usage = (None, None)
         self.current_usage = (0, None, 0, 0)
         self.previous = read_cpu_times()
-        # Intel's i915 driver does not expose gpu_busy_percent.  Its RC6
-        # residency counter lets us derive the proportion of time the GPU was
-        # awake between refreshes instead.
-        self.previous_gpu_rc6 = {}
+        self.previous_gpu_idle = {}
+
+    def idle_residency_usage(self, key, residency):
+        now = time.monotonic()
+        previous = self.previous_gpu_idle.get(key)
+        self.previous_gpu_idle[key] = (now, residency)
+        if previous is None:
+            return None
+        elapsed = (now - previous[0]) * 1000
+        sleep = residency - previous[1]
+        if elapsed > 0 and 0 <= sleep <= elapsed + IDLE_QUANTIZATION_MS:
+            return max(0.0, 100 * (elapsed - sleep) / elapsed)
+        return None
+
+    @staticmethod
+    def read_amdgpu_usage(path):
+        busy_path = f"{path}/gpu_busy_percent"
+        if not os.path.exists(busy_path):
+            return None
+        try:
+            with open(busy_path) as source:
+                value = float(source.read())
+        except (OSError, ValueError):
+            return None
+        if 0 <= value <= 100:
+            return value
+        return None
+
+    def read_i915_usage(self, card):
+        rc6_path = f"{DRM_PATH}/{card}/power/rc6_residency_ms"
+        if not os.path.exists(rc6_path):
+            return None
+        try:
+            with open(rc6_path) as source:
+                residency = int(source.read())
+            # Ivy Bridge also sleeps in the deeper RC6p state, which has its own counter. The kernel adds it
+            # to RC6 for its rc6-residency PMU counter too.
+            rc6p_path = f"{DRM_PATH}/{card}/power/rc6p_residency_ms"
+            if os.path.exists(rc6p_path):
+                with open(rc6p_path) as source:
+                    residency += int(source.read())
+        except (OSError, ValueError):
+            return None
+        return self.idle_residency_usage(rc6_path, residency)
+
+    def read_xe_usage(self, path):
+        busiest = None
+        for residency_path in glob.glob(f"{glob.escape(path)}/tile*/gt*/gtidle/idle_residency_ms"):
+            try:
+                with open(residency_path) as source:
+                    residency = int(source.read())
+            except (OSError, ValueError):
+                continue
+            usage = self.idle_residency_usage(residency_path, residency)
+            if usage is not None and (busiest is None or usage > busiest):
+                busiest = usage
+        return busiest
+
+    def read_gpu_usage(self):
+        try:
+            cards = os.listdir(DRM_PATH)
+        except OSError:
+            return (None, None)
+        readings = []
+        for card in cards:
+            if not card.startswith("card") or not card[4:].isdigit():
+                continue
+            path = os.path.realpath(f"{DRM_PATH}/{card}/device")
+            driver = os.path.basename(os.path.realpath(f"{path}/driver"))
+            value = None
+            if driver == "amdgpu":
+                value = self.read_amdgpu_usage(path)
+            elif driver == "i915":
+                value = self.read_i915_usage(card)
+            elif driver == "xe":
+                value = self.read_xe_usage(path)
+            if value is not None:
+                readings.append((value, gpu_name(path)))
+        return max(readings) if readings else (None, None)
 
     def refresh(self):
         idle, total = read_cpu_times()
@@ -294,51 +374,7 @@ class CpuGraph(Graph):
         self.previous = (idle, total)
         self.memory_usage = read_memory_usage()
         memory_used, memory_total, swap_used, swap_total = self.memory_usage
-        # Read the busy percentage of each GPU, and keep the busiest one with its name
-        readings = []
-        for card in os.listdir("/sys/class/drm"):
-            if not card.startswith("card") or not card[4:].isdigit():
-                continue
-            path = os.path.realpath(f"/sys/class/drm/{card}/device")
-            busy_path = f"{path}/gpu_busy_percent"
-            driver = os.path.basename(os.path.realpath(f"{path}/driver"))
-            if driver == "amdgpu":
-                if not os.path.exists(busy_path):
-                    continue
-                try:
-                    with open(busy_path) as source:
-                        value = float(source.read())
-                    if 0 <= value <= 100:
-                        readings.append((value, gpu_name(path)))
-                except (OSError, ValueError):
-                    continue
-            elif driver == "i915":
-                # RC6 is i915's GPU sleep state. Its residency counter grows
-                # while the GPU sleeps, so its complement is GPU active time.
-                rc6_path = f"/sys/class/drm/{card}/power/rc6_residency_ms"
-                if not os.path.exists(rc6_path):
-                    continue
-                try:
-                    with open(rc6_path) as source:
-                        residency = int(source.read())
-                    # Ivy Bridge also sleeps in the deeper RC6p state, which has its own counter. The kernel adds it
-                    # to RC6 for its rc6-residency PMU counter too.
-                    rc6p_path = f"/sys/class/drm/{card}/power/rc6p_residency_ms"
-                    if os.path.exists(rc6p_path):
-                        with open(rc6p_path) as source:
-                            residency += int(source.read())
-                    now = time.monotonic()
-                    previous = self.previous_gpu_rc6.get(card)
-                    self.previous_gpu_rc6[card] = now, residency
-                    if previous is None:
-                        continue
-                    elapsed = (now - previous[0]) * 1000
-                    sleep = residency - previous[1]
-                    if elapsed > 0 and 0 <= sleep <= elapsed:
-                        readings.append((100 * (elapsed - sleep) / elapsed, gpu_name(path)))
-                except (OSError, ValueError):
-                    continue
-        self.gpu_usage = max(readings) if readings else (None, None)
+        self.gpu_usage = self.read_gpu_usage()
         self.add_sample((max(0, min(100, usage)),
                          self.gpu_usage[0],
                          100 * memory_used / memory_total if memory_total else 0,
