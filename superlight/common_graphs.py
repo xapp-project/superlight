@@ -296,12 +296,15 @@ class CpuGraph(Graph):
         memory_used, memory_total, swap_used, swap_total = self.memory_usage
         # Read the busy percentage of each GPU, and keep the busiest one with its name
         readings = []
+        detected = None
         for card in os.listdir("/sys/class/drm"):
             if not card.startswith("card") or not card[4:].isdigit():
                 continue
             path = os.path.realpath(f"/sys/class/drm/{card}/device")
             busy_path = f"{path}/gpu_busy_percent"
             driver = os.path.basename(os.path.realpath(f"{path}/driver"))
+            if driver == "i915":
+            detected = gpu_name(path)
             if driver == "amdgpu":
                 if not os.path.exists(busy_path):
                     continue
