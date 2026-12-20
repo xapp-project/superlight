@@ -174,7 +174,9 @@ class ResourcesPage(Gtk.ScrolledWindow):
             set_named_legend(labels[1], _("GPU"), "%.0f%% (%s)" % (gpu, gpu_name), "100%% (%s)" % gpu_name)
             markers[1].set_fraction(gpu / 100)
         else:
-            set_named_legend(labels[1], _("GPU"), _("Usage unavailable from driver"))
+            unavailable = _("Usage unavailable from driver")
+            gpu_name = self.cpu_graph.gpu_usage[1]
+            set_named_legend(labels[1], _("GPU"), "%s (%s)" % (unavailable, gpu_name) if gpu_name else unavailable)
             markers[1].set_fraction(None)
         set_named_legend(labels[2], _("Memory"), "%.0f%% (%s / %s)" % (memory, format_size(used), format_size(total)),
                          "100%% (%s / %s)" % (format_size(total), format_size(total)))
