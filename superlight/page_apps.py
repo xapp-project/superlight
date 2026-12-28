@@ -124,11 +124,16 @@ def group_apps(processes, user, catalog):
         known[process.key] = None   # stops the search from going around in circles
         if process.user != user and not started_by_user(process):
             return None
+        parent = by_pid.get(process.parent)
         app = catalog.from_unit(process.unit) if process.unit else None
+        # Ignore orphaned subprocesses
+        if app is not None and process.unit.endswith(".scope") \
+                and (process.parent == 1 or (parent is not None and parent.name == "systemd" and parent.user == user)) \
+                and (process.user != user or catalog.from_process(process) is None):
+            app = None
         if process.user == user:
             app = app or catalog.from_process(process)
         if app is None:
-            parent = by_pid.get(process.parent)
             if parent is not None and parent is not process:
                 app = app_of(parent)
         known[process.key] = app
@@ -182,11 +187,11 @@ class AppsPage(ProcessTable, Gtk.Box):
         view.connect("button-press-event", self.on_view_pressed)
         self.columns = {}
         for key, title, number, kind, _default in COLUMNS:
-            renderer = Gtk.CellRendererText(ellipsize=Pango.EllipsizeMode.END, width_chars=12)
+            renderer = Gtk.CellRendererText(ellipsize=Pango.EllipsizeMode.END, width_chars=12, xpad=3, ypad=3)
             column = Gtk.TreeViewColumn(title)
             if key == "name":
-                icon_renderer = Gtk.CellRendererPixbuf()
-                icon_renderer.set_property("stock-size", Gtk.IconSize.MENU)
+                icon_renderer = Gtk.CellRendererPixbuf(xpad=3, ypad=3)
+                icon_renderer.set_property("stock-size", Gtk.IconSize.LARGE_TOOLBAR)
                 column.pack_start(icon_renderer, False)
                 column.add_attribute(icon_renderer, "gicon", 1)
                 column.set_cell_data_func(icon_renderer, self.style_icon)

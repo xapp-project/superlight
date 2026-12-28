@@ -1,3 +1,65 @@
+superlight (1.0.11) adrien; urgency=medium
+
+  * l10n: Update translations
+
+ -- Clement Lefebvre <root@linuxmint.com>  Mon, 14 Dec 2026 13:13:45 +0000
+
+superlight (1.0.10) adrien; urgency=medium
+
+  * battery: Fix formatting for battery health % in info popup
+
+ -- Clement Lefebvre <root@linuxmint.com>  Mon, 14 Dec 2026 10:42:56 +0000
+
+superlight (1.0.9) adrien; urgency=medium
+
+  * battery: Ensure the battery icons are always XSI
+
+ -- Clement Lefebvre <root@linuxmint.com>  Mon, 14 Dec 2026 09:46:05 +0000
+
+superlight (1.0.8) adrien; urgency=medium
+
+  * l10n: Localize size units
+  * l10n: Update POT
+
+ -- Clement Lefebvre <root@linuxmint.com>  Sun, 13 Dec 2026 11:32:57 +0000
+
+superlight (1.0.7) adrien; urgency=medium
+
+  [ Michael Webster ]
+  * application.py: Don't lose the startup id when launched again.
+
+ -- Clement Lefebvre <root@linuxmint.com>  Mon, 07 Dec 2026 14:24:19 +0000
+
+superlight (1.0.6) adrien; urgency=medium
+
+  [ Anthony D'Agostino ]
+  * l10n: Load the translation catalog once
+  * graphs: Redraw once the lines have scrolled a pixel
+  * gpu: Count the RC6p sleep state of Ivy Bridge GPUs
+
+  [ Clement Lefebvre ]
+  * apps/processes: Larger icons, more padding
+  * Small improvements to previous commit
+  * resources: Don't render the graph when it's not visible
+  * processes: Give all the rows the same height
+
+  [ eduwoll ]
+  * processes: Update only the rows that changed (#17)
+  * resources: Use vertical bars and stacked labels in graph legends (#15)
+  * resources: Keep section titles clickable after toggling (#16)
+
+ -- Clement Lefebvre <root@linuxmint.com>  Fri, 04 Dec 2026 13:11:39 +0000
+
+superlight (1.0.5) adrien; urgency=medium
+
+  [ Michael Webster ]
+  * apps: Count the processes of applications running as root
+
+  [ Clement Lefebvre ]
+  * app view: Ignore orphaned processes
+
+ -- Clement Lefebvre <root@linuxmint.com>  Wed, 02 Dec 2026 17:34:43 +0000
+
 superlight (1.0.4) adrien; urgency=medium
 
   * l10n: Update translations

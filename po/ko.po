@@ -7,16 +7,16 @@ msgid ""
 msgstr ""
 "Project-Id-Version: linuxmint\n"
 "Report-Msgid-Bugs-To: FULL NAME <EMAIL@ADDRESS>\n"
-"POT-Creation-Date: 2026-10-26 13:29+0000\n"
-"PO-Revision-Date: 2026-11-23 20:15+0000\n"
-"Last-Translator: Jung-Kyu Park <bagjunggyu@gmail.com>\n"
+"POT-Creation-Date: 2026-12-13 11:31+0000\n"
+"PO-Revision-Date: 2026-12-13 14:17+0000\n"
+"Last-Translator: Park JungKyu <bagjunggyu@gmail.com>\n"
 "Language-Team: Korean <ko@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Launchpad-Export-Date: 2026-11-24 12:02+0000\n"
-"X-Generator: Launchpad (build 012091084314157d19ae714f55ef4c582ff0feb5)\n"
+"X-Launchpad-Export-Date: 2026-12-14 12:50+0000\n"
+"X-Generator: Launchpad (build f0ec40ff678377d166ab3b4f3cbe1631738a6d91)\n"
 
 #: data/org.x.superlight.desktop.in:2 superlight/application.py:22
 #: superlight/application.py:35 superlight/application.py:164
@@ -30,7 +30,9 @@ msgstr "시스템 자원 및 프로세스를 모니터링합니다"
 
 #: data/org.x.superlight.desktop.in:9
 msgid "system;monitor;resources;processes;cpu;memory;task manager;"
-msgstr "시스템;모니터;자원;프로세스;cpu;메모리;task manager;"
+msgstr ""
+"system;monitor;resources;processes;cpu;memory;task "
+"manager;시스템;모니터;감시;리소스;자원;프로세스;메모리;"
 
 #: data/org.x.superlight.desktop.in:15 superlight/application.py:47
 msgid "Resources"
@@ -58,7 +60,7 @@ msgid "Apps"
 msgstr "앱"
 
 #: superlight/application.py:84 superlight/page_battery.py:18
-#: superlight/page_battery.py:273
+#: superlight/page_battery.py:274
 msgid "Battery"
 msgstr "배터리"
 
@@ -70,33 +72,33 @@ msgstr "시스템 드라이브"
 msgid "< 1 kB/s"
 msgstr "< 1 kB/s"
 
-#: superlight/common_graphs.py:47 superlight/__init__.py:48
+#: superlight/common_graphs.py:47 superlight/__init__.py:65
 #, python-format
 msgid "%s/s"
 msgstr "%s/s"
 
-#: superlight/common_graphs.py:138
+#: superlight/common_graphs.py:150
 msgid "1 min"
 msgstr "1분"
 
-#: superlight/common_graphs.py:138
+#: superlight/common_graphs.py:150
 #, python-format
 msgid "%d secs"
 msgstr "%d초"
 
-#: superlight/common_graphs.py:458 superlight/page_resources.py:148
-#: superlight/page_resources.py:149
+#: superlight/common_graphs.py:477 superlight/page_resources.py:194
+#: superlight/page_resources.py:195
 #, python-format
 msgid "%d °C"
 msgstr "%d °C"
 
-#: superlight/common_graphs.py:479
+#: superlight/common_graphs.py:498
 #, python-format
 msgid "Fan %d"
 msgstr "팬 %d"
 
-#: superlight/common_graphs.py:495 superlight/page_resources.py:157
-#: superlight/page_resources.py:158
+#: superlight/common_graphs.py:514 superlight/page_resources.py:199
+#: superlight/page_resources.py:200
 #, python-format
 msgid "%d RPM"
 msgstr "%d RPM"
@@ -109,75 +111,100 @@ msgstr "기본값 사용"
 msgid "Unknown GPU"
 msgstr "알 수 없는 GPU"
 
+#. Translators: Abbreviation for kilobytes (1000 bytes)
+#: superlight/__init__.py:19
+msgid "kB"
+msgstr "kB"
+
+#. Translators: Abbreviation for megabytes (1000 kilobytes)
+#: superlight/__init__.py:21
+msgid "MB"
+msgstr "MB"
+
+#. Translators: Abbreviation for gigabytes (1000 megabytes)
+#: superlight/__init__.py:23
+msgid "GB"
+msgstr "GB"
+
+#. Translators: Abbreviation for terabytes (1000 gigabytes)
+#: superlight/__init__.py:25
+msgid "TB"
+msgstr "TB"
+
+#. Translators: Abbreviation for petabytes (1000 terabytes)
+#: superlight/__init__.py:27
+msgid "PB"
+msgstr "PB"
+
 #. Translators: Priority
-#: superlight/__init__.py:56
+#: superlight/__init__.py:73
 msgid "Very High"
 msgstr "매우 높음"
 
 #. Translators: Priority
-#: superlight/__init__.py:59
+#: superlight/__init__.py:76
 msgid "High"
 msgstr "높음"
 
 #. Translators: Priority
-#: superlight/__init__.py:62
+#: superlight/__init__.py:79
 msgid "Normal"
 msgstr "보통"
 
 #. Translators: Priority
-#: superlight/__init__.py:65
+#: superlight/__init__.py:82
 msgid "Low"
 msgstr "낮음"
 
 #. Translators: Priority
-#: superlight/__init__.py:67
+#: superlight/__init__.py:84
 msgid "Very Low"
 msgstr "매우 낮음"
 
-#: superlight/__init__.py:76
+#: superlight/__init__.py:93
 #, python-format
 msgid "Today, %s"
 msgstr "오늘, %s"
 
-#: superlight/__init__.py:78
+#: superlight/__init__.py:95
 #, python-format
 msgid "Yesterday, %s"
 msgstr "어제, %s"
 
 #. Translators: Process
-#: superlight/__init__.py:83
+#: superlight/__init__.py:100
 msgid "Running"
 msgstr "실행 중"
 
 #. Translators: Process
-#: superlight/__init__.py:85
+#: superlight/__init__.py:102
 msgid "Sleeping"
 msgstr "대기 중"
 
-#: superlight/__init__.py:86
+#: superlight/__init__.py:103
 msgid "Disk Sleep"
 msgstr "디스크 대기 중"
 
 #. Translators: Process
-#: superlight/__init__.py:88
+#: superlight/__init__.py:105
 msgid "Stopped"
 msgstr "중지됨"
 
-#: superlight/__init__.py:89
+#: superlight/__init__.py:106
 msgid "Tracing Stop"
 msgstr "추적 중지"
 
-#: superlight/__init__.py:90
+#: superlight/__init__.py:107
 msgid "Zombie"
 msgstr "좀비"
 
 #. Translators: Process
-#: superlight/__init__.py:92
+#: superlight/__init__.py:109
 msgid "Dead"
 msgstr "종료됨"
 
 #. Translators: Process
-#: superlight/__init__.py:94
+#: superlight/__init__.py:111
 msgctxt "process state"
 msgid "Idle"
 msgstr "유휴 상태"
@@ -195,7 +222,7 @@ msgid "Started"
 msgstr "시작함"
 
 #: superlight/page_apps.py:21 superlight/page_processes.py:25
-#: superlight/page_resources.py:127
+#: superlight/page_resources.py:170
 msgid "CPU"
 msgstr "CPU"
 
@@ -204,13 +231,13 @@ msgid "CPU Time"
 msgstr "CPU 시간"
 
 #: superlight/page_apps.py:23 superlight/page_processes.py:27
-#: superlight/page_resources.py:134 superlight/page_resources.py:135
+#: superlight/page_resources.py:179
 msgid "Memory"
 msgstr "메모리"
 
 #: superlight/page_apps.py:24 superlight/page_processes.py:31
-#: superlight/page_resources.py:137 superlight/page_resources.py:139
-#: superlight/page_resources.py:141 superlight/chunks/swap.py:11
+#: superlight/page_resources.py:183 superlight/page_resources.py:188
+#: superlight/chunks/swap.py:11
 msgid "Swap"
 msgstr "스왑"
 
@@ -231,8 +258,7 @@ msgid "Disk Write Total"
 msgstr "총 디스크 쓰기"
 
 #: superlight/page_apps.py:29 superlight/page_processes.py:36
-#: superlight/page_resources.py:130 superlight/page_resources.py:131
-#: superlight/page_resources.py:133
+#: superlight/page_resources.py:174 superlight/page_resources.py:177
 msgid "GPU"
 msgstr "GPU"
 
@@ -249,7 +275,7 @@ msgid "Video Decoder"
 msgstr "비디오 디코더"
 
 #: superlight/page_apps.py:48 superlight/page_apps.py:49
-#: superlight/page_apps.py:216
+#: superlight/page_apps.py:234
 msgid "End Application"
 msgstr "애플리케이션 끝내기"
 
@@ -299,15 +325,15 @@ msgstr "애플리케이션 계속 실행"
 msgid "Could not continue the application"
 msgstr "애플리케이션을 계속 실행할 수 없습니다"
 
-#: superlight/page_apps.py:147
+#: superlight/page_apps.py:165
 msgid "Pauses the application"
 msgstr "애플리케이션 일시 정지"
 
-#: superlight/page_apps.py:210 superlight/page_processes.py:157
+#: superlight/page_apps.py:228 superlight/page_processes.py:162
 msgid "Search"
 msgstr "검색"
 
-#: superlight/page_apps.py:336 superlight/page_processes.py:350
+#: superlight/page_apps.py:354 superlight/page_processes.py:361
 #: superlight/page_storage.py:366 superlight/view_folders.py:349
 #: superlight/view_folders.py:372
 msgid "Cancel"
@@ -458,7 +484,7 @@ msgstr "1주"
 msgid "Charge"
 msgstr "충전"
 
-#: superlight/page_battery.py:57 superlight/page_battery.py:217
+#: superlight/page_battery.py:57 superlight/page_battery.py:218
 msgid "Power"
 msgstr "전력"
 
@@ -474,74 +500,94 @@ msgid "%d minute"
 msgid_plural "%d minutes"
 msgstr[0] "%d분"
 
-#: superlight/page_battery.py:162
+#. Translators: Abbreviation for watts
+#: superlight/page_battery.py:159 superlight/page_battery.py:327
+msgid "W"
+msgstr "W"
+
+#: superlight/page_battery.py:163
 #, python-format
 msgid "%d d"
 msgstr "%d일"
 
-#: superlight/page_battery.py:164
+#: superlight/page_battery.py:165
 #, python-format
 msgid "%s h"
 msgstr "%s시간"
 
-#: superlight/page_battery.py:165
+#: superlight/page_battery.py:166
 #, python-format
 msgid "%d min"
 msgstr "%d분"
 
-#: superlight/page_battery.py:205
+#: superlight/page_battery.py:206
 msgid "Details"
 msgstr "상세 정보"
 
-#: superlight/page_battery.py:215
+#: superlight/page_battery.py:216
 msgid "Vendor"
 msgstr "제조사"
 
-#: superlight/page_battery.py:215
+#: superlight/page_battery.py:216
 msgid "Model"
 msgstr "모델"
 
-#: superlight/page_battery.py:215
+#: superlight/page_battery.py:216
 msgid "Technology"
 msgstr "기술"
 
-#: superlight/page_battery.py:216
+#: superlight/page_battery.py:217
 msgid "Energy"
 msgstr "에너지"
 
-#: superlight/page_battery.py:216
+#: superlight/page_battery.py:217
 msgid "Energy when full"
 msgstr "완전 충전 시 전력량"
 
-#: superlight/page_battery.py:217
+#: superlight/page_battery.py:218
 msgid "Health"
 msgstr "배터리 상태"
 
-#: superlight/page_battery.py:217
+#: superlight/page_battery.py:218
 msgid "Voltage"
 msgstr "전압"
 
-#: superlight/page_battery.py:218
+#: superlight/page_battery.py:219
 msgid "Charge cycles"
 msgstr "충전 주기"
 
-#: superlight/page_battery.py:218 superlight/page_resources.py:57
+#: superlight/page_battery.py:219 superlight/page_resources.py:60
 msgid "Temperature"
 msgstr "온도"
 
-#: superlight/page_battery.py:245
+#: superlight/page_battery.py:246
 msgid "No history is available for this device yet"
 msgstr "이 장비에는 아직 기록이 없습니다"
 
-#: superlight/page_battery.py:313
+#: superlight/page_battery.py:314
 #, python-format
 msgid "%(state)s, %(time)s remaining"
 msgstr "%(state)s, %(time)s 남음"
 
-#: superlight/page_battery.py:315
+#: superlight/page_battery.py:316
 #, python-format
 msgid "%(state)s, %(time)s until full"
 msgstr "%(state)s, 완전 충전까지 %(time)s 남음"
+
+#. Translators: Abbreviation for watt-hours
+#: superlight/page_battery.py:324 superlight/page_battery.py:325
+msgid "Wh"
+msgstr "Wh"
+
+#. Translators: Abbreviation for volts
+#: superlight/page_battery.py:329
+msgid "V"
+msgstr "V"
+
+#. Translators: Abbreviation for degrees Celsius
+#: superlight/page_battery.py:332
+msgid "°C"
+msgstr "°C"
 
 #: superlight/page_processes.py:17
 msgid "PID"
@@ -580,7 +626,7 @@ msgid "Shared Memory"
 msgstr "공유 메모리"
 
 #: superlight/page_processes.py:50 superlight/page_processes.py:51
-#: superlight/page_processes.py:174
+#: superlight/page_processes.py:179
 msgid "End Process"
 msgstr "프로세스 끝내기"
 
@@ -636,88 +682,88 @@ msgstr "활성 프로세스"
 msgid "Pauses the process"
 msgstr "프로세스 일시 중지"
 
-#: superlight/page_processes.py:169
+#: superlight/page_processes.py:174
 msgid "Process tree"
 msgstr "프로세스 트리"
 
-#: superlight/page_processes.py:170
+#: superlight/page_processes.py:175
 msgid "Show each process under the one that started it"
 msgstr "각 프로세스를 시작한 프로세스 아래에 표시합니다"
 
-#: superlight/page_processes.py:369
+#: superlight/page_processes.py:380
 msgid "The selected process has already exited."
 msgstr "선택하신 프로세스는 이미 종료되었습니다."
 
-#: superlight/page_resources.py:37 superlight/page_resources.py:55
-#: superlight/page_resources.py:61
+#: superlight/page_resources.py:39 superlight/page_resources.py:58
+#: superlight/page_resources.py:64
 msgid "Collecting data…"
 msgstr "데이터 수집 중…"
 
-#: superlight/page_resources.py:39
+#: superlight/page_resources.py:41
 msgid "Overall usage"
 msgstr "전체 사용량"
 
-#: superlight/page_resources.py:43
+#: superlight/page_resources.py:46
 msgid "CPU cores"
 msgstr "CPU 코어"
 
-#: superlight/page_resources.py:45
+#: superlight/page_resources.py:48
 msgid "Receiving"
-msgstr "수신"
+msgstr "다운로드"
 
-#: superlight/page_resources.py:45
+#: superlight/page_resources.py:48
 msgid "Total Received"
-msgstr "전체 수신량"
+msgstr "전체 다운로드"
 
-#: superlight/page_resources.py:46
+#: superlight/page_resources.py:49
 msgid "Sending"
-msgstr "보내기"
+msgstr "업로드"
 
-#: superlight/page_resources.py:46
+#: superlight/page_resources.py:49
 msgid "Total Sent"
-msgstr "전체 송신량"
+msgstr "전체 업로드"
 
-#: superlight/page_resources.py:47
+#: superlight/page_resources.py:50
 msgid "Network"
 msgstr "네트워크"
 
-#: superlight/page_resources.py:49
+#: superlight/page_resources.py:52
 msgid "Reading"
 msgstr "읽기"
 
-#: superlight/page_resources.py:49
+#: superlight/page_resources.py:52
 msgid "Total Read"
 msgstr "전체 읽기량"
 
-#: superlight/page_resources.py:50
+#: superlight/page_resources.py:53
 msgid "Writing"
-msgstr "기록"
+msgstr "쓰기"
 
-#: superlight/page_resources.py:50
+#: superlight/page_resources.py:53
 msgid "Total Written"
 msgstr "전체 쓰기량"
 
-#: superlight/page_resources.py:51
+#: superlight/page_resources.py:54
 msgid "Disk"
 msgstr "디스크"
 
-#: superlight/page_resources.py:63
+#: superlight/page_resources.py:66
 msgid "Fan Speed"
 msgstr "팬 속도"
 
-#: superlight/page_resources.py:120
+#: superlight/page_resources.py:163
 msgid "Offline"
 msgstr "오프라인"
 
-#: superlight/page_resources.py:133
+#: superlight/page_resources.py:177
 msgid "Usage unavailable from driver"
 msgstr "드라이버에서 사용량 정보를 제공하지 않음"
 
-#: superlight/page_resources.py:141
+#: superlight/page_resources.py:188
 msgid "Not configured"
 msgstr "설정되지 않음"
 
-#: superlight/page_resources.py:146 superlight/page_resources.py:155
+#: superlight/page_resources.py:194 superlight/page_resources.py:199
 msgid "Unavailable"
 msgstr "사용할 수 없음"
 

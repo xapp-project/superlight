@@ -7,177 +7,203 @@ msgid ""
 msgstr ""
 "Project-Id-Version: linuxmint\n"
 "Report-Msgid-Bugs-To: FULL NAME <EMAIL@ADDRESS>\n"
-"POT-Creation-Date: 2026-10-26 13:29+0000\n"
-"PO-Revision-Date: 2026-10-11 19:50+0000\n"
-"Last-Translator: Luka <Unknown>\n"
+"POT-Creation-Date: 2026-12-13 11:31+0000\n"
+"PO-Revision-Date: 2026-12-11 15:57+0000\n"
+"Last-Translator: Jochen S. <Unknown>\n"
 "Language-Team: German <de@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Launchpad-Export-Date: 2026-11-24 12:02+0000\n"
-"X-Generator: Launchpad (build 012091084314157d19ae714f55ef4c582ff0feb5)\n"
+"X-Launchpad-Export-Date: 2026-12-14 12:50+0000\n"
+"X-Generator: Launchpad (build f0ec40ff678377d166ab3b4f3cbe1631738a6d91)\n"
 
 #: data/org.x.superlight.desktop.in:2 superlight/application.py:22
 #: superlight/application.py:35 superlight/application.py:164
 #: superlight/application.py:174
 msgid "System Monitor"
-msgstr ""
+msgstr "Systemüberwachung"
 
 #: data/org.x.superlight.desktop.in:3
 msgid "Monitor system resources and processes"
-msgstr ""
+msgstr "Ressourcen und Prozesse überwachen"
 
 #: data/org.x.superlight.desktop.in:9
 msgid "system;monitor;resources;processes;cpu;memory;task manager;"
 msgstr ""
+"System;Überwachen;Ressourcen;Prozesse;CPU;Arbeitsspeicher;Task Manager;"
 
 #: data/org.x.superlight.desktop.in:15 superlight/application.py:47
 msgid "Resources"
-msgstr ""
+msgstr "Ressourcen"
 
 #: data/org.x.superlight.desktop.in:19 superlight/application.py:51
 #: superlight/page_apps.py:18
 msgid "Processes"
-msgstr ""
+msgstr "Prozesse"
 
 #: data/org.x.superlight.desktop.in:23 superlight/application.py:52
 msgid "Storage"
-msgstr ""
+msgstr "Datenträger"
 
 #: superlight/application.py:37
 msgid "About"
-msgstr ""
+msgstr "Über"
 
 #: superlight/application.py:39
 msgid "Quit"
-msgstr ""
+msgstr "Beenden"
 
 #: superlight/application.py:49
 msgid "Apps"
-msgstr ""
+msgstr "Anwendungen"
 
 #: superlight/application.py:84 superlight/page_battery.py:18
-#: superlight/page_battery.py:273
+#: superlight/page_battery.py:274
 msgid "Battery"
-msgstr ""
+msgstr "Akku"
 
 #: superlight/common_disk.py:70
 msgid "System drive"
-msgstr ""
+msgstr "Systemlaufwerk"
 
 #: superlight/common_graphs.py:45
 msgid "< 1 kB/s"
-msgstr ""
+msgstr "< 1 kB/s"
 
-#: superlight/common_graphs.py:47 superlight/__init__.py:48
+#: superlight/common_graphs.py:47 superlight/__init__.py:65
 #, python-format
 msgid "%s/s"
-msgstr ""
+msgstr "%s/s"
 
-#: superlight/common_graphs.py:138
+#: superlight/common_graphs.py:150
 msgid "1 min"
-msgstr ""
+msgstr "1 Minute"
 
-#: superlight/common_graphs.py:138
+#: superlight/common_graphs.py:150
 #, python-format
 msgid "%d secs"
-msgstr ""
+msgstr "%d Sekunden"
 
-#: superlight/common_graphs.py:458 superlight/page_resources.py:148
-#: superlight/page_resources.py:149
+#: superlight/common_graphs.py:477 superlight/page_resources.py:194
+#: superlight/page_resources.py:195
 #, python-format
 msgid "%d °C"
-msgstr ""
+msgstr "%d °C"
 
-#: superlight/common_graphs.py:479
+#: superlight/common_graphs.py:498
 #, python-format
 msgid "Fan %d"
-msgstr ""
+msgstr "Lüfter %d"
 
-#: superlight/common_graphs.py:495 superlight/page_resources.py:157
-#: superlight/page_resources.py:158
+#: superlight/common_graphs.py:514 superlight/page_resources.py:199
+#: superlight/page_resources.py:200
 #, python-format
 msgid "%d RPM"
-msgstr ""
+msgstr "%d U/min"
 
 #: superlight/common_process.py:268
 msgid "Use Default"
-msgstr ""
+msgstr "Voreinstellung verwenden"
 
 #: superlight/common_proc.py:45 superlight/common_proc.py:50
 msgid "Unknown GPU"
+msgstr "Unbekannter Grafikprozessor"
+
+#. Translators: Abbreviation for kilobytes (1000 bytes)
+#: superlight/__init__.py:19
+msgid "kB"
+msgstr ""
+
+#. Translators: Abbreviation for megabytes (1000 kilobytes)
+#: superlight/__init__.py:21
+msgid "MB"
+msgstr ""
+
+#. Translators: Abbreviation for gigabytes (1000 megabytes)
+#: superlight/__init__.py:23
+msgid "GB"
+msgstr ""
+
+#. Translators: Abbreviation for terabytes (1000 gigabytes)
+#: superlight/__init__.py:25
+msgid "TB"
+msgstr ""
+
+#. Translators: Abbreviation for petabytes (1000 terabytes)
+#: superlight/__init__.py:27
+msgid "PB"
 msgstr ""
 
 #. Translators: Priority
-#: superlight/__init__.py:56
+#: superlight/__init__.py:73
 msgid "Very High"
 msgstr "Sehr hoch"
 
 #. Translators: Priority
-#: superlight/__init__.py:59
+#: superlight/__init__.py:76
 msgid "High"
 msgstr "Hoch"
 
 #. Translators: Priority
-#: superlight/__init__.py:62
+#: superlight/__init__.py:79
 msgid "Normal"
 msgstr "Normal"
 
 #. Translators: Priority
-#: superlight/__init__.py:65
+#: superlight/__init__.py:82
 msgid "Low"
 msgstr "Niedrig"
 
 #. Translators: Priority
-#: superlight/__init__.py:67
+#: superlight/__init__.py:84
 msgid "Very Low"
 msgstr "Sehr niedrig"
 
-#: superlight/__init__.py:76
+#: superlight/__init__.py:93
 #, python-format
 msgid "Today, %s"
 msgstr "Heute, %s"
 
-#: superlight/__init__.py:78
+#: superlight/__init__.py:95
 #, python-format
 msgid "Yesterday, %s"
 msgstr "Gestern, %s"
 
 #. Translators: Process
-#: superlight/__init__.py:83
+#: superlight/__init__.py:100
 msgid "Running"
 msgstr "Läuft"
 
 #. Translators: Process
-#: superlight/__init__.py:85
+#: superlight/__init__.py:102
 msgid "Sleeping"
-msgstr "Schlafend"
+msgstr "Schläft"
 
-#: superlight/__init__.py:86
+#: superlight/__init__.py:103
 msgid "Disk Sleep"
-msgstr ""
+msgstr "Festplatten-Ruhezustand"
 
 #. Translators: Process
-#: superlight/__init__.py:88
+#: superlight/__init__.py:105
 msgid "Stopped"
 msgstr "Angehalten"
 
-#: superlight/__init__.py:89
+#: superlight/__init__.py:106
 msgid "Tracing Stop"
-msgstr ""
+msgstr "Nachverfolgungsstopp"
 
-#: superlight/__init__.py:90
+#: superlight/__init__.py:107
 msgid "Zombie"
 msgstr "Zombie"
 
 #. Translators: Process
-#: superlight/__init__.py:92
+#: superlight/__init__.py:109
 msgid "Dead"
 msgstr "Tot"
 
 #. Translators: Process
-#: superlight/__init__.py:94
+#: superlight/__init__.py:111
 msgctxt "process state"
 msgid "Idle"
 msgstr "Untätig"
@@ -192,10 +218,10 @@ msgstr "Name"
 #. Translators: Process
 #: superlight/page_apps.py:20 superlight/page_processes.py:22
 msgid "Started"
-msgstr "Startzeit"
+msgstr "Gestartet"
 
 #: superlight/page_apps.py:21 superlight/page_processes.py:25
-#: superlight/page_resources.py:127
+#: superlight/page_resources.py:170
 msgid "CPU"
 msgstr "CPU"
 
@@ -204,13 +230,13 @@ msgid "CPU Time"
 msgstr "CPU-Zeit"
 
 #: superlight/page_apps.py:23 superlight/page_processes.py:27
-#: superlight/page_resources.py:134 superlight/page_resources.py:135
+#: superlight/page_resources.py:179
 msgid "Memory"
 msgstr "Arbeitsspeicher"
 
 #: superlight/page_apps.py:24 superlight/page_processes.py:31
-#: superlight/page_resources.py:137 superlight/page_resources.py:139
-#: superlight/page_resources.py:141 superlight/chunks/swap.py:11
+#: superlight/page_resources.py:183 superlight/page_resources.py:188
+#: superlight/chunks/swap.py:11
 msgid "Swap"
 msgstr "Auslagerungsspeicher"
 
@@ -231,8 +257,7 @@ msgid "Disk Write Total"
 msgstr "Geräteschreibvorgänge gesamt"
 
 #: superlight/page_apps.py:29 superlight/page_processes.py:36
-#: superlight/page_resources.py:130 superlight/page_resources.py:131
-#: superlight/page_resources.py:133
+#: superlight/page_resources.py:174 superlight/page_resources.py:177
 msgid "GPU"
 msgstr "Grafikprozessor"
 
@@ -249,7 +274,7 @@ msgid "Video Decoder"
 msgstr "Videodekodierer"
 
 #: superlight/page_apps.py:48 superlight/page_apps.py:49
-#: superlight/page_apps.py:216
+#: superlight/page_apps.py:234
 msgid "End Application"
 msgstr "Anwendung beenden"
 
@@ -261,8 +286,8 @@ msgstr "\"%s\" beenden?"
 #: superlight/page_apps.py:49
 msgid "All its processes will be asked to quit. They may lose unsaved work."
 msgstr ""
-"Alle prozesse werden gefragt zu schließen. Sie werden vielleicht "
-"ungespeicherte Änderungen verlieren."
+"Alle Prozesse werden zum Beenden aufgefordert. Dabei können noch nicht "
+"gespeicherte Änderungen verloren gehen."
 
 #: superlight/page_apps.py:50
 msgid "Could not end the application"
@@ -270,22 +295,22 @@ msgstr "Anwendung konnte nicht beendet werden"
 
 #: superlight/page_apps.py:51 superlight/page_apps.py:52
 msgid "Kill Application"
-msgstr "Anwendung töten"
+msgstr "Anwendung hart beenden"
 
 #: superlight/page_apps.py:51 superlight/page_processes.py:53
 #, python-format
 msgid "Kill \"%s\"?"
-msgstr "\"%s\" Töten?"
+msgstr "\"%s\" hart beenden?"
 
 #: superlight/page_apps.py:52
 msgid "All its processes will stop immediately. Unsaved work may be lost."
 msgstr ""
-"Alle prozesse werden sofort beendet. Sie werden vielleicht ungespeicherte "
-"Änderungen verlieren."
+"Alle ihre Prozesse werden sofort beendet. Ungespeicherte Änderungen können "
+"verloren gehen."
 
 #: superlight/page_apps.py:53
 msgid "Could not kill the application"
-msgstr "Anwendung konnte nicht getötet werden"
+msgstr "Anwendung konnte nicht hart beendet werden"
 
 #: superlight/page_apps.py:54
 msgid "Stop Application"
@@ -303,15 +328,15 @@ msgstr "Anwendung weiterführen"
 msgid "Could not continue the application"
 msgstr "Anwendung konnte nicht weitergeführt werden"
 
-#: superlight/page_apps.py:147
+#: superlight/page_apps.py:165
 msgid "Pauses the application"
-msgstr "Hält die Anwendung an"
+msgstr "Pausiert die Anwendung"
 
-#: superlight/page_apps.py:210 superlight/page_processes.py:157
+#: superlight/page_apps.py:228 superlight/page_processes.py:162
 msgid "Search"
-msgstr "Suche"
+msgstr "Suchen"
 
-#: superlight/page_apps.py:336 superlight/page_processes.py:350
+#: superlight/page_apps.py:354 superlight/page_processes.py:361
 #: superlight/page_storage.py:366 superlight/view_folders.py:349
 #: superlight/view_folders.py:372
 msgid "Cancel"
@@ -319,7 +344,7 @@ msgstr "Abbrechen"
 
 #: superlight/page_battery.py:18
 msgid "Uninterruptible Power Supply"
-msgstr "Unterbrecherfreie Stromversorgung"
+msgstr "Unterbrechungsfreie Stromversorgung"
 
 #: superlight/page_battery.py:18
 msgid "Mouse"
@@ -343,437 +368,464 @@ msgstr "Tablet"
 
 #: superlight/page_battery.py:20
 msgid "Pen"
-msgstr ""
+msgstr "Stift"
 
 #: superlight/page_battery.py:20
 msgid "Touchpad"
-msgstr ""
+msgstr "Touchpad"
 
 #: superlight/page_battery.py:21
 msgid "Headset"
-msgstr ""
+msgstr "Headset"
 
 #: superlight/page_battery.py:21
 msgid "Headphones"
-msgstr ""
+msgstr "Kopfhörer"
 
 #: superlight/page_battery.py:21
 msgid "Speakers"
-msgstr ""
+msgstr "Lautsprecher"
 
 #: superlight/page_battery.py:22
 msgid "Media Player"
-msgstr ""
+msgstr "Medien-Wiedergabeprogramm"
 
 #: superlight/page_battery.py:22
 msgid "Personal Digital Assistant"
-msgstr ""
+msgstr "Persönlicher Digitaler Assistent"
 
 #: superlight/page_battery.py:23
 msgid "Computer"
-msgstr ""
+msgstr "Rechner"
 
 #: superlight/page_battery.py:23
 msgid "Remote Control"
-msgstr ""
+msgstr "Fernwartung"
 
 #. Translators: Battery
 #: superlight/page_battery.py:26 superlight/page_battery.py:47
 msgid "Charging"
-msgstr ""
+msgstr "Lädt"
 
 #. Translators: Battery
 #: superlight/page_battery.py:28 superlight/page_battery.py:45
 msgid "Discharging"
-msgstr ""
+msgstr "Entlädt"
 
 #. Translators: Battery
 #: superlight/page_battery.py:30
 msgctxt "battery state"
 msgid "Empty"
-msgstr ""
+msgstr "Leer"
 
 #. Translators: Battery
 #: superlight/page_battery.py:32
 msgid "Fully charged"
-msgstr ""
+msgstr "Vollständig geladen"
 
 #. Translators: Battery
 #: superlight/page_battery.py:34
 msgid "Waiting to charge"
-msgstr ""
+msgstr "Wartet darauf, aufgeladen zu werden"
 
 #. Translators: Battery
 #: superlight/page_battery.py:36
 msgid "Waiting to discharge"
-msgstr ""
+msgstr "Wartet darauf, entladen zu werden"
 
 #: superlight/page_battery.py:38
 msgid "Lithium Ion"
-msgstr ""
+msgstr "Lithium-Ionen"
 
 #: superlight/page_battery.py:38
 msgid "Lithium Polymer"
-msgstr ""
+msgstr "Lithium-Polymer"
 
 #: superlight/page_battery.py:39
 msgid "Lithium Iron Phosphate"
-msgstr ""
+msgstr "Lithium-Eisenphosphat"
 
 #: superlight/page_battery.py:40
 msgid "Lead acid"
-msgstr ""
+msgstr "Bleiakku"
 
 #: superlight/page_battery.py:40
 msgid "Nickel Cadmium"
-msgstr ""
+msgstr "Nickel-Cadmium"
 
 #: superlight/page_battery.py:41
 msgid "Nickel metal hydride"
-msgstr ""
+msgstr "Nickel-Metallhydrid"
 
 #. Translators: Battery
 #: superlight/page_battery.py:49
 msgctxt "battery history"
 msgid "Idle"
-msgstr ""
+msgstr "Untätig"
 
 #: superlight/page_battery.py:55
 msgid "30 minutes"
-msgstr ""
+msgstr "30 Minuten"
 
 #: superlight/page_battery.py:55
 msgid "3 hours"
-msgstr ""
+msgstr "3 Stunden"
 
 #: superlight/page_battery.py:55
 msgid "8 hours"
-msgstr ""
+msgstr "8 Stunden"
 
 #: superlight/page_battery.py:56
 msgid "1 day"
-msgstr ""
+msgstr "1 Tag"
 
 #: superlight/page_battery.py:56
 msgid "1 week"
-msgstr ""
+msgstr "Eine Woche"
 
 #: superlight/page_battery.py:57
 msgid "Charge"
-msgstr ""
+msgstr "Ladezustand"
 
-#: superlight/page_battery.py:57 superlight/page_battery.py:217
+#: superlight/page_battery.py:57 superlight/page_battery.py:218
 msgid "Power"
-msgstr ""
+msgstr "Energieversorgung"
 
 #: superlight/page_battery.py:69
 #, python-format
 msgid "%d hour"
 msgid_plural "%d hours"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d Stunde"
+msgstr[1] "%d Stunden"
 
 #: superlight/page_battery.py:71
 #, python-format
 msgid "%d minute"
 msgid_plural "%d minutes"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d Minute"
+msgstr[1] "%d Minuten"
 
-#: superlight/page_battery.py:162
+#. Translators: Abbreviation for watts
+#: superlight/page_battery.py:159 superlight/page_battery.py:327
+msgid "W"
+msgstr ""
+
+#: superlight/page_battery.py:163
 #, python-format
 msgid "%d d"
-msgstr ""
-
-#: superlight/page_battery.py:164
-#, python-format
-msgid "%s h"
-msgstr ""
+msgstr "%d Tage"
 
 #: superlight/page_battery.py:165
 #, python-format
+msgid "%s h"
+msgstr "%s Std."
+
+#: superlight/page_battery.py:166
+#, python-format
 msgid "%d min"
-msgstr ""
+msgstr "%d Min."
 
-#: superlight/page_battery.py:205
+#: superlight/page_battery.py:206
 msgid "Details"
-msgstr ""
+msgstr "Details"
 
-#: superlight/page_battery.py:215
+#: superlight/page_battery.py:216
 msgid "Vendor"
-msgstr ""
+msgstr "Anbieter"
 
-#: superlight/page_battery.py:215
+#: superlight/page_battery.py:216
 msgid "Model"
-msgstr ""
+msgstr "Modell"
 
-#: superlight/page_battery.py:215
+#: superlight/page_battery.py:216
 msgid "Technology"
-msgstr ""
+msgstr "Technologie"
 
-#: superlight/page_battery.py:216
+#: superlight/page_battery.py:217
 msgid "Energy"
-msgstr ""
+msgstr "Energie"
 
-#: superlight/page_battery.py:216
+#: superlight/page_battery.py:217
 msgid "Energy when full"
-msgstr ""
-
-#: superlight/page_battery.py:217
-msgid "Health"
-msgstr ""
-
-#: superlight/page_battery.py:217
-msgid "Voltage"
-msgstr ""
+msgstr "Energie wenn vollständig geladen"
 
 #: superlight/page_battery.py:218
+msgid "Health"
+msgstr "Zustand"
+
+#: superlight/page_battery.py:218
+msgid "Voltage"
+msgstr "Spannung"
+
+#: superlight/page_battery.py:219
 msgid "Charge cycles"
-msgstr ""
+msgstr "Ladezyklen"
 
-#: superlight/page_battery.py:218 superlight/page_resources.py:57
+#: superlight/page_battery.py:219 superlight/page_resources.py:60
 msgid "Temperature"
-msgstr ""
+msgstr "Temperatur"
 
-#: superlight/page_battery.py:245
+#: superlight/page_battery.py:246
 msgid "No history is available for this device yet"
-msgstr ""
+msgstr "Für dieses Gerät liegen noch keine Daten vor."
 
-#: superlight/page_battery.py:313
+#: superlight/page_battery.py:314
 #, python-format
 msgid "%(state)s, %(time)s remaining"
-msgstr ""
+msgstr "%(state)s, %(time)s verbleibend"
 
-#: superlight/page_battery.py:315
+#: superlight/page_battery.py:316
 #, python-format
 msgid "%(state)s, %(time)s until full"
+msgstr "%(state)s, %(time)s bis vollständig geladen"
+
+#. Translators: Abbreviation for watt-hours
+#: superlight/page_battery.py:324 superlight/page_battery.py:325
+msgid "Wh"
+msgstr ""
+
+#. Translators: Abbreviation for volts
+#: superlight/page_battery.py:329
+msgid "V"
+msgstr ""
+
+#. Translators: Abbreviation for degrees Celsius
+#: superlight/page_battery.py:332
+msgid "°C"
 msgstr ""
 
 #: superlight/page_processes.py:17
 msgid "PID"
-msgstr ""
+msgstr "Prozess-ID"
 
 #: superlight/page_processes.py:18 superlight/chunks/flatpak.py:132
 msgid "User"
-msgstr ""
+msgstr "Benutzer"
 
 #: superlight/page_processes.py:19
 msgid "State"
-msgstr ""
+msgstr "Zustand"
 
 #: superlight/page_processes.py:20
 msgid "Priority"
-msgstr ""
+msgstr "Priorität"
 
 #: superlight/page_processes.py:23
 msgid "Systemd Unit"
-msgstr ""
+msgstr "Systemd-Unit"
 
 #: superlight/page_processes.py:24
 msgid "Command Line"
-msgstr ""
+msgstr "Kommandozeile"
 
 #: superlight/page_processes.py:28
 msgid "Virtual Memory"
-msgstr ""
+msgstr "Virtueller Speicher"
 
 #: superlight/page_processes.py:29
 msgid "Resident Memory"
-msgstr ""
+msgstr "Nicht auslagerbarer Speicher"
 
 #: superlight/page_processes.py:30
 msgid "Shared Memory"
-msgstr ""
+msgstr "Gemeinsamer Speicher"
 
 #: superlight/page_processes.py:50 superlight/page_processes.py:51
-#: superlight/page_processes.py:174
+#: superlight/page_processes.py:179
 msgid "End Process"
-msgstr ""
+msgstr "Prozess beenden"
 
 #: superlight/page_processes.py:51
 msgid "The process will be asked to quit. It may lose unsaved work."
 msgstr ""
+"Der Prozess wird zum Beenden aufgefordert. Dabei können nicht gespeicherte "
+"Änderungen verloren gehen."
 
 #: superlight/page_processes.py:52
 msgid "Could not end the process"
-msgstr ""
+msgstr "Der Prozess konnte nicht beendet werden"
 
 #: superlight/page_processes.py:53 superlight/page_processes.py:54
 msgid "Kill Process"
-msgstr ""
+msgstr "Prozess hart beenden"
 
 #: superlight/page_processes.py:54
 msgid "The process will stop immediately. Unsaved work may be lost."
 msgstr ""
+"Der Prozess wird sofort beendet. Ungespeicherte Änderungen können verloren "
+"gehen."
 
 #: superlight/page_processes.py:55
 msgid "Could not kill the process"
-msgstr ""
+msgstr "Der Prozess konnte nicht hart beendet werden"
 
 #: superlight/page_processes.py:56
 msgid "Stop Process"
-msgstr ""
+msgstr "Prozess beenden"
 
 #: superlight/page_processes.py:56
 msgid "Could not stop the process"
-msgstr ""
+msgstr "Der Prozess konnte nicht beendet werden"
 
 #: superlight/page_processes.py:57
 msgid "Continue Process"
-msgstr ""
+msgstr "Prozess fortsetzen"
 
 #: superlight/page_processes.py:58
 msgid "Could not continue the process"
-msgstr ""
+msgstr "Der Prozess konnte nicht fortgesetzt werden"
 
 #: superlight/page_processes.py:60
 msgid "All Processes"
-msgstr ""
+msgstr "Alle Prozesse"
 
 #: superlight/page_processes.py:60
 msgid "My Processes"
-msgstr ""
+msgstr "Meine Prozesse"
 
 #: superlight/page_processes.py:60
 msgid "Active Processes"
-msgstr ""
+msgstr "Aktive Prozesse"
 
 #: superlight/page_processes.py:70
 msgid "Pauses the process"
-msgstr ""
+msgstr "Pausiert den Prozess"
 
-#: superlight/page_processes.py:169
+#: superlight/page_processes.py:174
 msgid "Process tree"
-msgstr ""
+msgstr "Prozess-Baum"
 
-#: superlight/page_processes.py:170
+#: superlight/page_processes.py:175
 msgid "Show each process under the one that started it"
-msgstr ""
+msgstr "Jeden Prozess unter dem Prozess anzeigen, der ihn gestartet hat"
 
-#: superlight/page_processes.py:369
+#: superlight/page_processes.py:380
 msgid "The selected process has already exited."
-msgstr ""
+msgstr "Der ausgewählte Prozess wurde bereits beendet."
 
-#: superlight/page_resources.py:37 superlight/page_resources.py:55
-#: superlight/page_resources.py:61
+#: superlight/page_resources.py:39 superlight/page_resources.py:58
+#: superlight/page_resources.py:64
 msgid "Collecting data…"
-msgstr ""
+msgstr "Daten werden erfasst…"
 
-#: superlight/page_resources.py:39
+#: superlight/page_resources.py:41
 msgid "Overall usage"
-msgstr ""
+msgstr "Gesamtnutzung"
 
-#: superlight/page_resources.py:43
+#: superlight/page_resources.py:46
 msgid "CPU cores"
-msgstr ""
+msgstr "Prozessorkerne"
 
-#: superlight/page_resources.py:45
+#: superlight/page_resources.py:48
 msgid "Receiving"
-msgstr ""
+msgstr "Empfangen"
 
-#: superlight/page_resources.py:45
+#: superlight/page_resources.py:48
 msgid "Total Received"
-msgstr ""
+msgstr "Insgesamt empfangen"
 
-#: superlight/page_resources.py:46
+#: superlight/page_resources.py:49
 msgid "Sending"
-msgstr ""
+msgstr "Senden"
 
-#: superlight/page_resources.py:46
+#: superlight/page_resources.py:49
 msgid "Total Sent"
-msgstr ""
+msgstr "Insgesamt gesendet"
 
-#: superlight/page_resources.py:47
+#: superlight/page_resources.py:50
 msgid "Network"
-msgstr ""
+msgstr "Netzwerk"
 
-#: superlight/page_resources.py:49
+#: superlight/page_resources.py:52
 msgid "Reading"
-msgstr ""
+msgstr "Lesen"
 
-#: superlight/page_resources.py:49
+#: superlight/page_resources.py:52
 msgid "Total Read"
-msgstr ""
+msgstr "Insgesamt gelesen"
 
-#: superlight/page_resources.py:50
+#: superlight/page_resources.py:53
 msgid "Writing"
-msgstr ""
+msgstr "Schreiben"
 
-#: superlight/page_resources.py:50
+#: superlight/page_resources.py:53
 msgid "Total Written"
-msgstr ""
+msgstr "Insgesamt geschrieben"
 
-#: superlight/page_resources.py:51
+#: superlight/page_resources.py:54
 msgid "Disk"
-msgstr ""
+msgstr "Datenträger"
 
-#: superlight/page_resources.py:63
+#: superlight/page_resources.py:66
 msgid "Fan Speed"
-msgstr ""
+msgstr "Lüfterdrehzahl"
 
-#: superlight/page_resources.py:120
+#: superlight/page_resources.py:163
 msgid "Offline"
-msgstr ""
+msgstr "Offline"
 
-#: superlight/page_resources.py:133
+#: superlight/page_resources.py:177
 msgid "Usage unavailable from driver"
 msgstr ""
+"Auslastungsdaten werden durch den Treiber nicht zur Verfügung gestellt"
 
-#: superlight/page_resources.py:141
+#: superlight/page_resources.py:188
 msgid "Not configured"
-msgstr ""
+msgstr "Nicht konfiguriert"
 
-#: superlight/page_resources.py:146 superlight/page_resources.py:155
+#: superlight/page_resources.py:194 superlight/page_resources.py:199
 msgid "Unavailable"
-msgstr ""
+msgstr "Nicht verfügbar"
 
 #: superlight/page_storage.py:113 superlight/view_folders.py:41
 #: superlight/chunks/flatpak.py:50 superlight/chunks/steam.py:75
 msgid "Measure again"
-msgstr ""
+msgstr "Erneut messen"
 
 #: superlight/page_storage.py:237
 #, python-format
 msgid "used of %s"
-msgstr ""
+msgstr "von %s verwendet"
 
 #: superlight/page_storage.py:238
 #, python-format
 msgid "%s free"
-msgstr ""
+msgstr "%s frei"
 
 #: superlight/page_storage.py:241
 #, python-format
 msgid "%s are kept by the file system for the system and can't be used."
 msgstr ""
+"%s werden vom Dateisystem für das System reserviert und können nicht "
+"verwendet werden."
 
 #: superlight/page_storage.py:290
 msgid "Measuring…"
-msgstr ""
+msgstr "Messung…"
 
 #: superlight/page_storage.py:292
 msgid "There is nothing on this drive."
-msgstr ""
+msgstr "Dieses Laufwerk enthält keine Daten."
 
 #: superlight/page_storage.py:410
 msgid "Some files could not be deleted"
-msgstr ""
+msgstr "Einige Dateien konnten nicht gelöscht werden"
 
 #: superlight/page_storage.py:421
 msgid "Explore Home Folder…"
-msgstr ""
+msgstr "Persönlichen Ordner durchsuchen…"
 
 #: superlight/page_storage.py:424
 msgid "Explore File System…"
-msgstr ""
+msgstr "Dateisystem durchsuchen…"
 
 #: superlight/page_storage.py:424
 msgid "Explore Folders…"
-msgstr ""
+msgstr "Ordner durchsuchen…"
 
 #: superlight/view_folders.py:29 superlight/chunks/flatpak.py:41
 msgid "Back to the overview"
-msgstr ""
+msgstr "Zurück zur Übersicht"
 
 #: superlight/view_folders.py:75
 msgid "Share"
@@ -782,114 +834,116 @@ msgstr ""
 #: superlight/view_folders.py:80 superlight/chunks/flatpak.py:75
 #: superlight/chunks/steam.py:99
 msgid "Size"
-msgstr ""
+msgstr "Größe"
 
 #. Translators: File or folder
 #: superlight/view_folders.py:87
 msgid "Modified"
-msgstr ""
+msgstr "Geändert"
 
 #: superlight/view_folders.py:109
 msgid "Show in File Manager"
-msgstr ""
+msgstr "Im Dateimanager anzeigen"
 
 #: superlight/view_folders.py:112 superlight/view_folders.py:290
 #: superlight/view_folders.py:350
 msgid "Move to Trash"
-msgstr ""
+msgstr "In den Papierkorb verschieben"
 
 #: superlight/view_folders.py:151
 msgid "Home"
-msgstr ""
+msgstr "Persönlicher Ordner"
 
 #: superlight/view_folders.py:155
 msgid "File System"
-msgstr ""
+msgstr "Dateisystem"
 
 #: superlight/view_folders.py:230
 msgid "There is nothing in this folder."
-msgstr ""
+msgstr "Dieser Ordner ist leer."
 
 #: superlight/view_folders.py:233
 msgid "Folders you can't read are left out of the sizes."
 msgstr ""
+"Ordner, deren Inhalt Sie nicht lesen können, werden bei der Berechnung der "
+"Größe nicht berücksichtigt."
 
 #: superlight/view_folders.py:253
 msgid "Can't be read"
-msgstr ""
+msgstr "Kann nicht gelesen werden"
 
 #: superlight/view_folders.py:291 superlight/view_folders.py:373
 msgid "Delete"
-msgstr ""
+msgstr "Löschen"
 
 #: superlight/view_folders.py:331 superlight/chunks/flatpak.py:183
 #: superlight/chunks/steam.py:282
 #, python-format
 msgid "%(count)d selected, %(size)s"
 msgid_plural "%(count)d selected, %(size)s"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%(count)d ausgewählt, %(size)s"
+msgstr[1] "%(count)d ausgewählt, %(size)s"
 
 #: superlight/view_folders.py:334
 #, python-format
 msgid "%(count)d item, %(size)s"
 msgid_plural "%(count)d items, %(size)s"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%(count)d Element, %(size)s"
+msgstr[1] "%(count)d Elemente, %(size)s"
 
 #: superlight/view_folders.py:343
 #, python-format
 msgid "Move \"%s\" to the trash?"
-msgstr ""
+msgstr "\"%s\" in den Papierkorb verschieben?"
 
 #: superlight/view_folders.py:345
 #, python-format
 msgid "Move %d item to the trash?"
 msgid_plural "Move %d items to the trash?"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d Element in den Papierkorb verschieben?"
+msgstr[1] "%d Elemente in den Papierkorb verschieben?"
 
 #: superlight/view_folders.py:348
 #, python-format
 msgid "%s will be freed when the trash is emptied."
-msgstr ""
+msgstr "%s werden freigegeben, wenn der Papierkorb geleert wird."
 
 #: superlight/view_folders.py:359
 msgid "Could not move it to the trash"
-msgstr ""
+msgstr "Kann es nicht in den Papierkorb verschieben"
 
 #: superlight/view_folders.py:366
 #, python-format
 msgid "Permanently delete \"%s\"?"
-msgstr ""
+msgstr "\"%s\" endgültig löschen?"
 
 #: superlight/view_folders.py:368
 #, python-format
 msgid "Permanently delete %d item?"
 msgid_plural "Permanently delete %d items?"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d Element endgültig löschen?"
+msgstr[1] "%d Elemente endgültig löschen?"
 
 #: superlight/view_folders.py:371
 #, python-format
 msgid "%s will be freed. This can't be undone."
-msgstr ""
+msgstr "%s wird freigegeben. Dies kann nicht rückgängig gemacht werden."
 
 #: superlight/view_folders.py:382
 msgid "Could not delete it"
-msgstr ""
+msgstr "Kann es nicht löschen"
 
 #: superlight/chunks/cache.py:10
 msgid "Cache"
-msgstr ""
+msgstr "Cache"
 
 #: superlight/chunks/cache.py:20
 msgid "Clear Cache…"
-msgstr ""
+msgstr "Cache leeren…"
 
 #: superlight/chunks/cache.py:20
 msgid "Clear the cache?"
-msgstr ""
+msgstr "Cache leeren?"
 
 #: superlight/chunks/cache.py:21
 #, python-format
@@ -897,128 +951,130 @@ msgid ""
 "%s of temporary files will be deleted. Programs can be slower the first time "
 "they start afterwards."
 msgstr ""
+"%s temporäre Dateien werden gelöscht. Programme können anschließend beim "
+"ersten Start etwas langsamer sein."
 
 #: superlight/chunks/cache.py:23
 msgid "Clear Cache"
-msgstr ""
+msgstr "Cache leeren"
 
 #: superlight/chunks/flatpak.py:44 superlight/chunks/flatpak.py:201
 msgid "Flatpak"
-msgstr ""
+msgstr "Flatpak"
 
 #: superlight/chunks/flatpak.py:70
 msgid "Type"
-msgstr ""
+msgstr "Typ"
 
 #: superlight/chunks/flatpak.py:70
 msgid "Installation"
-msgstr ""
+msgstr "Installation"
 
 #: superlight/chunks/flatpak.py:131
 msgid "App"
-msgstr ""
+msgstr "Anwendung"
 
 #: superlight/chunks/flatpak.py:131
 msgid "Runtime"
-msgstr ""
+msgstr "Laufzeit"
 
 #: superlight/chunks/flatpak.py:132
 msgid "System"
-msgstr ""
+msgstr "System"
 
 #: superlight/chunks/flatpak.py:187
 #, python-format
 msgid "%(count)d app, %(size)s"
 msgid_plural "%(count)d apps, %(size)s"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%(count)d Anwendung, %(size)s"
+msgstr[1] "%(count)d Anwendungen, %(size)s"
 
 #: superlight/chunks/hidden_files.py:12
 msgid "Hidden files"
-msgstr ""
+msgstr "Versteckte Dateien"
 
 #: superlight/chunks/logs.py:8
 msgid "Log files"
-msgstr ""
+msgstr "Protokolldateien"
 
 #: superlight/chunks/other.py:10
 msgid "Other"
-msgstr ""
+msgstr "Andere"
 
 #: superlight/chunks/personal_files.py:14
 msgid "Personal files"
-msgstr ""
+msgstr "Persönliche Dateien"
 
 #: superlight/chunks/snapshots.py:14
 msgid "System Snapshots"
-msgstr ""
+msgstr "Systemschnappschüsse"
 
 #: superlight/chunks/steam.py:66
 msgid "Back"
-msgstr ""
+msgstr "Zurück"
 
 #: superlight/chunks/steam.py:69
 msgid "Steam games"
-msgstr ""
+msgstr "Steam Spiele"
 
 #: superlight/chunks/steam.py:95
 msgid "Drive"
-msgstr ""
+msgstr "Laufwerk"
 
 #: superlight/chunks/steam.py:105
 msgid "Last played"
-msgstr ""
+msgstr "Letzte Wiedergabe"
 
 #: superlight/chunks/steam.py:215
 msgid "Left over from removed games"
-msgstr ""
+msgstr "Reste von entfernten Spielen"
 
 #: superlight/chunks/steam.py:269
 msgid "Never"
-msgstr ""
+msgstr "Nie"
 
 #: superlight/chunks/steam.py:286
 #, python-format
 msgid "%(count)d game, %(size)s"
 msgid_plural "%(count)d games, %(size)s"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%(count)d Spiel, %(size)s"
+msgstr[1] "%(count)d Spiele, %(size)s"
 
 #: superlight/chunks/steam.py:300
 msgid "Steam"
-msgstr ""
+msgstr "Steam"
 
 #: superlight/chunks/system_cache.py:8
 msgid "System cache"
-msgstr ""
+msgstr "System-Cache"
 
 #: superlight/chunks/temp_files.py:8
 msgid "Temp files"
-msgstr ""
+msgstr "Temporäre Dateien"
 
 #: superlight/chunks/trash.py:15
 msgid "Trash"
-msgstr ""
+msgstr "Papierkorb"
 
 #. Translators: Trash
 #: superlight/chunks/trash.py:50
 msgctxt "trash"
 msgid "Empty"
-msgstr ""
+msgstr "Leeren"
 
 #: superlight/chunks/trash.py:69
 msgid "Empty Trash…"
-msgstr ""
+msgstr "Papierkorb leeren …"
 
 #: superlight/chunks/trash.py:69
 msgid "Empty the trash?"
-msgstr ""
+msgstr "Papierkorb leeren?"
 
 #: superlight/chunks/trash.py:70
 #, python-format
 msgid "%s will be deleted for good."
-msgstr ""
+msgstr "%s werden endgültig gelöscht."
 
 #: superlight/chunks/trash.py:70
 msgid "Empty Trash"
-msgstr ""
+msgstr "Papierkorb leeren"

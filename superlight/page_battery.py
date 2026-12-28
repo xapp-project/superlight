@@ -155,7 +155,8 @@ class HistoryGraph(Graph):
     def format_tick(self, value):
         if self.kind == "charge":
             return "%d%%" % round(value)
-        return format_number(value, "W")
+        # Translators: Abbreviation for watts
+        return format_number(value, _("W"))
 
     def format_age(self, seconds):
         if seconds % 86400 == 0:
@@ -276,18 +277,23 @@ class BatteryPage(Gtk.Box):
                 name = props.model or name
             elif props.model and sum(1 for other in self.devices if other.props.kind == Kind.BATTERY) > 1:
                 name = "%s (%s)" % (name, props.model)
-            # Other devices often report no level, and UPower then gives them the "battery missing" icon
-            row[0] = self.icon_name(props.icon_name if props.kind == Kind.BATTERY else "battery-symbolic")
+            row[0] = self.icon_name(props)
             row[1] = name
             row[2] = "%.0f%%" % props.percentage
 
     @staticmethod
-    def icon_name(name):
-        """Returns the name of the icon, from the theme or, if the theme has none, from xapp-symbolic-icons."""
-        if not name:
-            return "battery-symbolic"
-        theme = Gtk.IconTheme.get_default()
-        return next((icon for icon in ("xsi-" + name, name) if theme.has_icon(icon)), "battery-symbolic")
+    def icon_name(props):
+        """Returns the right XSI icon name for the battery, based on its state and charge level."""
+        if props.kind != Kind.BATTERY:
+            return "xsi-battery-symbolic"
+        if not props.is_present:
+            return "xsi-battery-missing-symbolic"
+        if props.state == State.FULLY_CHARGED:
+            return "xsi-battery-level-100-charged-symbolic"
+        level = min(100, int(props.percentage / 10 + 0.5) * 10)
+        if props.state == State.CHARGING:
+            return "xsi-battery-level-%d-charging-symbolic" % level
+        return "xsi-battery-level-%d-symbolic" % level
 
     def on_device_selected(self, combo):
         if combo.get_active() < 0:
@@ -319,13 +325,16 @@ class BatteryPage(Gtk.Box):
         self.show_row("vendor", props.vendor)
         self.show_row("model", props.model)
         self.show_row("technology", TECHNOLOGIES.get(props.technology))
-        self.show_row("energy", format_number(props.energy, "Wh") if props.energy > 0 else None)
-        self.show_row("energy-full", format_number(props.energy_full, "Wh") if props.energy_full > 0 else None)
-        self.show_row("capacity", format_number(props.capacity, "%") if props.capacity > 0 else None)
-        self.show_row("rate", format_number(props.energy_rate, "W") if props.energy_rate > 0 else None)
-        self.show_row("voltage", format_number(props.voltage, "V") if props.voltage > 0 else None)
+        # Translators: Abbreviation for watt-hours
+        self.show_row("energy", format_number(props.energy, _("Wh")) if props.energy > 0 else None)
+        self.show_row("energy-full", format_number(props.energy_full, _("Wh")) if props.energy_full > 0 else None)
+        self.show_row("capacity", "%.0f%%" % props.capacity if props.capacity > 0 else None)
+        self.show_row("rate", format_number(props.energy_rate, _("W")) if props.energy_rate > 0 else None)
+        # Translators: Abbreviation for volts
+        self.show_row("voltage", format_number(props.voltage, _("V")) if props.voltage > 0 else None)
         self.show_row("charge-cycles", str(props.charge_cycles) if props.charge_cycles > 0 else None)
-        self.show_row("temperature", format_number(props.temperature, "°C") if props.temperature > 0 else None)
+        # Translators: Abbreviation for degrees Celsius
+        self.show_row("temperature", format_number(props.temperature, _("°C")) if props.temperature > 0 else None)
 
     def show_row(self, name, text):
         """Shows a line of details with this text, or hides it if there is no text."""

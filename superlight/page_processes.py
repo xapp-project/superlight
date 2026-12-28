@@ -94,12 +94,15 @@ class ProcessesPage(ProcessTable, Gtk.Box):
                     continue
                 self.process_icons.setdefault(os.path.basename(executable), icon)
         self.generic_process_icon = Gio.ThemedIcon.new("application-x-executable")
+        self.icon_cache = {}   # the icon of each process, by (name, executable)
+        icon_theme.connect("changed", lambda _theme: self.icon_cache.clear())
         self.signaled = {}   # processes asked to end or killed that still run, by (pid, start)
 
         self.search_text = ""
         self.show_tree = self.settings.get_boolean("processes-tree")
         self.iters = {}      # the row of each process in the store, by (pid, start)
         self.parents = {}    # the parent of each process in the store, as (pid, start), or None
+        self.last_values = {}   # the values of each row, to update only the ones that changed
         self.expand_when_filled = self.show_tree
         self.view_mode = self.settings.get_string("processes-view")
         self.user = username(os.getuid())
@@ -115,11 +118,11 @@ class ProcessesPage(ProcessTable, Gtk.Box):
         self.columns = {}
         for key, title, number, kind, _default in COLUMNS:
             # A name can be a whole command line. Cut it.
-            renderer = Gtk.CellRendererText(ellipsize=Pango.EllipsizeMode.END, width_chars=12)
+            renderer = Gtk.CellRendererText(ellipsize=Pango.EllipsizeMode.END, width_chars=12, xpad=3, ypad=3)
             column = Gtk.TreeViewColumn(title)
             if key == "name":
-                icon_renderer = Gtk.CellRendererPixbuf()
-                icon_renderer.set_property("stock-size", Gtk.IconSize.MENU)
+                icon_renderer = Gtk.CellRendererPixbuf(xpad=3, ypad=3)
+                icon_renderer.set_property("stock-size", Gtk.IconSize.LARGE_TOOLBAR)
                 column.pack_start(icon_renderer, False)
                 column.add_attribute(icon_renderer, "gicon", 6)
                 column.set_cell_data_func(icon_renderer, self.style_icon)
@@ -129,12 +132,14 @@ class ProcessesPage(ProcessTable, Gtk.Box):
                 renderer.set_property("xalign", 1.0)
             column.set_sort_column_id(number)
             column.set_resizable(True)
+            column.set_sizing(Gtk.TreeViewColumnSizing.FIXED)
             column.set_reorderable(True)
             column.set_expand(key in ("name", "command", "unit"))
             column.key = key
             column.get_button().connect("button-press-event", self.on_header_pressed)
             self.columns[key] = column
             view.append_column(column)
+        view.set_fixed_height_mode(True)
         self.view = view
         view.set_expander_column(self.columns["name"])
         self.restore_columns()
@@ -201,6 +206,7 @@ class ProcessesPage(ProcessTable, Gtk.Box):
         def forget(key):
             self.iters.pop(key, None)
             self.parents.pop(key, None)
+            self.last_values.pop(key, None)
             for child in children.get(key, ()):
                 forget(child)
 
@@ -208,8 +214,11 @@ class ProcessesPage(ProcessTable, Gtk.Box):
             if key in self.iters:
                 store.remove(self.iters[key])
                 forget(key)
+        # Each set() makes the view redraw the row, so only update the rows whose values changed
         for key, iterator in self.iters.items():
-            store.set(iterator, list(range(26)), rows[key])
+            if self.last_values.get(key) != rows[key]:
+                store.set(iterator, list(range(26)), rows[key])
+                self.last_values[key] = rows[key]
 
         def depth(key):
             levels = 0
@@ -223,6 +232,7 @@ class ProcessesPage(ProcessTable, Gtk.Box):
             parent_iterator = self.iters.get(desired[key])
             self.iters[key] = store.append(parent_iterator, rows[key])
             self.parents[key] = desired[key] if parent_iterator is not None else None
+            self.last_values[key] = rows[key]
 
     def row_matches(self, row):
         """Returns True if the row is allowed by the selected view (all, mine, active) and by the search text, which
@@ -260,6 +270,7 @@ class ProcessesPage(ProcessTable, Gtk.Box):
         self.process_store.clear()
         self.iters = {}
         self.parents = {}
+        self.last_values = {}
         self.refresh()
         self.expand_when_filled = self.show_tree
 
@@ -398,21 +409,32 @@ class ProcessesPage(ProcessTable, Gtk.Box):
     def refresh(self):
         self.scanner.request(self.features(), self.on_scanned)
 
+    def find_icon(self, process):
+        """Returns the icon of a process: the icon of its application, else one named after the process, else the
+        generic one. The answer is kept, so a process gets the same icon object on each scan, and its row can be
+        recognized as unchanged. The kept icons are forgotten when the icon theme changes."""
+        key = (process.name, process.executable)
+        icon = self.icon_cache.get(key)
+        if icon is not None:
+            return icon
+        icon = self.process_icons.get(process.name)
+        if icon is None and Gtk.IconTheme.get_default().has_icon(process.name):
+            icon = Gio.ThemedIcon.new(process.name)
+        if icon is None:
+            interpreter = process.executable.startswith(("python", "pypy")) or process.executable in (
+                "bash", "sh", "dash", "perl", "ruby", "node", "nodejs")
+            if not interpreter or process.name == process.executable:
+                icon = self.process_icons.get(process.executable)
+        if icon is None:
+            icon = self.generic_process_icon
+        self.icon_cache[key] = icon
+        return icon
+
     def on_scanned(self, processes):
         """Called with the new list of processes: updates the rows."""
         rows = {}
-        icon_theme = Gtk.IconTheme.get_default()
         for p in processes:
-            icon = self.process_icons.get(p.name)
-            if icon is None and icon_theme.has_icon(p.name):
-                icon = Gio.ThemedIcon.new(p.name)
-            if icon is None:
-                interpreter = p.executable.startswith(("python", "pypy")) or p.executable in (
-                    "bash", "sh", "dash", "perl", "ruby", "node", "nodejs")
-                if not interpreter or p.name == p.executable:
-                    icon = self.process_icons.get(p.executable)
-            if icon is None:
-                icon = self.generic_process_icon
+            icon = self.find_icon(p)
             rows[p.key] = (p.name, p.pid, p.user, p.cpu, p.memory, p.start, icon, p.state, p.nice, p.cpu_time,
                            p.started, p.virtual, p.resident, p.shared, p.command, p.unit, p.disk_read,
                            p.disk_write, p.disk_read_total, p.disk_write_total, p.swap, p.gpu, p.video_memory,
