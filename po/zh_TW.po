@@ -1054,3 +1054,71 @@ msgstr "將永久刪除 %s 的資料。"
 #: superlight/chunks/trash.py:70
 msgid "Empty Trash"
 msgstr "清空垃圾桶"
+
+#: superlight/application.py:68
+msgid "Install NVIDIA GPU support…"
+msgstr "安裝 NVIDIA GPU 支援…"
+
+#: superlight/application.py:132
+msgid "Install NVIDIA GPU support?"
+msgstr "安裝 NVIDIA GPU 支援？"
+
+#: superlight/application.py:134
+msgid ""
+"Superlight can show NVIDIA GPU usage, temperature and video memory "
+"when the python3-pynvml package is installed."
+msgstr "安裝 python3-pynvml 套件後，Superlight 可以顯示 NVIDIA GPU 的使用率、溫度和視訊記憶體。"
+
+#: superlight/application.py:137
+msgid "Don't show again"
+msgstr "不再顯示"
+
+#: superlight/application.py:138
+msgid "Install"
+msgstr "安裝"
+
+#: superlight/application.py:154
+msgid "NVIDIA GPU support offer hidden"
+msgstr "NVIDIA GPU 支援提示已隱藏"
+
+#: superlight/application.py:156
+msgid ""
+"You can show this dialog again later by choosing “Install NVIDIA GPU "
+"support…” from the menu."
+msgstr "您稍後可以透過在選單中選擇「安裝 NVIDIA GPU 支援…」來再次顯示此對話方塊。"
+
+#: superlight/application.py:157 superlight/application.py:212
+msgid "Close"
+msgstr "關閉"
+
+#: superlight/application.py:174
+msgid "Installing NVIDIA GPU support…"
+msgstr "正在安裝 NVIDIA GPU 支援…"
+
+#: superlight/application.py:175
+msgid "Please wait while python3-pynvml is installed."
+msgstr "請稍候，正在安裝 python3-pynvml。"
+
+#: superlight/application.py:210
+msgid "NVIDIA GPU support installed"
+msgstr "NVIDIA GPU 支援已安裝"
+
+#: superlight/application.py:211
+msgid "Restart Superlight to see NVIDIA GPU readings."
+msgstr "重新啟動 Superlight 以查看 NVIDIA GPU 讀數。"
+
+#: superlight/application.py:213
+msgid "Restart now"
+msgstr "立即重新啟動"
+
+#: superlight/application.py:219
+msgid "Installation was cancelled or permission was denied."
+msgstr "安裝已取消或權限被拒絕。"
+
+#: superlight/application.py:221
+msgid "The installation failed."
+msgstr "安裝失敗。"
+
+#: superlight/application.py:223
+msgid "Could not install python3-pynvml"
+msgstr "無法安裝 python3-pynvml"

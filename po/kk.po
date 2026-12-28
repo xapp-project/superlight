@@ -1071,3 +1071,77 @@ msgstr "%s толығымен өшіріледі."
 #: superlight/chunks/trash.py:70
 msgid "Empty Trash"
 msgstr "Қоқыс шелегін тазарту"
+
+#: superlight/application.py:68
+msgid "Install NVIDIA GPU support…"
+msgstr "NVIDIA GPU қолдауын орнату…"
+
+#: superlight/application.py:132
+msgid "Install NVIDIA GPU support?"
+msgstr "NVIDIA GPU қолдауын орнату керек пе?"
+
+#: superlight/application.py:134
+msgid ""
+"Superlight can show NVIDIA GPU usage, temperature and video memory "
+"when the python3-pynvml package is installed."
+msgstr ""
+"Superlight python3-pynvml пакеті орнатылған кезде NVIDIA GPU "
+"пайдалануын, температурасын және бейне жадын көрсете алады."
+
+#: superlight/application.py:137
+msgid "Don't show again"
+msgstr "Қайта көрсетпеу"
+
+#: superlight/application.py:138
+msgid "Install"
+msgstr "Орнату"
+
+#: superlight/application.py:154
+msgid "NVIDIA GPU support offer hidden"
+msgstr "NVIDIA GPU қолдауы туралы ұсыныс жасырылды"
+
+#: superlight/application.py:156
+msgid ""
+"You can show this dialog again later by choosing “Install NVIDIA GPU "
+"support…” from the menu."
+msgstr ""
+"Бұл диалогты кейінірек мәзірдегі «NVIDIA GPU қолдауын орнату…» "
+"тармағын таңдап қайта көрсетуге болады."
+
+#: superlight/application.py:157 superlight/application.py:212
+msgid "Close"
+msgstr "Жабу"
+
+#: superlight/application.py:174
+msgid "Installing NVIDIA GPU support…"
+msgstr "NVIDIA GPU қолдауы орнатылуда…"
+
+#: superlight/application.py:175
+msgid "Please wait while python3-pynvml is installed."
+msgstr "python3-pynvml орнатылғанша күте тұрыңыз."
+
+#: superlight/application.py:210
+msgid "NVIDIA GPU support installed"
+msgstr "NVIDIA GPU қолдауы орнатылды"
+
+#: superlight/application.py:211
+msgid "Restart Superlight to see NVIDIA GPU readings."
+msgstr ""
+"NVIDIA GPU көрсеткіштерін көру үшін Superlight бағдарламасын қайта "
+"іске қосыңыз."
+
+#: superlight/application.py:213
+msgid "Restart now"
+msgstr "Қазір қайта іске қосу"
+
+#: superlight/application.py:219
+msgid "Installation was cancelled or permission was denied."
+msgstr "Орнату тоқтатылды немесе рұқсаттан бас тартылды."
+
+#: superlight/application.py:221
+msgid "The installation failed."
+msgstr "Орнату сәтсіз аяқталды."
+
+#: superlight/application.py:223
+msgid "Could not install python3-pynvml"
+msgstr "python3-pynvml орнату мүмкін болмады"

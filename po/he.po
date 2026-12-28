@@ -1065,3 +1065,75 @@ msgstr "%s  ימחקו לתמיד."
 #: superlight/chunks/trash.py:70
 msgid "Empty Trash"
 msgstr "ריקון סל־המחזור"
+
+#: superlight/application.py:68
+msgid "Install NVIDIA GPU support…"
+msgstr "התקנת תמיכה ב-GPU NVIDIA…"
+
+#: superlight/application.py:132
+msgid "Install NVIDIA GPU support?"
+msgstr "להתקין תמיכה ב-GPU NVIDIA?"
+
+#: superlight/application.py:134
+msgid ""
+"Superlight can show NVIDIA GPU usage, temperature and video memory "
+"when the python3-pynvml package is installed."
+msgstr ""
+"Superlight יכול להציג שימוש, טמפרטורה וזיכרון וידאו של GPU NVIDIA כאשר "
+"החבילה python3-pynvml מותקנת."
+
+#: superlight/application.py:137
+msgid "Don't show again"
+msgstr "לא להציג שוב"
+
+#: superlight/application.py:138
+msgid "Install"
+msgstr "התקן"
+
+#: superlight/application.py:154
+msgid "NVIDIA GPU support offer hidden"
+msgstr "הצעת התמיכה ב-GPU NVIDIA הוסתרה"
+
+#: superlight/application.py:156
+msgid ""
+"You can show this dialog again later by choosing “Install NVIDIA GPU "
+"support…” from the menu."
+msgstr ""
+"ניתן להציג את הדו-שיח הזה שוב מאוחר יותר על ידי בחירת «התקנת תמיכה "
+"ב-GPU NVIDIA…» בתפריט."
+
+#: superlight/application.py:157 superlight/application.py:212
+msgid "Close"
+msgstr "סגור"
+
+#: superlight/application.py:174
+msgid "Installing NVIDIA GPU support…"
+msgstr "מתקין תמיכה ב-GPU NVIDIA…"
+
+#: superlight/application.py:175
+msgid "Please wait while python3-pynvml is installed."
+msgstr "המתן בזמן ש-python3-pynvml מותקן."
+
+#: superlight/application.py:210
+msgid "NVIDIA GPU support installed"
+msgstr "תמיכה ב-GPU NVIDIA הותקנה"
+
+#: superlight/application.py:211
+msgid "Restart Superlight to see NVIDIA GPU readings."
+msgstr "הפעל מחדש את Superlight כדי לראות את קריאות ה-GPU NVIDIA."
+
+#: superlight/application.py:213
+msgid "Restart now"
+msgstr "הפעל מחדש עכשיו"
+
+#: superlight/application.py:219
+msgid "Installation was cancelled or permission was denied."
+msgstr "ההתקנה בוטלה או שההרשאה נדחתה."
+
+#: superlight/application.py:221
+msgid "The installation failed."
+msgstr "ההתקנה נכשלה."
+
+#: superlight/application.py:223
+msgid "Could not install python3-pynvml"
+msgstr "לא ניתן להתקין את python3-pynvml"

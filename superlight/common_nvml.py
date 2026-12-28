@@ -1,141 +1,127 @@
-"""Reads information from NVIDIA GPUs through NVML, the library that comes with the NVIDIA driver.
+"""Reads information from NVIDIA GPUs through NVML, using the python3-pynvml package.
 
 Unlike the other drivers, the NVIDIA driver doesn't provide the percentage of time the GPU is busy in /sys, it has
 no hwmon sensors and it doesn't report the engines used by each client in /proc/<pid>/fdinfo. NVML provides all of
 that instead.
 
-Everything here returns None or empty results when NVML is not installed, when the driver is not loaded (for
-example when the card uses nouveau) or when a card doesn't support a query. Call get() to read the GPUs once."""
+Everything here returns None or empty results when python3-pynvml is not installed, when the driver is not loaded
+(for example when the card uses nouveau) or when a card doesn't support a query. Call get() to read the GPUs once."""
 
-import ctypes
+import importlib.util
+import os
 import threading
 import time
-
 
 from superlight import _
 
 
-SUCCESS = 0
-ERROR_INSUFFICIENT_SIZE = 7
-
-TEMPERATURE_GPU = 0
-# The number of samples read from a GPU at once. NVML says how many it needs when this is too small.
-SAMPLES = 128
 # Samples older than this, in microseconds, belong to a process that is not using the GPU any more. NVML keeps a
 # history of them, which would otherwise show work that stopped a while ago.
 SAMPLE_AGE = 3_000_000
 # NVML uses this value to say that it can't tell how much video memory a process uses
 UNKNOWN_MEMORY = 0xFFFFFFFFFFFFFFFF
-# The version of a structure added after the first version of NVML: its size in the low bits, the version above,
-# as in the NVML_STRUCT_VERSION macro of nvml.h.
-STRUCT_VERSION_1 = 1 << 24
 
 
-class _Utilization(ctypes.Structure):
-    """How much of the GPU and of its video memory was used during the last second, as nvmlUtilization_t."""
-    _fields_ = (("gpu", ctypes.c_uint), ("memory", ctypes.c_uint))
+def package_installed():
+    """Returns True if the python3-pynvml module is installed."""
+    try:
+        return importlib.util.find_spec("pynvml") is not None
+    except (ImportError, ValueError):
+        return False
 
 
-class _Process(ctypes.Structure):
-    """A process that uses a GPU, as nvmlProcessInfo_t."""
-    _fields_ = (("pid", ctypes.c_uint), ("memory", ctypes.c_ulonglong),
-                ("gpu_instance", ctypes.c_uint), ("compute_instance", ctypes.c_uint))
-
-
-class _Sample(ctypes.Structure):
-    """The usage of a GPU by a process during a second, as nvmlProcessUtilizationSample_t."""
-    _fields_ = (("pid", ctypes.c_uint), ("timestamp", ctypes.c_ulonglong), ("gpu", ctypes.c_uint),
-                ("memory", ctypes.c_uint), ("encoder", ctypes.c_uint), ("decoder", ctypes.c_uint))
-
-
-class _FanSpeed(ctypes.Structure):
-    """The speed of one fan, as nvmlFanSpeedInfo_t."""
-    _fields_ = (("version", ctypes.c_uint), ("fan", ctypes.c_uint), ("speed", ctypes.c_uint))
+def nvidia_driver_active():
+    """Returns True if the NVIDIA driver is loaded."""
+    gpus = "/proc/driver/nvidia/gpus"
+    if os.path.isdir(gpus):
+        try:
+            return bool(os.listdir(gpus))
+        except OSError:
+            pass
+    try:
+        for card in os.listdir("/sys/class/drm"):
+            if card.startswith("card") and card[4:].isdigit():
+                path = f"/sys/class/drm/{card}/device/driver"
+                if os.path.basename(os.path.realpath(path)) == "nvidia":
+                    return True
+    except OSError:
+        pass
+    return os.path.exists("/proc/driver/nvidia/version")
 
 
 class Device:
     """One NVIDIA GPU."""
 
-    def __init__(self, library, handle, name):
-        self.library = library
+    def __init__(self, pynvml, handle, name):
+        self.pynvml = pynvml
         self.handle = handle
         self.name = name
-        # The number of fans is read once, so that a fan that can't be read keeps its place in the list
+        # The fan speed query is only wrapped by pynvml 13 or newer. Older versions leave the graphic without
+        # NVIDIA fans, so the feature appears by itself when the package is updated.
         self.fan_count = 0
-        count = ctypes.c_uint()
-        if self.call("nvmlDeviceGetNumFans", ctypes.byref(count)) == SUCCESS:
-            self.fan_count = count.value
-        else:
-            # Older drivers don't have nvmlDeviceGetNumFans. Ask for the fans one by one instead.
-            while self.fan_count < 8 and self.fan_speed(self.fan_count) is not None:
-                self.fan_count += 1
-
-    def call(self, name, *arguments):
-        """Calls a function of NVML for this device. Returns None if the installed driver doesn't have it."""
-        return _call(self.library, name, self.handle, *arguments)
+        if hasattr(pynvml, "nvmlDeviceGetFanSpeedRPM"):
+            try:
+                if pynvml.nvmlDeviceGetNumFans(handle) > 0:
+                    self.fan_count = 1
+            except Exception:
+                pass
 
     def usage(self):
         """Returns the percentage of time the GPU was busy during the last second, or None if it can't be read."""
-        utilization = _Utilization()
-        if self.call("nvmlDeviceGetUtilizationRates", ctypes.byref(utilization)) != SUCCESS:
+        try:
+            utilization = self.pynvml.nvmlDeviceGetUtilizationRates(self.handle)
+        except Exception:
             return None
         return max(0.0, min(100.0, float(utilization.gpu)))
 
     def temperature(self):
         """Returns the temperature of the GPU in degrees Celsius, or None if it can't be read."""
-        value = ctypes.c_uint()
-        if self.call("nvmlDeviceGetTemperature", TEMPERATURE_GPU, ctypes.byref(value)) != SUCCESS:
+        try:
+            value = self.pynvml.nvmlDeviceGetTemperature(self.handle, self.pynvml.NVML_TEMPERATURE_GPU)
+        except Exception:
             return None
-        return float(value.value)
-
-    def fan_speed(self, index):
-        """Returns the speed of a fan in revolutions per minute, or None if it can't be read."""
-        fan = _FanSpeed()
-        fan.version = ctypes.sizeof(_FanSpeed) | STRUCT_VERSION_1
-        fan.fan = index
-        if self.call("nvmlDeviceGetFanSpeedRPM", ctypes.byref(fan)) != SUCCESS:
-            return None
-        return fan.speed
+        return float(value)
 
     def fan_speeds(self):
         """Returns the speed of each fan in revolutions per minute, or None for a fan that can't be read."""
-        return [self.fan_speed(index) for index in range(self.fan_count)]
+        if not self.fan_count:
+            return []
+        try:
+            # pynvml 13 takes no fan index: it reads the first fan of the device
+            return [self.pynvml.nvmlDeviceGetFanSpeedRPM(self.handle)]
+        except Exception:
+            return [None]
 
     def processes(self):
         """Returns the percentage of the GPU, of the encoder and of the decoder used by each process, from its
         latest sample, as (gpu, encoder, decoder) by PID."""
-        size = SAMPLES
-        for _attempt in (0, 1):
-            count = ctypes.c_uint(size)
-            samples = (_Sample * size)()
-            result = self.call("nvmlDeviceGetProcessUtilization", samples, ctypes.byref(count), 0)
-            if result != ERROR_INSUFFICIENT_SIZE:
-                break
-            size = max(size, count.value)
-        if result != SUCCESS:
+        try:
+            samples = self.pynvml.nvmlDeviceGetProcessUtilization(self.handle, 0)
+        except Exception:
             return {}
-        samples = samples[:min(count.value, size)]
         # Keep the samples of the last seconds only, so that a process that stopped using the GPU disappears from
         # the list. The timestamps are in the same clock as time(), but the newest one is used instead if they
         # don't match, in case the driver uses another clock.
-        newest = max((sample.timestamp for sample in samples if sample.pid), default=0)
+        newest = max((sample.timeStamp for sample in samples if sample.pid), default=0)
         now = int(time.time() * 1_000_000)
         reference = now if abs(now - newest) < SAMPLE_AGE else newest
         latest = {}
         for sample in samples:
-            if not sample.pid or sample.timestamp < reference - SAMPLE_AGE:
+            if not sample.pid or sample.timeStamp < reference - SAMPLE_AGE:
                 continue
-            if sample.pid not in latest or sample.timestamp > latest[sample.pid].timestamp:
+            if sample.pid not in latest or sample.timeStamp > latest[sample.pid].timeStamp:
                 latest[sample.pid] = sample
-        return {pid: (min(100.0, float(sample.gpu)), min(100.0, float(sample.encoder)),
-                      min(100.0, float(sample.decoder)))
+        return {pid: (min(100.0, float(sample.smUtil)), min(100.0, float(sample.encUtil)),
+                      min(100.0, float(sample.decUtil)))
                 for pid, sample in latest.items()}
 
     def reports_memory(self):
         """Returns True if the driver can tell how much video memory each process uses."""
-        return any(getattr(self.library, name, None) is not None
-                   for name in ("nvmlDeviceGetGraphicsRunningProcesses_v2", "nvmlDeviceGetGraphicsRunningProcesses",
-                                "nvmlDeviceGetComputeRunningProcesses_v2", "nvmlDeviceGetComputeRunningProcesses"))
+        return all(any(hasattr(self.pynvml, name) for name in (
+            f"nvmlDeviceGet{prefix}RunningProcesses_v3",
+            f"nvmlDeviceGet{prefix}RunningProcesses_v2",
+            f"nvmlDeviceGet{prefix}RunningProcesses"))
+            for prefix in ("Graphics", "Compute"))
 
     def process_memory(self):
         """Returns the bytes of video memory used by each process, or nothing if it can't be read.
@@ -143,40 +129,30 @@ class Device:
         A process can appear as both a graphics and a compute client, so the highest value of each one is kept."""
         memory = {}
         for prefix in ("Graphics", "Compute"):
-            name = next((name for name in (f"nvmlDeviceGet{prefix}RunningProcesses_v2",
-                                           f"nvmlDeviceGet{prefix}RunningProcesses")
-                         if getattr(self.library, name, None) is not None), None)
-            if name is None:
-                continue
-            for pid, used in self.read_running_processes(name).items():
-                memory[pid] = max(memory.get(pid, 0), used)
-        return memory
-
-    def read_running_processes(self, name):
-        """Returns the bytes of video memory used by each process, according to one of the queries of the running
-        processes of NVML."""
-        size = SAMPLES
-        for _attempt in (0, 1):
-            count = ctypes.c_uint(size)
-            processes = (_Process * size)()
-            result = self.call(name, ctypes.byref(count), processes)
-            if result != ERROR_INSUFFICIENT_SIZE:
+            for name in (f"nvmlDeviceGet{prefix}RunningProcesses_v3",
+                         f"nvmlDeviceGet{prefix}RunningProcesses_v2",
+                         f"nvmlDeviceGet{prefix}RunningProcesses"):
+                function = getattr(self.pynvml, name, None)
+                if function is None:
+                    continue
+                try:
+                    processes = function(self.handle)
+                except Exception:
+                    continue
+                for process in processes:
+                    used = process.usedGpuMemory
+                    if not process.pid or used is None or used >= UNKNOWN_MEMORY:
+                        continue
+                    memory[process.pid] = max(memory.get(process.pid, 0), int(used))
                 break
-            size = max(size, count.value)
-        if result != SUCCESS:
-            return {}
-        found = {}
-        for process in processes[:min(count.value, size)]:
-            if process.pid and process.memory < UNKNOWN_MEMORY:
-                found[process.pid] = max(found.get(process.pid, 0), process.memory)
-        return found
+        return memory
 
 
 class Nvml:
     """The NVIDIA GPUs of the machine."""
 
-    def __init__(self, library):
-        self.library = library
+    def __init__(self, pynvml):
+        self.pynvml = pynvml
         self.devices = []
 
     def usage(self):
@@ -231,31 +207,31 @@ class Nvml:
 
 
 def load():
-    """Returns the NVIDIA GPUs, or None if NVML is not installed or if the driver is not in use."""
+    """Returns the NVIDIA GPUs, or None if python3-pynvml is not installed or if the driver is not in use."""
     try:
-        library = ctypes.CDLL("libnvidia-ml.so.1")
-    except OSError:
+        import pynvml
+    except ImportError:
         return None
-    if _call(library, "nvmlInit_v2") != SUCCESS:
+    try:
+        pynvml.nvmlInit()
+        count = pynvml.nvmlDeviceGetCount()
+    except Exception:
         return None
-    count = ctypes.c_uint()
-    if _call(library, "nvmlDeviceGetCount_v2", ctypes.byref(count)) != SUCCESS:
-        return None
-    nvml = Nvml(library)
-    for index in range(count.value):
-        handle = ctypes.c_void_p()
-        if _call(library, "nvmlDeviceGetHandleByIndex_v2", index, ctypes.byref(handle)) != SUCCESS:
+    nvml = Nvml(pynvml)
+    for index in range(count):
+        try:
+            handle = pynvml.nvmlDeviceGetHandleByIndex(index)
+        except Exception:
             continue
-        name = ctypes.create_string_buffer(96)
-        _call(library, "nvmlDeviceGetName", handle, name, len(name))
-        nvml.devices.append(Device(library, handle, name.value.decode("utf-8", "replace") or _("Unknown GPU")))
+        name = ""
+        try:
+            name = pynvml.nvmlDeviceGetName(handle)
+            if isinstance(name, bytes):
+                name = name.decode("utf-8", "replace")
+        except Exception:
+            pass
+        nvml.devices.append(Device(pynvml, handle, name or _("Unknown GPU")))
     return nvml if nvml.devices else None
-
-
-def _call(library, name, *arguments):
-    """Calls a function of the NVML library. Returns None if the installed driver doesn't have it."""
-    function = getattr(library, name, None)
-    return None if function is None else function(*arguments)
 
 
 _lock = threading.Lock()
@@ -271,3 +247,12 @@ def get():
             _nvml = load()
             _read = True
     return _nvml
+
+
+def reload():
+    """Forgets the loaded GPUs so that the next get() tries again, for example after installing python3-pynvml."""
+    global _read, _nvml
+    with _lock:
+        _read = False
+        _nvml = None
+    return get()

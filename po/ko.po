@@ -1056,3 +1056,73 @@ msgstr "%s 항목이 완전히 삭제됩니다."
 #: superlight/chunks/trash.py:70
 msgid "Empty Trash"
 msgstr "휴지통 비우기"
+
+#: superlight/application.py:68
+msgid "Install NVIDIA GPU support…"
+msgstr "NVIDIA GPU 지원 설치…"
+
+#: superlight/application.py:132
+msgid "Install NVIDIA GPU support?"
+msgstr "NVIDIA GPU 지원을 설치하시겠습니까?"
+
+#: superlight/application.py:134
+msgid ""
+"Superlight can show NVIDIA GPU usage, temperature and video memory "
+"when the python3-pynvml package is installed."
+msgstr ""
+"python3-pynvml 패키지가 설치되어 있으면 Superlight에서 NVIDIA GPU 사용량, 온도 및 비디오 "
+"메모리를 표시할 수 있습니다."
+
+#: superlight/application.py:137
+msgid "Don't show again"
+msgstr "다시 표시 안 함"
+
+#: superlight/application.py:138
+msgid "Install"
+msgstr "설치"
+
+#: superlight/application.py:154
+msgid "NVIDIA GPU support offer hidden"
+msgstr "NVIDIA GPU 지원 안내가 숨겨졌습니다"
+
+#: superlight/application.py:156
+msgid ""
+"You can show this dialog again later by choosing “Install NVIDIA GPU "
+"support…” from the menu."
+msgstr "나중에 메뉴에서 “NVIDIA GPU 지원 설치…”를 선택하여 이 대화 상자를 다시 표시할 수 있습니다."
+
+#: superlight/application.py:157 superlight/application.py:212
+msgid "Close"
+msgstr "닫기"
+
+#: superlight/application.py:174
+msgid "Installing NVIDIA GPU support…"
+msgstr "NVIDIA GPU 지원 설치 중…"
+
+#: superlight/application.py:175
+msgid "Please wait while python3-pynvml is installed."
+msgstr "python3-pynvml이 설치되는 동안 잠시 기다려 주십시오."
+
+#: superlight/application.py:210
+msgid "NVIDIA GPU support installed"
+msgstr "NVIDIA GPU 지원이 설치되었습니다"
+
+#: superlight/application.py:211
+msgid "Restart Superlight to see NVIDIA GPU readings."
+msgstr "NVIDIA GPU 수치를 보려면 Superlight를 다시 시작하십시오."
+
+#: superlight/application.py:213
+msgid "Restart now"
+msgstr "지금 다시 시작"
+
+#: superlight/application.py:219
+msgid "Installation was cancelled or permission was denied."
+msgstr "설치가 취소되었거나 권한이 거부되었습니다."
+
+#: superlight/application.py:221
+msgid "The installation failed."
+msgstr "설치에 실패했습니다."
+
+#: superlight/application.py:223
+msgid "Could not install python3-pynvml"
+msgstr "python3-pynvml을 설치할 수 없습니다"

@@ -1057,3 +1057,73 @@ msgstr "%s が完全に削除されます。"
 #: superlight/chunks/trash.py:70
 msgid "Empty Trash"
 msgstr "ゴミ箱を空にする"
+
+#: superlight/application.py:68
+msgid "Install NVIDIA GPU support…"
+msgstr "NVIDIA GPU サポートをインストール…"
+
+#: superlight/application.py:132
+msgid "Install NVIDIA GPU support?"
+msgstr "NVIDIA GPU サポートをインストールしますか？"
+
+#: superlight/application.py:134
+msgid ""
+"Superlight can show NVIDIA GPU usage, temperature and video memory "
+"when the python3-pynvml package is installed."
+msgstr ""
+"python3-pynvml パッケージがインストールされている場合、Superlight は NVIDIA GPU "
+"の使用率、温度、ビデオメモリを表示できます。"
+
+#: superlight/application.py:137
+msgid "Don't show again"
+msgstr "今後表示しない"
+
+#: superlight/application.py:138
+msgid "Install"
+msgstr "インストール"
+
+#: superlight/application.py:154
+msgid "NVIDIA GPU support offer hidden"
+msgstr "NVIDIA GPU サポートの案内を非表示にしました"
+
+#: superlight/application.py:156
+msgid ""
+"You can show this dialog again later by choosing “Install NVIDIA GPU "
+"support…” from the menu."
+msgstr "このダイアログは、メニューから「NVIDIA GPU サポートをインストール…」を選択すると後で再表示できます。"
+
+#: superlight/application.py:157 superlight/application.py:212
+msgid "Close"
+msgstr "閉じる"
+
+#: superlight/application.py:174
+msgid "Installing NVIDIA GPU support…"
+msgstr "NVIDIA GPU サポートをインストールしています…"
+
+#: superlight/application.py:175
+msgid "Please wait while python3-pynvml is installed."
+msgstr "python3-pynvml がインストールされるまでお待ちください。"
+
+#: superlight/application.py:210
+msgid "NVIDIA GPU support installed"
+msgstr "NVIDIA GPU サポートをインストールしました"
+
+#: superlight/application.py:211
+msgid "Restart Superlight to see NVIDIA GPU readings."
+msgstr "NVIDIA GPU の読み取り値を表示するには Superlight を再起動してください。"
+
+#: superlight/application.py:213
+msgid "Restart now"
+msgstr "今すぐ再起動"
+
+#: superlight/application.py:219
+msgid "Installation was cancelled or permission was denied."
+msgstr "インストールがキャンセルされたか、権限が拒否されました。"
+
+#: superlight/application.py:221
+msgid "The installation failed."
+msgstr "インストールに失敗しました。"
+
+#: superlight/application.py:223
+msgid "Could not install python3-pynvml"
+msgstr "python3-pynvml をインストールできませんでした"

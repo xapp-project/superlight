@@ -1078,3 +1078,75 @@ msgstr "%s bude nadobro smazáno."
 #: superlight/chunks/trash.py:70
 msgid "Empty Trash"
 msgstr "Vysypat Koš"
+
+#: superlight/application.py:68
+msgid "Install NVIDIA GPU support…"
+msgstr "Nainstalovat podporu GPU NVIDIA…"
+
+#: superlight/application.py:132
+msgid "Install NVIDIA GPU support?"
+msgstr "Nainstalovat podporu GPU NVIDIA?"
+
+#: superlight/application.py:134
+msgid ""
+"Superlight can show NVIDIA GPU usage, temperature and video memory "
+"when the python3-pynvml package is installed."
+msgstr ""
+"Superlight může zobrazovat využití, teplotu a video paměť GPU NVIDIA, "
+"pokud je nainstalován balíček python3-pynvml."
+
+#: superlight/application.py:137
+msgid "Don't show again"
+msgstr "Znovu nezobrazovat"
+
+#: superlight/application.py:138
+msgid "Install"
+msgstr "Instalovat"
+
+#: superlight/application.py:154
+msgid "NVIDIA GPU support offer hidden"
+msgstr "Nabídka podpory GPU NVIDIA je skryta"
+
+#: superlight/application.py:156
+msgid ""
+"You can show this dialog again later by choosing “Install NVIDIA GPU "
+"support…” from the menu."
+msgstr ""
+"Tento dialog můžete později znovu zobrazit výběrem „Nainstalovat "
+"podporu GPU NVIDIA…“ v nabídce."
+
+#: superlight/application.py:157 superlight/application.py:212
+msgid "Close"
+msgstr "Zavřít"
+
+#: superlight/application.py:174
+msgid "Installing NVIDIA GPU support…"
+msgstr "Instalace podpory GPU NVIDIA…"
+
+#: superlight/application.py:175
+msgid "Please wait while python3-pynvml is installed."
+msgstr "Počkejte, než se nainstaluje python3-pynvml."
+
+#: superlight/application.py:210
+msgid "NVIDIA GPU support installed"
+msgstr "Podpora GPU NVIDIA nainstalována"
+
+#: superlight/application.py:211
+msgid "Restart Superlight to see NVIDIA GPU readings."
+msgstr "Pro zobrazení dat GPU NVIDIA restartujte Superlight."
+
+#: superlight/application.py:213
+msgid "Restart now"
+msgstr "Restartovat nyní"
+
+#: superlight/application.py:219
+msgid "Installation was cancelled or permission was denied."
+msgstr "Instalace byla zrušena nebo bylo odepřeno oprávnění."
+
+#: superlight/application.py:221
+msgid "The installation failed."
+msgstr "Instalace se nezdařila."
+
+#: superlight/application.py:223
+msgid "Could not install python3-pynvml"
+msgstr "Nepodařilo se nainstalovat python3-pynvml"

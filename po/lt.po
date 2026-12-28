@@ -1067,3 +1067,75 @@ msgstr ""
 #: superlight/chunks/trash.py:70
 msgid "Empty Trash"
 msgstr "Išvalyti šiukšlinę"
+
+#: superlight/application.py:68
+msgid "Install NVIDIA GPU support…"
+msgstr "Įdiegti NVIDIA GPU palaikymą…"
+
+#: superlight/application.py:132
+msgid "Install NVIDIA GPU support?"
+msgstr "Įdiegti NVIDIA GPU palaikymą?"
+
+#: superlight/application.py:134
+msgid ""
+"Superlight can show NVIDIA GPU usage, temperature and video memory "
+"when the python3-pynvml package is installed."
+msgstr ""
+"Superlight gali rodyti NVIDIA GPU naudojimą, temperatūrą ir vaizdo "
+"atmintį, kai įdiegtas paketas python3-pynvml."
+
+#: superlight/application.py:137
+msgid "Don't show again"
+msgstr "Daugiau nerodyti"
+
+#: superlight/application.py:138
+msgid "Install"
+msgstr "Įdiegti"
+
+#: superlight/application.py:154
+msgid "NVIDIA GPU support offer hidden"
+msgstr "NVIDIA GPU palaikymo pasiūlymas paslėptas"
+
+#: superlight/application.py:156
+msgid ""
+"You can show this dialog again later by choosing “Install NVIDIA GPU "
+"support…” from the menu."
+msgstr ""
+"Vėliau galite vėl parodyti šį dialogą meniu pasirinkę „Įdiegti NVIDIA "
+"GPU palaikymą…“."
+
+#: superlight/application.py:157 superlight/application.py:212
+msgid "Close"
+msgstr "Uždaryti"
+
+#: superlight/application.py:174
+msgid "Installing NVIDIA GPU support…"
+msgstr "Įdiegiamas NVIDIA GPU palaikymas…"
+
+#: superlight/application.py:175
+msgid "Please wait while python3-pynvml is installed."
+msgstr "Palaukite, kol bus įdiegtas python3-pynvml."
+
+#: superlight/application.py:210
+msgid "NVIDIA GPU support installed"
+msgstr "NVIDIA GPU palaikymas įdiegtas"
+
+#: superlight/application.py:211
+msgid "Restart Superlight to see NVIDIA GPU readings."
+msgstr "Iš naujo paleiskite Superlight, kad matytumėte NVIDIA GPU rodmenis."
+
+#: superlight/application.py:213
+msgid "Restart now"
+msgstr "Paleisti iš naujo dabar"
+
+#: superlight/application.py:219
+msgid "Installation was cancelled or permission was denied."
+msgstr "Diegimas buvo atšauktas arba leidimas buvo atmestas."
+
+#: superlight/application.py:221
+msgid "The installation failed."
+msgstr "Diegimas nepavyko."
+
+#: superlight/application.py:223
+msgid "Could not install python3-pynvml"
+msgstr "Nepavyko įdiegti python3-pynvml"

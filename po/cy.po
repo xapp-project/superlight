@@ -1091,3 +1091,75 @@ msgstr "Bydd %s yn cael ei ddileu am byth."
 #: superlight/chunks/trash.py:70
 msgid "Empty Trash"
 msgstr "Gwagio’r Sbwriel"
+
+#: superlight/application.py:68
+msgid "Install NVIDIA GPU support…"
+msgstr "Gosod cymorth GPU NVIDIA…"
+
+#: superlight/application.py:132
+msgid "Install NVIDIA GPU support?"
+msgstr "Gosod cymorth GPU NVIDIA?"
+
+#: superlight/application.py:134
+msgid ""
+"Superlight can show NVIDIA GPU usage, temperature and video memory "
+"when the python3-pynvml package is installed."
+msgstr ""
+"Gall Superlight ddangos defnydd, tymheredd a chof fideo'r GPU NVIDIA "
+"pan osodir y pecyn python3-pynvml."
+
+#: superlight/application.py:137
+msgid "Don't show again"
+msgstr "Peidio â dangos eto"
+
+#: superlight/application.py:138
+msgid "Install"
+msgstr "Gosod"
+
+#: superlight/application.py:154
+msgid "NVIDIA GPU support offer hidden"
+msgstr "Cynigiad cymorth GPU NVIDIA wedi'i guddio"
+
+#: superlight/application.py:156
+msgid ""
+"You can show this dialog again later by choosing “Install NVIDIA GPU "
+"support…” from the menu."
+msgstr ""
+"Gallwch ddangos y deialog hwn eto yn ddiweddarach trwy ddewis “Gosod "
+"cymorth GPU NVIDIA…” o'r ddewislen."
+
+#: superlight/application.py:157 superlight/application.py:212
+msgid "Close"
+msgstr "Cau"
+
+#: superlight/application.py:174
+msgid "Installing NVIDIA GPU support…"
+msgstr "Yn gosod cymorth GPU NVIDIA…"
+
+#: superlight/application.py:175
+msgid "Please wait while python3-pynvml is installed."
+msgstr "Arhoswch tra bydd python3-pynvml yn cael ei osod."
+
+#: superlight/application.py:210
+msgid "NVIDIA GPU support installed"
+msgstr "Cymorth GPU NVIDIA wedi'i osod"
+
+#: superlight/application.py:211
+msgid "Restart Superlight to see NVIDIA GPU readings."
+msgstr "Ailgychwyn Superlight i weld darlleniadau'r GPU NVIDIA."
+
+#: superlight/application.py:213
+msgid "Restart now"
+msgstr "Ailgychwyn nawr"
+
+#: superlight/application.py:219
+msgid "Installation was cancelled or permission was denied."
+msgstr "Cafodd y gosodiad ei ganslo neu gwrthodwyd caniatâd."
+
+#: superlight/application.py:221
+msgid "The installation failed."
+msgstr "Methodd y gosodiad."
+
+#: superlight/application.py:223
+msgid "Could not install python3-pynvml"
+msgstr "Methu gosod python3-pynvml"

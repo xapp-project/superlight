@@ -6,22 +6,22 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: linuxmint\n"
-"Report-Msgid-Bugs-To: FULL NAME <EMAIL@ADDRESS>\n"
-"POT-Creation-Date: 2026-12-13 11:31+0000\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-28 14:15-0300\n"
 "PO-Revision-Date: 2026-11-13 17:14+0000\n"
 "Last-Translator: Alberlan Lopes <alberlan@gmail.com>\n"
 "Language-Team: Brazilian Portuguese <pt_BR@li.org>\n"
+"Language: pt_BR\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
 "X-Launchpad-Export-Date: 2026-12-14 12:50+0000\n"
 "X-Generator: Launchpad (build f0ec40ff678377d166ab3b4f3cbe1631738a6d91)\n"
-"Language: pt_BR\n"
 
-#: data/org.x.superlight.desktop.in:2 superlight/application.py:22
-#: superlight/application.py:35 superlight/application.py:164
-#: superlight/application.py:174
+#: data/org.x.superlight.desktop.in:2 superlight/application.py:51
+#: superlight/application.py:64 superlight/application.py:333
+#: superlight/application.py:343
 msgid "System Monitor"
 msgstr "Monitor do sistema"
 
@@ -31,35 +31,112 @@ msgstr "Monitore os processos e recursos do sistema"
 
 #: data/org.x.superlight.desktop.in:9
 msgid "system;monitor;resources;processes;cpu;memory;task manager;"
-msgstr ""
-"sistema;monitor;recursos;processos;cpu;memoria;gerenciador de tarefas;"
+msgstr "sistema;monitor;recursos;processos;cpu;memoria;gerenciador de tarefas;"
 
-#: data/org.x.superlight.desktop.in:15 superlight/application.py:47
+#: data/org.x.superlight.desktop.in:15 superlight/application.py:79
 msgid "Resources"
 msgstr "Recursos"
 
-#: data/org.x.superlight.desktop.in:19 superlight/application.py:51
+#: data/org.x.superlight.desktop.in:19 superlight/application.py:83
 #: superlight/page_apps.py:18
 msgid "Processes"
 msgstr "Processos"
 
-#: data/org.x.superlight.desktop.in:23 superlight/application.py:52
+#: data/org.x.superlight.desktop.in:23 superlight/application.py:84
 msgid "Storage"
 msgstr "Armazenamento"
 
-#: superlight/application.py:37
+#: superlight/application.py:66
 msgid "About"
 msgstr "Sobre"
 
-#: superlight/application.py:39
+#: superlight/application.py:68
+msgid "Install NVIDIA GPU support…"
+msgstr "Instalar suporte a GPU NVIDIA…"
+
+#: superlight/application.py:71
 msgid "Quit"
 msgstr "Sair"
 
-#: superlight/application.py:49
+#: superlight/application.py:81
 msgid "Apps"
 msgstr "Aplicativos"
 
-#: superlight/application.py:84 superlight/page_battery.py:18
+#: superlight/application.py:132
+msgid "Install NVIDIA GPU support?"
+msgstr "Instalar suporte a GPU NVIDIA?"
+
+#: superlight/application.py:134
+msgid ""
+"Superlight can show NVIDIA GPU usage, temperature and video memory when the "
+"python3-pynvml package is installed."
+msgstr ""
+"O Superlight pode mostrar uso, temperatura e memória de vídeo da GPU NVIDIA "
+"quando o pacote python3-pynvml estiver instalado."
+
+#: superlight/application.py:136 superlight/page_apps.py:354
+#: superlight/page_processes.py:361 superlight/page_storage.py:366
+#: superlight/view_folders.py:349 superlight/view_folders.py:372
+msgid "Cancel"
+msgstr "Cancelar"
+
+#: superlight/application.py:137
+msgid "Don't show again"
+msgstr "Não mostrar novamente"
+
+#: superlight/application.py:138
+msgid "Install"
+msgstr "Instalar"
+
+#: superlight/application.py:154
+msgid "NVIDIA GPU support offer hidden"
+msgstr "Oferta de suporte a GPU NVIDIA oculta"
+
+#: superlight/application.py:156
+msgid ""
+"You can show this dialog again later by choosing “Install NVIDIA GPU "
+"support…” from the menu."
+msgstr ""
+"Você pode mostrar este diálogo novamente mais tarde escolhendo “Instalar "
+"suporte a GPU NVIDIA…” no menu."
+
+#: superlight/application.py:157 superlight/application.py:212
+msgid "Close"
+msgstr "Fechar"
+
+#: superlight/application.py:174
+msgid "Installing NVIDIA GPU support…"
+msgstr "Instalando suporte a GPU NVIDIA…"
+
+#: superlight/application.py:175
+msgid "Please wait while python3-pynvml is installed."
+msgstr "Aguarde enquanto o python3-pynvml é instalado."
+
+#: superlight/application.py:210
+msgid "NVIDIA GPU support installed"
+msgstr "Suporte a GPU NVIDIA instalado"
+
+#: superlight/application.py:211
+msgid "Restart Superlight to see NVIDIA GPU readings."
+msgstr "Reinicie o Superlight para ver as leituras da GPU NVIDIA."
+
+#: superlight/application.py:213
+msgid "Restart now"
+msgstr "Reiniciar agora"
+
+#: superlight/application.py:219
+msgid "Installation was cancelled or permission was denied."
+msgstr "A instalação foi cancelada ou a permissão foi negada."
+
+#: superlight/application.py:221
+msgid "The installation failed."
+msgstr "A instalação falhou."
+
+#: superlight/application.py:223
+msgid "Could not install python3-pynvml"
+msgstr "Não foi possível instalar o python3-pynvml"
+
+#: superlight/application.py:252 superlight/page_battery.py:18
 #: superlight/page_battery.py:274
 msgid "Battery"
 msgstr "Bateria"
@@ -86,55 +163,62 @@ msgstr "1 min"
 msgid "%d secs"
 msgstr "%d s"
 
-#: superlight/common_graphs.py:477 superlight/page_resources.py:194
+#: superlight/common_graphs.py:492 superlight/page_resources.py:194
 #: superlight/page_resources.py:195
 #, python-format
 msgid "%d °C"
 msgstr "%d °C"
 
-#: superlight/common_graphs.py:498
+#: superlight/common_graphs.py:513
 #, python-format
 msgid "Fan %d"
 msgstr "Ventoinha %d"
 
-#: superlight/common_graphs.py:514 superlight/page_resources.py:199
+#: superlight/common_graphs.py:541 superlight/page_resources.py:199
 #: superlight/page_resources.py:200
 #, python-format
 msgid "%d RPM"
 msgstr "%d RPM"
 
-#: superlight/common_process.py:268
-msgid "Use Default"
-msgstr "Usar Padrão"
+#: superlight/common_nvml.py:176 superlight/common_nvml.py:177
+#: superlight/page_apps.py:29 superlight/page_processes.py:36
+#: superlight/page_resources.py:174 superlight/page_resources.py:177
+msgid "GPU"
+msgstr "GPU"
 
-#: superlight/common_proc.py:45 superlight/common_proc.py:50
+#: superlight/common_nvml.py:233 superlight/common_proc.py:45
+#: superlight/common_proc.py:50
 msgid "Unknown GPU"
 msgstr "GPU desconhecida"
+
+#: superlight/common_process.py:310
+msgid "Use Default"
+msgstr "Usar Padrão"
 
 #. Translators: Abbreviation for kilobytes (1000 bytes)
 #: superlight/__init__.py:19
 msgid "kB"
-msgstr ""
+msgstr "kB"
 
 #. Translators: Abbreviation for megabytes (1000 kilobytes)
 #: superlight/__init__.py:21
 msgid "MB"
-msgstr ""
+msgstr "MB"
 
 #. Translators: Abbreviation for gigabytes (1000 megabytes)
 #: superlight/__init__.py:23
 msgid "GB"
-msgstr ""
+msgstr "GB"
 
 #. Translators: Abbreviation for terabytes (1000 gigabytes)
 #: superlight/__init__.py:25
 msgid "TB"
-msgstr ""
+msgstr "TB"
 
 #. Translators: Abbreviation for petabytes (1000 terabytes)
 #: superlight/__init__.py:27
 msgid "PB"
-msgstr ""
+msgstr "PB"
 
 #. Translators: Priority
 #: superlight/__init__.py:73
@@ -257,11 +341,6 @@ msgstr "Total de leitura de disco"
 msgid "Disk Write Total"
 msgstr "Total de escrita de disco"
 
-#: superlight/page_apps.py:29 superlight/page_processes.py:36
-#: superlight/page_resources.py:174 superlight/page_resources.py:177
-msgid "GPU"
-msgstr "GPU"
-
 #: superlight/page_apps.py:30 superlight/page_processes.py:37
 msgid "Video Memory"
 msgstr "Memória de vídeo"
@@ -336,12 +415,6 @@ msgstr "Pausa o aplicativo"
 #: superlight/page_apps.py:228 superlight/page_processes.py:162
 msgid "Search"
 msgstr "Procurar"
-
-#: superlight/page_apps.py:354 superlight/page_processes.py:361
-#: superlight/page_storage.py:366 superlight/view_folders.py:349
-#: superlight/view_folders.py:372
-msgid "Cancel"
-msgstr "Cancelar"
 
 #: superlight/page_battery.py:18
 msgid "Uninterruptible Power Supply"
@@ -507,9 +580,9 @@ msgstr[0] "%d minuto"
 msgstr[1] "%d minutos"
 
 #. Translators: Abbreviation for watts
-#: superlight/page_battery.py:159 superlight/page_battery.py:327
+#: superlight/page_battery.py:159 superlight/page_battery.py:332
 msgid "W"
-msgstr ""
+msgstr "W"
 
 #: superlight/page_battery.py:163
 #, python-format
@@ -570,30 +643,30 @@ msgstr "Temperatura"
 msgid "No history is available for this device yet"
 msgstr "Sem histórico disponível para este dispositivo no momento"
 
-#: superlight/page_battery.py:314
+#: superlight/page_battery.py:319
 #, python-format
 msgid "%(state)s, %(time)s remaining"
 msgstr "%(state)s, %(time)s restante(s)"
 
-#: superlight/page_battery.py:316
+#: superlight/page_battery.py:321
 #, python-format
 msgid "%(state)s, %(time)s until full"
 msgstr "%(state)s, %(time)s até carregado totalmente"
 
 #. Translators: Abbreviation for watt-hours
-#: superlight/page_battery.py:324 superlight/page_battery.py:325
+#: superlight/page_battery.py:329 superlight/page_battery.py:330
 msgid "Wh"
-msgstr ""
+msgstr "Wh"
 
 #. Translators: Abbreviation for volts
-#: superlight/page_battery.py:329
+#: superlight/page_battery.py:334
 msgid "V"
-msgstr ""
+msgstr "V"
 
 #. Translators: Abbreviation for degrees Celsius
-#: superlight/page_battery.py:332
+#: superlight/page_battery.py:337
 msgid "°C"
-msgstr ""
+msgstr "°C"
 
 #: superlight/page_processes.py:17
 msgid "PID"

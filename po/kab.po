@@ -1072,3 +1072,75 @@ msgstr "%s ad yettwakkes i lebda."
 #: superlight/chunks/trash.py:70
 msgid "Empty Trash"
 msgstr "Silem Taqecwalt"
+
+#: superlight/application.py:68
+msgid "Install NVIDIA GPU support…"
+msgstr "Sbedd tallelt GPU NVIDIA…"
+
+#: superlight/application.py:132
+msgid "Install NVIDIA GPU support?"
+msgstr "Ad sbeddeɣ tallelt GPU NVIDIA?"
+
+#: superlight/application.py:134
+msgid ""
+"Superlight can show NVIDIA GPU usage, temperature and video memory "
+"when the python3-pynvml package is installed."
+msgstr ""
+"Superlight yezmer ad d-yesken aseqdac, taẓɣelt d tkatut n tvidyut n "
+"GPU NVIDIA mi yettwasbedd pakij python3-pynvml."
+
+#: superlight/application.py:137
+msgid "Don't show again"
+msgstr "Ur d-eskeneɣ ara tikkelt-nniḍen"
+
+#: superlight/application.py:138
+msgid "Install"
+msgstr "Sbedd"
+
+#: superlight/application.py:154
+msgid "NVIDIA GPU support offer hidden"
+msgstr "Asumer n tallelt GPU NVIDIA yeffren"
+
+#: superlight/application.py:156
+msgid ""
+"You can show this dialog again later by choosing “Install NVIDIA GPU "
+"support…” from the menu."
+msgstr ""
+"Tzemreḍ ad d-teskeneḍ adiwel-a tikkelt-nniḍen s ufran n “Sbedd tallelt "
+"GPU NVIDIA…” seg umuɣ."
+
+#: superlight/application.py:157 superlight/application.py:212
+msgid "Close"
+msgstr "Mdel"
+
+#: superlight/application.py:174
+msgid "Installing NVIDIA GPU support…"
+msgstr "Asbeddi n tallelt GPU NVIDIA…"
+
+#: superlight/application.py:175
+msgid "Please wait while python3-pynvml is installed."
+msgstr "Ttxil-k, rǧu akked usbeddi n python3-pynvml."
+
+#: superlight/application.py:210
+msgid "NVIDIA GPU support installed"
+msgstr "Tallelt GPU NVIDIA tettwasbedd"
+
+#: superlight/application.py:211
+msgid "Restart Superlight to see NVIDIA GPU readings."
+msgstr "Ales tazwart n Superlight i twalit n yisefka n GPU NVIDIA."
+
+#: superlight/application.py:213
+msgid "Restart now"
+msgstr "Ales tazwart tura"
+
+#: superlight/application.py:219
+msgid "Installation was cancelled or permission was denied."
+msgstr "Asbeddi yettwasemmet neɣ turagt tettwagdel."
+
+#: superlight/application.py:221
+msgid "The installation failed."
+msgstr "Asbeddi yeccec."
+
+#: superlight/application.py:223
+msgid "Could not install python3-pynvml"
+msgstr "Ur yezmir ara ad yessbedd python3-pynvml"

@@ -1072,3 +1072,75 @@ msgstr "%s vil bli sletta for godt."
 #: superlight/chunks/trash.py:70
 msgid "Empty Trash"
 msgstr "Tøm papirkorga"
+
+#: superlight/application.py:68
+msgid "Install NVIDIA GPU support…"
+msgstr "Installer NVIDIA GPU-støtte…"
+
+#: superlight/application.py:132
+msgid "Install NVIDIA GPU support?"
+msgstr "Installere NVIDIA GPU-støtte?"
+
+#: superlight/application.py:134
+msgid ""
+"Superlight can show NVIDIA GPU usage, temperature and video memory "
+"when the python3-pynvml package is installed."
+msgstr ""
+"Superlight kan vise NVIDIA GPU-bruk, temperatur og videominne når "
+"pakken python3-pynvml er installert."
+
+#: superlight/application.py:137
+msgid "Don't show again"
+msgstr "Ikkje vis igjen"
+
+#: superlight/application.py:138
+msgid "Install"
+msgstr "Installer"
+
+#: superlight/application.py:154
+msgid "NVIDIA GPU support offer hidden"
+msgstr "Tilbodet for NVIDIA GPU-støtte er skjult"
+
+#: superlight/application.py:156
+msgid ""
+"You can show this dialog again later by choosing “Install NVIDIA GPU "
+"support…” from the menu."
+msgstr ""
+"Du kan vise denne dialogen igjen seinare ved å velje «Installer NVIDIA "
+"GPU-støtte…» i menyen."
+
+#: superlight/application.py:157 superlight/application.py:212
+msgid "Close"
+msgstr "Lukk"
+
+#: superlight/application.py:174
+msgid "Installing NVIDIA GPU support…"
+msgstr "Installerer NVIDIA GPU-støtte…"
+
+#: superlight/application.py:175
+msgid "Please wait while python3-pynvml is installed."
+msgstr "Vent medan python3-pynvml blir installert."
+
+#: superlight/application.py:210
+msgid "NVIDIA GPU support installed"
+msgstr "NVIDIA GPU-støtte installert"
+
+#: superlight/application.py:211
+msgid "Restart Superlight to see NVIDIA GPU readings."
+msgstr "Start Superlight på nytt for å sjå NVIDIA GPU-målingane."
+
+#: superlight/application.py:213
+msgid "Restart now"
+msgstr "Start på nytt no"
+
+#: superlight/application.py:219
+msgid "Installation was cancelled or permission was denied."
+msgstr "Installasjonen vart avbroten eller løyvet vart nekta."
+
+#: superlight/application.py:221
+msgid "The installation failed."
+msgstr "Installasjonen mislykkast."
+
+#: superlight/application.py:223
+msgid "Could not install python3-pynvml"
+msgstr "Kunne ikkje installere python3-pynvml"
