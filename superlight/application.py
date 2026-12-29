@@ -1,9 +1,10 @@
 import signal
 import gi
 
+gi.require_version("Gdk", "3.0")
 gi.require_version("Gtk", "3.0")
 gi.require_version("XApp", "1.0")
-from gi.repository import Gio, GLib, Gtk, XApp
+from gi.repository import Gdk, Gio, GLib, Gtk, XApp
 from setproctitle import setproctitle
 
 from superlight import _
@@ -21,7 +22,15 @@ class SuperlightWindow(Gtk.ApplicationWindow):
     def __init__(self, app):
         super().__init__(application=app, title=_("System Monitor"))
         self.settings = app.settings
-        self.set_default_size(850, 680)
+        self.normal_size = (self.settings.get_int("window-width"), self.settings.get_int("window-height"))
+        self.maximized = self.settings.get_boolean("window-maximized")
+        self.set_default_size(*self.normal_size)
+        # Under Wayland, the window manager doesn't know this size when the window starts maximized
+        self.size_to_restore = self.normal_size if self.maximized else None
+        if self.maximized:
+            self.maximize()
+        self.connect("size-allocate", self.on_size_allocate)
+        self.connect("window-state-event", self.on_window_state_changed)
         self.set_position(Gtk.WindowPosition.CENTER)
         self.set_icon_name("superlight")
         self.resources = ResourcesPage(self.settings)
@@ -107,6 +116,30 @@ class SuperlightWindow(Gtk.ApplicationWindow):
         if name == "battery":
             self.battery_page.load_history()
 
+    def on_size_allocate(self, _window, _allocation):
+        """Remembers the size of the window, unless it is maximized, tiled or in full screen."""
+        special = Gdk.WindowState.MAXIMIZED | Gdk.WindowState.TILED | Gdk.WindowState.FULLSCREEN
+        gdk_window = self.get_window()   # None while the window is being created
+        if gdk_window is not None and not gdk_window.get_state() & special:
+            self.normal_size = self.get_size()
+
+    def on_window_state_changed(self, _window, event):
+        was_maximized = self.maximized
+        self.maximized = bool(event.new_window_state & Gdk.WindowState.MAXIMIZED)
+        if was_maximized and not self.maximized and self.size_to_restore is not None:
+            GLib.idle_add(self.restore_size, self.size_to_restore)
+            self.size_to_restore = None
+
+    def restore_size(self, size):
+        self.resize(*size)
+        return False
+
+    def save_size(self):
+        width, height = self.normal_size
+        self.settings.set_int("window-width", width)
+        self.settings.set_int("window-height", height)
+        self.settings.set_boolean("window-maximized", self.maximized)
+
     def stop_timers(self, _window):
         GLib.source_remove(self.sample_timer)
         self.storage_page.stop()
@@ -141,6 +174,13 @@ class SuperlightApplication(Gtk.Application):
             action.connect("activate", handler)
             self.add_action(action)
         self.set_accels_for_action("app.quit", ["<Ctrl>q"])
+
+    def do_shutdown(self):
+        # Quitting doesn't close the window, so its size is saved here and not when it is destroyed
+        if self.window:
+            self.window.save_size()
+            Gio.Settings.sync()
+        Gtk.Application.do_shutdown(self)
 
     def do_activate(self):
         if not self.window:
