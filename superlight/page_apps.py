@@ -62,6 +62,11 @@ class Catalog:
     """The installed applications. It finds which application a process or a systemd unit belongs to."""
 
     def __init__(self):
+        self.monitor = Gio.AppInfoMonitor.get()
+        self.monitor.connect("changed", self.load)
+        self.load()
+
+    def load(self, _monitor=None):
         self.by_id = {}
         self.by_program = {}
         self.units = {}
