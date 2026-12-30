@@ -1071,3 +1071,75 @@ msgstr "%s ще бъде изтрито завинаги."
 #: superlight/chunks/trash.py:70
 msgid "Empty Trash"
 msgstr "Изпразни кошчето"
+
+#: superlight/application.py:68
+msgid "Install NVIDIA GPU support…"
+msgstr "Инсталиране на поддръжка за NVIDIA GPU…"
+
+#: superlight/application.py:132
+msgid "Install NVIDIA GPU support?"
+msgstr "Инсталиране на поддръжка за NVIDIA GPU?"
+
+#: superlight/application.py:134
+msgid ""
+"Superlight can show NVIDIA GPU usage, temperature and video memory "
+"when the python3-pynvml package is installed."
+msgstr ""
+"Superlight може да показва използването, температурата и видео паметта "
+"на NVIDIA GPU, когато е инсталиран пакетът python3-pynvml."
+
+#: superlight/application.py:137
+msgid "Don't show again"
+msgstr "Не показвай отново"
+
+#: superlight/application.py:138
+msgid "Install"
+msgstr "Инсталиране"
+
+#: superlight/application.py:154
+msgid "NVIDIA GPU support offer hidden"
+msgstr "Офертата за поддръжка на NVIDIA GPU е скрита"
+
+#: superlight/application.py:156
+msgid ""
+"You can show this dialog again later by choosing “Install NVIDIA GPU "
+"support…” from the menu."
+msgstr ""
+"Можете да покажете този диалог отново по-късно, като изберете "
+"„Инсталиране на поддръжка за NVIDIA GPU…“ от менюто."
+
+#: superlight/application.py:157 superlight/application.py:212
+msgid "Close"
+msgstr "Затваряне"
+
+#: superlight/application.py:174
+msgid "Installing NVIDIA GPU support…"
+msgstr "Инсталиране на поддръжка за NVIDIA GPU…"
+
+#: superlight/application.py:175
+msgid "Please wait while python3-pynvml is installed."
+msgstr "Моля, изчакайте, докато се инсталира python3-pynvml."
+
+#: superlight/application.py:210
+msgid "NVIDIA GPU support installed"
+msgstr "Поддръжката за NVIDIA GPU е инсталирана"
+
+#: superlight/application.py:211
+msgid "Restart Superlight to see NVIDIA GPU readings."
+msgstr "Рестартирайте Superlight, за да видите данните от NVIDIA GPU."
+
+#: superlight/application.py:213
+msgid "Restart now"
+msgstr "Рестартиране сега"
+
+#: superlight/application.py:219
+msgid "Installation was cancelled or permission was denied."
+msgstr "Инсталацията беше отменена или разрешението беше отказано."
+
+#: superlight/application.py:221
+msgid "The installation failed."
+msgstr "Инсталацията се провали."
+
+#: superlight/application.py:223
+msgid "Could not install python3-pynvml"
+msgstr "Не може да се инсталира python3-pynvml"

@@ -81,6 +81,7 @@ gir1.2-xapp-1.0
 python3-cairo
 python3-gi
 python3-gi-cairo
+python3-pynvml (to read NVIDIA GPU information, optional)
 python3-setproctitle
 python3-xapp
 upower

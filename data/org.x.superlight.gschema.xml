@@ -14,6 +14,12 @@
       <summary>Page shown</summary>
       <description>The page that was shown when the window was last used.</description>
     </key>
+    <!-- NVIDIA -->
+    <key name="nvml-install-suppressed" type="b">
+      <default>false</default>
+      <summary>NVML installation prompt suppressed</summary>
+      <description>Whether Superlight should not offer again to install python3-pynvml to read NVIDIA GPU information.</description>
+    </key>
     <!-- Resources -->
     <key name="expanded-graphs" type="as">
       <default>['overall']</default>

@@ -1086,3 +1086,75 @@ msgstr "%s zostanie trwale usunięty."
 #: superlight/chunks/trash.py:70
 msgid "Empty Trash"
 msgstr "Opróżnij kosz"
+
+#: superlight/application.py:68
+msgid "Install NVIDIA GPU support…"
+msgstr "Zainstaluj obsługę GPU NVIDIA…"
+
+#: superlight/application.py:132
+msgid "Install NVIDIA GPU support?"
+msgstr "Zainstalować obsługę GPU NVIDIA?"
+
+#: superlight/application.py:134
+msgid ""
+"Superlight can show NVIDIA GPU usage, temperature and video memory "
+"when the python3-pynvml package is installed."
+msgstr ""
+"Superlight może wyświetlać użycie, temperaturę i pamięć wideo GPU "
+"NVIDIA, gdy zainstalowany jest pakiet python3-pynvml."
+
+#: superlight/application.py:137
+msgid "Don't show again"
+msgstr "Nie pokazuj ponownie"
+
+#: superlight/application.py:138
+msgid "Install"
+msgstr "Zainstaluj"
+
+#: superlight/application.py:154
+msgid "NVIDIA GPU support offer hidden"
+msgstr "Oferta obsługi GPU NVIDIA ukryta"
+
+#: superlight/application.py:156
+msgid ""
+"You can show this dialog again later by choosing “Install NVIDIA GPU "
+"support…” from the menu."
+msgstr ""
+"Możesz ponownie wyświetlić to okno później, wybierając „Zainstaluj "
+"obsługę GPU NVIDIA…” w menu."
+
+#: superlight/application.py:157 superlight/application.py:212
+msgid "Close"
+msgstr "Zamknij"
+
+#: superlight/application.py:174
+msgid "Installing NVIDIA GPU support…"
+msgstr "Instalowanie obsługi GPU NVIDIA…"
+
+#: superlight/application.py:175
+msgid "Please wait while python3-pynvml is installed."
+msgstr "Proszę czekać, trwa instalowanie python3-pynvml."
+
+#: superlight/application.py:210
+msgid "NVIDIA GPU support installed"
+msgstr "Obsługa GPU NVIDIA zainstalowana"
+
+#: superlight/application.py:211
+msgid "Restart Superlight to see NVIDIA GPU readings."
+msgstr "Uruchom ponownie Superlight, aby zobaczyć odczyty GPU NVIDIA."
+
+#: superlight/application.py:213
+msgid "Restart now"
+msgstr "Uruchom ponownie teraz"
+
+#: superlight/application.py:219
+msgid "Installation was cancelled or permission was denied."
+msgstr "Instalacja została anulowana lub odmówiono uprawnień."
+
+#: superlight/application.py:221
+msgid "The installation failed."
+msgstr "Instalacja nie powiodła się."
+
+#: superlight/application.py:223
+msgid "Could not install python3-pynvml"
+msgstr "Nie udało się zainstalować python3-pynvml"

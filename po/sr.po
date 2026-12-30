@@ -1080,3 +1080,75 @@ msgstr "„%s“ биће трајно обрисана."
 #: superlight/chunks/trash.py:70
 msgid "Empty Trash"
 msgstr "Избаци смеће"
+
+#: superlight/application.py:68
+msgid "Install NVIDIA GPU support…"
+msgstr "Инсталирај подршку за NVIDIA GPU…"
+
+#: superlight/application.py:132
+msgid "Install NVIDIA GPU support?"
+msgstr "Инсталирати подршку за NVIDIA GPU?"
+
+#: superlight/application.py:134
+msgid ""
+"Superlight can show NVIDIA GPU usage, temperature and video memory "
+"when the python3-pynvml package is installed."
+msgstr ""
+"Superlight може приказати употребу, температуру и видео меморију "
+"NVIDIA GPU-а када је инсталиран пакет python3-pynvml."
+
+#: superlight/application.py:137
+msgid "Don't show again"
+msgstr "Не приказуј поново"
+
+#: superlight/application.py:138
+msgid "Install"
+msgstr "Инсталирај"
+
+#: superlight/application.py:154
+msgid "NVIDIA GPU support offer hidden"
+msgstr "Понуда подршке за NVIDIA GPU је сакривена"
+
+#: superlight/application.py:156
+msgid ""
+"You can show this dialog again later by choosing “Install NVIDIA GPU "
+"support…” from the menu."
+msgstr ""
+"Овај дијалог можете поново приказати касније избором „Инсталирај "
+"подршку за NVIDIA GPU…“ у менију."
+
+#: superlight/application.py:157 superlight/application.py:212
+msgid "Close"
+msgstr "Затвори"
+
+#: superlight/application.py:174
+msgid "Installing NVIDIA GPU support…"
+msgstr "Инсталирање подршке за NVIDIA GPU…"
+
+#: superlight/application.py:175
+msgid "Please wait while python3-pynvml is installed."
+msgstr "Сачекајте док се инсталира python3-pynvml."
+
+#: superlight/application.py:210
+msgid "NVIDIA GPU support installed"
+msgstr "Подршка за NVIDIA GPU је инсталирана"
+
+#: superlight/application.py:211
+msgid "Restart Superlight to see NVIDIA GPU readings."
+msgstr "Поново покрените Superlight да бисте видели очитавања NVIDIA GPU-а."
+
+#: superlight/application.py:213
+msgid "Restart now"
+msgstr "Поново покрени сада"
+
+#: superlight/application.py:219
+msgid "Installation was cancelled or permission was denied."
+msgstr "Инсталација је отказана или је дозвола одбијена."
+
+#: superlight/application.py:221
+msgid "The installation failed."
+msgstr "Инсталација није успела."
+
+#: superlight/application.py:223
+msgid "Could not install python3-pynvml"
+msgstr "Није могуће инсталирати python3-pynvml"

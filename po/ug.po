@@ -1065,3 +1065,75 @@ msgstr "%s مەڭگۈلۈك ئۆچۈرۈلىدۇ."
 #: superlight/chunks/trash.py:70
 msgid "Empty Trash"
 msgstr "ئەخلەتخانىنى بوشات"
+
+#: superlight/application.py:68
+msgid "Install NVIDIA GPU support…"
+msgstr "NVIDIA GPU قوللاشنى قاچىلاش…"
+
+#: superlight/application.py:132
+msgid "Install NVIDIA GPU support?"
+msgstr "NVIDIA GPU قوللاشنى قاچىلامسىز؟"
+
+#: superlight/application.py:134
+msgid ""
+"Superlight can show NVIDIA GPU usage, temperature and video memory "
+"when the python3-pynvml package is installed."
+msgstr ""
+"Superlight، python3-pynvml بولىقى قاچىلانغاندا NVIDIA GPU ئىشلىتىشى، "
+"تېمپېراتۇرىسى ۋە سىن خاتىرىسىنى كۆرسىتەلەيدۇ."
+
+#: superlight/application.py:137
+msgid "Don't show again"
+msgstr "قايتا كۆرسەتمەسلىك"
+
+#: superlight/application.py:138
+msgid "Install"
+msgstr "قاچىلاش"
+
+#: superlight/application.py:154
+msgid "NVIDIA GPU support offer hidden"
+msgstr "NVIDIA GPU قوللاش تەكلىپى يوشۇرۇلدى"
+
+#: superlight/application.py:156
+msgid ""
+"You can show this dialog again later by choosing “Install NVIDIA GPU "
+"support…” from the menu."
+msgstr ""
+"بۇ سۆزلەشكۈنى كېيىن تىزىملىكتىن “NVIDIA GPU قوللاشنى قاچىلاش…” نى "
+"تاللاپ قايتا كۆرسىتەلەيسىز."
+
+#: superlight/application.py:157 superlight/application.py:212
+msgid "Close"
+msgstr "تاقاش"
+
+#: superlight/application.py:174
+msgid "Installing NVIDIA GPU support…"
+msgstr "NVIDIA GPU قوللاش قاچىلانماقتا…"
+
+#: superlight/application.py:175
+msgid "Please wait while python3-pynvml is installed."
+msgstr "python3-pynvml قاچىلانغۇچە ساقلاپ تۇرۇڭ."
+
+#: superlight/application.py:210
+msgid "NVIDIA GPU support installed"
+msgstr "NVIDIA GPU قوللاش قاچىلاندى"
+
+#: superlight/application.py:211
+msgid "Restart Superlight to see NVIDIA GPU readings."
+msgstr "NVIDIA GPU ئوقۇشلىرىنى كۆرۈش ئۈچۈن Superlight نى قايتا باشلاڭ."
+
+#: superlight/application.py:213
+msgid "Restart now"
+msgstr "ھازىر قايتا باشلاش"
+
+#: superlight/application.py:219
+msgid "Installation was cancelled or permission was denied."
+msgstr "قاچىلاش بىكار قىلىندى ياكى رۇخسەت چەكلەندى."
+
+#: superlight/application.py:221
+msgid "The installation failed."
+msgstr "قاچىلاش مەغلۇپ بولدى."
+
+#: superlight/application.py:223
+msgid "Could not install python3-pynvml"
+msgstr "python3-pynvml نى قاچىلىغىلى بولمىدى"

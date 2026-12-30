@@ -1072,3 +1072,75 @@ msgstr "%s verður eytt endanlega."
 #: superlight/chunks/trash.py:70
 msgid "Empty Trash"
 msgstr "Tæma ruslið"
+
+#: superlight/application.py:68
+msgid "Install NVIDIA GPU support…"
+msgstr "Setja upp NVIDIA GPU stuðning…"
+
+#: superlight/application.py:132
+msgid "Install NVIDIA GPU support?"
+msgstr "Setja upp NVIDIA GPU stuðning?"
+
+#: superlight/application.py:134
+msgid ""
+"Superlight can show NVIDIA GPU usage, temperature and video memory "
+"when the python3-pynvml package is installed."
+msgstr ""
+"Superlight getur sýnt notkun, hitastig og myndbandsskráminni NVIDIA "
+"GPU þegar pakkinn python3-pynvml er uppsettur."
+
+#: superlight/application.py:137
+msgid "Don't show again"
+msgstr "Ekki sýna aftur"
+
+#: superlight/application.py:138
+msgid "Install"
+msgstr "Setja upp"
+
+#: superlight/application.py:154
+msgid "NVIDIA GPU support offer hidden"
+msgstr "Tilboð um NVIDIA GPU stuðning falið"
+
+#: superlight/application.py:156
+msgid ""
+"You can show this dialog again later by choosing “Install NVIDIA GPU "
+"support…” from the menu."
+msgstr ""
+"Þú getur sýnt þennan glugga aftur síðar með því að velja „Setja upp "
+"NVIDIA GPU stuðning…“ í valmyndinni."
+
+#: superlight/application.py:157 superlight/application.py:212
+msgid "Close"
+msgstr "Loka"
+
+#: superlight/application.py:174
+msgid "Installing NVIDIA GPU support…"
+msgstr "Setur upp NVIDIA GPU stuðning…"
+
+#: superlight/application.py:175
+msgid "Please wait while python3-pynvml is installed."
+msgstr "Vinsamlegast bíðið á meðan python3-pynvml er uppsett."
+
+#: superlight/application.py:210
+msgid "NVIDIA GPU support installed"
+msgstr "NVIDIA GPU stuðningur uppsettur"
+
+#: superlight/application.py:211
+msgid "Restart Superlight to see NVIDIA GPU readings."
+msgstr "Endurræstu Superlight til að sjá NVIDIA GPU mælingar."
+
+#: superlight/application.py:213
+msgid "Restart now"
+msgstr "Endurræsa núna"
+
+#: superlight/application.py:219
+msgid "Installation was cancelled or permission was denied."
+msgstr "Uppsetningunni var hætt við eða leyfi var neitað."
+
+#: superlight/application.py:221
+msgid "The installation failed."
+msgstr "Uppsetningin mistókst."
+
+#: superlight/application.py:223
+msgid "Could not install python3-pynvml"
+msgstr "Ekki tókst að setja upp python3-pynvml"
