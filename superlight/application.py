@@ -16,6 +16,7 @@ from superlight.page_processes import ProcessesPage
 from superlight.page_storage import StoragePage
 
 PAGES = ("resources", "apps", "processes", "battery", "storage")
+AUTO_COLLAPSE_WIDTH = 1000
 
 class SuperlightWindow(Gtk.ApplicationWindow):
     def __init__(self, app):
@@ -32,7 +33,16 @@ class SuperlightWindow(Gtk.ApplicationWindow):
         self.catalog = Catalog()
         self.apps_page = AppsPage(self, self.settings, self.scanner, self.catalog)
 
+        self._user_collapsed = False
+        self._auto_collapsed = False
+
         header = Gtk.HeaderBar(title=_("System Monitor"), show_close_button=True)
+
+        self.sidebar_toggle = Gtk.ToggleButton(active=True, tooltip_text=_("Toggle Sidebar (F9)"))
+        self.sidebar_toggle.set_image(Gtk.Image.new_from_icon_name("xsi-sidebar-show-symbolic", Gtk.IconSize.BUTTON))
+        self.sidebar_toggle.connect("toggled", self.on_sidebar_toggled)
+        header.pack_start(self.sidebar_toggle)
+
         menu = Gtk.Menu()
         menu.append(Gtk.MenuItem(label=_("About"), action_name="app.about"))
         menu.append(Gtk.SeparatorMenuItem())
@@ -59,11 +69,20 @@ class SuperlightWindow(Gtk.ApplicationWindow):
         sidebar.set_size_request(180, -1)
         sidebar.get_style_context().add_class("sidebar")
 
+        self.sidebar_revealer = Gtk.Revealer()
+        self.sidebar_revealer.set_transition_type(Gtk.RevealerTransitionType.SLIDE_RIGHT)
+        self.sidebar_revealer.set_transition_duration(200)
+        self.sidebar_revealer.add(sidebar)
+        self.sidebar_revealer.set_reveal_child(True)
+
         layout = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL)
-        layout.pack_start(sidebar, False, False, 0)
+        layout.pack_start(self.sidebar_revealer, False, False, 0)
         layout.pack_start(self.stack, True, True, 0)
         self.add(layout)
         layout.show_all()
+
+        self.connect("size-allocate", self.on_size_allocate)
+
         self.power = PowerMonitor(self.update_battery_page)
         self.update_battery_page()
         self.show_page(self.settings.get_string("page"))
@@ -72,6 +91,27 @@ class SuperlightWindow(Gtk.ApplicationWindow):
 
         self.sample_timer = GLib.timeout_add(1000, self.refresh)
         self.connect("destroy", self.stop_timers)
+
+    def toggle_sidebar(self):
+        self.sidebar_toggle.set_active(not self.sidebar_toggle.get_active())
+
+    def on_sidebar_toggled(self, button):
+        visible = button.get_active()
+        self.sidebar_revealer.set_reveal_child(visible)
+        if not self._auto_collapsed:
+            self._user_collapsed = not visible
+
+    def on_size_allocate(self, _widget, allocation):
+        if allocation.width < AUTO_COLLAPSE_WIDTH:
+            if not self._auto_collapsed:
+                self._auto_collapsed = True
+                if self.sidebar_toggle.get_active():
+                    self.sidebar_toggle.set_active(False)
+        else:
+            if self._auto_collapsed:
+                self._auto_collapsed = False
+                if not self._user_collapsed and not self.sidebar_toggle.get_active():
+                    self.sidebar_toggle.set_active(True)
 
     def show_page(self, name):
         if name in PAGES and self.stack.get_child_by_name(name) is not None:
@@ -136,11 +176,13 @@ class SuperlightApplication(Gtk.Application):
         for name, handler in {
             "about": lambda *_: self.show_about(),
             "quit": lambda *_: self.quit(),
+            "toggle-sidebar": lambda *_: self.window.toggle_sidebar() if self.window else None,
         }.items():
             action = Gio.SimpleAction.new(name, None)
             action.connect("activate", handler)
             self.add_action(action)
         self.set_accels_for_action("app.quit", ["<Ctrl>q"])
+        self.set_accels_for_action("app.toggle-sidebar", ["F9"])
 
     def do_activate(self):
         if not self.window:
