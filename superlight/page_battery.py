@@ -84,8 +84,10 @@ class PowerMonitor:
     def __init__(self, changed):
         try:
             self.client = UPowerGlib.Client.new()
-        except GLib.Error:
+        except (GLib.Error, TypeError):
+            # PyGObject can raise TypeError when the constructor returns NULL.
             self.client = None
+        if self.client is None:
             return
         self.client.connect("device-added", lambda *_: changed())
         self.client.connect("device-removed", lambda *_: changed())
