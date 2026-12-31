@@ -64,6 +64,7 @@ class ResourcesPage(Gtk.ScrolledWindow):
             legend = build_legend(3, 24, [(rgb, _("Collecting data…")) for _name, rgb in self.fan_graph.series],
                                  self.fan_labels)
             page.pack_start(self.section("fans", _("Fan Speed"), self.fan_graph, legend), False, True, 0)
+            self.fan_graph.connect("reading-complete", self.update_fan_legend)
         self.add(page)
         self.has_readings = False   # True once the graphs have been read, so that the legends have something to show
         self.connect("map", self.on_mapped)
@@ -156,6 +157,8 @@ class ResourcesPage(Gtk.ScrolledWindow):
         self.update_ticks()
         if self.has_readings:
             self.update_legends()
+        else:
+            self.update_fan_legend()
 
     def update_legends(self):
         for (name, _rgb), label, marker, value in zip(
@@ -193,13 +196,16 @@ class ResourcesPage(Gtk.ScrolledWindow):
             value = self.temperature_graph.current_usage[index]
             text = _("Unavailable") if value is None else _("%d °C") % round(value)
             set_named_legend(label, name, text, _("%d °C") % 100)
-        if self.fan_labels:
+        self.update_fan_legend()
+        self.show_rates(self.network_graph, self.network_labels)
+        self.show_rates(self.disk_graph, self.disk_labels)
+
+    def update_fan_legend(self, *_arguments):
+        if self.fan_labels and self.fan_graph.has_reading and is_showing(self):
             for (name, _rgb), label, speed in zip(self.fan_graph.series, self.fan_labels,
                                                   self.fan_graph.current_usage):
                 text = _("Unavailable") if speed is None else _("%d RPM") % speed
                 set_named_legend(label, name, text, _("%d RPM") % 9999)
-        self.show_rates(self.network_graph, self.network_labels)
-        self.show_rates(self.disk_graph, self.disk_labels)
 
     def show_rates(self, graph, labels):
         for (rate_label, total_label), rate, total in zip(labels, graph.current_usage, graph.totals):
