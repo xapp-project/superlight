@@ -8,7 +8,8 @@ import gi
 
 gi.require_version("Gtk", "3.0")
 gi.require_version("PangoCairo", "1.0")
-from gi.repository import Gdk, GLib, Gtk, PangoCairo
+from gi.repository import Gdk, GLib, GObject, Gtk, PangoCairo
+from xapp.threading import run_async, run_idle
 
 from superlight import _, format_size, rgb
 from superlight.common_proc import (TEMPERATURE_CHIPS, gpu_name, read_core_times, read_cpu_times, read_disk_bytes,
@@ -481,6 +482,8 @@ class FanGraph(Graph):
     """Speed in revolutions per minute of each fan found in /sys/class/hwmon, one series per fan. The vertical
     scale follows the highest speed. Use available() to know if any fan was found."""
 
+    __gsignals__ = {"reading-complete": (GObject.SignalFlags.RUN_FIRST, None, ())}
+
     def __init__(self):
         # (name, file) for each fan. The name is the label of the fan, or "Fan <number>" if it has none.
         self.fans = []
@@ -498,14 +501,42 @@ class FanGraph(Graph):
                 self.fans.append((label or _("Fan %d") % (len(self.fans) + 1), f"{directory}/{f}"))
         super().__init__(tuple((name, colorsys.hsv_to_rgb((index * 0.61803398875 + 0.55) % 1, 0.65, 0.75))
                                for index, (name, _path) in enumerate(self.fans)))
-        self.current_usage = read_fans(self.fans)
+        self.current_usage = (None,) * len(self.fans)
+        self.has_reading = False
+        self.reading = False
+        self.disposed = False
+        self.connect("destroy", self.on_destroy)
+        self.refresh()
 
     def available(self):
         """Returns True if at least one fan was found."""
         return bool(self.fans)
 
     def refresh(self):
-        self.add_sample(read_fans(self.fans))
+        # Some hwmon drivers block for hundreds of milliseconds. Do not queue up reads if a
+        # previous sample is still outstanding.
+        if self.fans and not self.reading and not self.disposed:
+            self.reading = True
+            self.read(tuple(self.fans))
+
+    @run_async
+    def read(self, fans):
+        values = (None,) * len(fans)
+        try:
+            values = read_fans(fans)
+        finally:
+            self.finish(values)
+
+    @run_idle
+    def finish(self, values):
+        self.reading = False
+        if not self.disposed:
+            self.has_reading = True
+            self.add_sample(values)
+            self.emit("reading-complete")
+
+    def on_destroy(self, _widget):
+        self.disposed = True
 
     def axis_maximum(self):
         return nice_maximum(self.largest_sample(), MINIMUM_SPEED)
