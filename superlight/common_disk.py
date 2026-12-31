@@ -1,3 +1,4 @@
+import errno
 import os
 import re
 import shutil
@@ -141,9 +142,10 @@ class Measurer:
                 process.terminate()
 
 
-def empty_directory(path):
-    """Delete what is in a folder, and keep the folder. A link is deleted, not what it leads to. Returns the
-    number of things that could not be deleted."""
+def empty_directory(path, keep_sockets=False):
+    """Delete what is in a folder, and keep the folder. A link is deleted, not what it leads to. With
+    keep_sockets, sockets and the folders they are in are kept. Returns the number of things that could not be
+    deleted."""
     failures = 0
     try:
         entries = list(os.scandir(path))
@@ -152,12 +154,25 @@ def empty_directory(path):
     for entry in entries:
         try:
             if entry.is_dir(follow_symlinks=False):
-                shutil.rmtree(entry.path)
-            else:
+                if keep_sockets:
+                    failures += empty_directory(entry.path, keep_sockets=True)
+                    remove_if_empty(entry.path)
+                else:
+                    shutil.rmtree(entry.path)
+            elif not (keep_sockets and stat.S_ISSOCK(entry.stat(follow_symlinks=False).st_mode)):
                 os.unlink(entry.path)
         except OSError:
             failures += 1
     return failures
+
+
+def remove_if_empty(path):
+    """Delete a folder, unless there is still something in it."""
+    try:
+        os.rmdir(path)
+    except OSError as e:
+        if e.errno != errno.ENOTEMPTY:
+            raise
 
 
 class FolderScanner:

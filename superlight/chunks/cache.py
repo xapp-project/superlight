@@ -17,7 +17,13 @@ class Cache(Chunk):
     def get_cleanup_action(self, size, paths):
         if size < MINIMUM_SHOWN:
             return None
+
+        def clear():
+            """Clears the cache. Returns the number of failures."""
+            # Running programs can have sockets in there. Without the one of IBus, the keyboard stops working.
+            return empty_directory(GLib.get_user_cache_dir(), keep_sockets=True)
+
         return CleanupAction(_("Clear Cache…"), _("Clear the cache?"),
                        _("%s of temporary files will be deleted. Programs can be slower the first time they start "
                          "afterwards.") % format_size(size),
-                       _("Clear Cache"), lambda: empty_directory(GLib.get_user_cache_dir()))
+                       _("Clear Cache"), clear)
