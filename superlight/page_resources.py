@@ -6,7 +6,8 @@ from gi.repository import Gtk, Pango
 from superlight import MARGIN, _, format_size
 from superlight.common_graphs import (DISK_SERIES, NETWORK_SERIES, SERIES, Alignment, CoreGraph, CpuGraph, DiskGraph,
                                       FanGraph, NetworkGraph, TemperatureGraph, build_legend, draw_swatch,
-                                      format_legend_name, format_rate, is_showing, set_legend, set_named_legend)
+                                      format_bit_rate, format_legend_name, format_rate, is_showing, set_legend,
+                                      set_named_legend)
 
 
 class ResourcesPage(Gtk.ScrolledWindow):
@@ -17,6 +18,8 @@ class ResourcesPage(Gtk.ScrolledWindow):
         self.cpu_graph = CpuGraph()
         self.core_graph = CoreGraph()
         self.network_graph = NetworkGraph()
+        self.network_graph.in_bits = settings.get_boolean("network-speed-in-bits")
+        settings.connect("changed::network-speed-in-bits", self.on_network_unit_changed)
         self.disk_graph = DiskGraph()
         self.temperature_graph = TemperatureGraph()
         self.graphs = [self.cpu_graph, self.core_graph, self.network_graph, self.disk_graph]
@@ -116,6 +119,12 @@ class ResourcesPage(Gtk.ScrolledWindow):
             names.append(key)
         self.settings.set_strv("expanded-graphs", names)
 
+    def on_network_unit_changed(self, settings, key):
+        self.network_graph.in_bits = settings.get_boolean(key)
+        self.network_graph.queue_draw()
+        if self.has_readings:
+            self.update_legends()
+
     def rate_legend(self, series, names, labels):
         """Returns a legend with two lines for each series: its rate and its total, with the values on the right.
         The labels of the values are added to labels, as a pair for each series."""
@@ -198,10 +207,14 @@ class ResourcesPage(Gtk.ScrolledWindow):
                                                   self.fan_graph.current_usage):
                 text = _("Unavailable") if speed is None else _("%d RPM") % speed
                 set_named_legend(label, name, text, _("%d RPM") % 9999)
-        self.show_rates(self.network_graph, self.network_labels)
+        if self.network_graph.in_bits:
+            self.show_rates(self.network_graph, self.network_labels, format_bit_rate, 999_900_000 / 8)
+        else:
+            self.show_rates(self.network_graph, self.network_labels)
         self.show_rates(self.disk_graph, self.disk_labels)
 
-    def show_rates(self, graph, labels):
+    def show_rates(self, graph, labels, format_value=format_rate, widest=999_900_000):
+        """Shows the rates and the totals of a graph. widest is a rate whose text is as wide as they get."""
         for (rate_label, total_label), rate, total in zip(labels, graph.current_usage, graph.totals):
-            set_legend(rate_label, format_rate(rate), format_rate(999_900_000))
+            set_legend(rate_label, format_value(rate), format_value(widest))
             set_legend(total_label, format_size(total), format_size(999_900_000_000))

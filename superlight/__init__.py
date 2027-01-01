@@ -28,6 +28,18 @@ SIZE_UNITS = (
 )
 
 
+BIT_RATE_UNITS = (
+    # Translators: Abbreviation for kilobits per second (1000 bits per second)
+    _("kbit/s"),
+    # Translators: Abbreviation for megabits per second (1000 kilobits per second)
+    _("Mbit/s"),
+    # Translators: Abbreviation for gigabits per second (1000 megabits per second)
+    _("Gbit/s"),
+    # Translators: Abbreviation for terabits per second (1000 gigabits per second)
+    _("Tbit/s"),
+)
+
+
 def format_decimal(value):
     """One decimal between 0 and 10, none otherwise."""
     if round(value, 1) >= 10:
@@ -38,10 +50,14 @@ def format_size(size):
     """One decimal between 0 and 10, none otherwise."""
     if size < 1000:
         return GLib.format_size(size)
-    value = float(size)
-    for unit in SIZE_UNITS:
+    return format_units(size, SIZE_UNITS)
+
+def format_units(value, units):
+    """Formats a value with the unit that suits it. The first unit is worth 1000, and each next one 1000 times more."""
+    value = float(value)
+    for unit in units:
         value /= 1000
-        if round(value, 1) < 1000 or unit == SIZE_UNITS[-1]:
+        if round(value, 1) < 1000 or unit == units[-1]:
             break
     return "%s\u00a0%s" % (format_decimal(value), unit)
 

@@ -20,6 +20,11 @@
       <summary>Expanded graphs</summary>
       <description>The graphs of the Resources page that are shown, the others being collapsed to their title. They are overall, cores, network, disk, temperature and fans.</description>
     </key>
+    <key name="network-speed-in-bits" type="b">
+      <default>true</default>
+      <summary>Show the network speed in bits</summary>
+      <description>Show the network speed in bits per second instead of bytes per second.</description>
+    </key>
     <!-- Battery -->
     <key name="battery-history-type" type="s">
       <choices>

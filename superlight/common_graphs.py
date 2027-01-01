@@ -10,7 +10,7 @@ gi.require_version("Gtk", "3.0")
 gi.require_version("PangoCairo", "1.0")
 from gi.repository import Gdk, GLib, Gtk, PangoCairo
 
-from superlight import _, format_size, rgb
+from superlight import _, BIT_RATE_UNITS, format_size, format_units, rgb
 from superlight.common_proc import (TEMPERATURE_CHIPS, gpu_name, read_core_times, read_cpu_times, read_disk_bytes,
                                     read_fans, read_memory_usage, read_network_bytes, read_temperature, read_text)
 
@@ -24,6 +24,7 @@ TEMPERATURE_SERIES = {"cpu": ("CPU", rgb("#3373D9")),
                       "gpu": ("GPU", rgb("#9959BF")),
                       "disk": ("Disk", rgb("#E6801A"))}
 MINIMUM_RATE = 100_000   # smallest maximum of the vertical scale of a RateGraph, in bytes per second
+MINIMUM_BIT_RATE = 1_000_000   # same as MINIMUM_RATE, for a NetworkGraph in bits per second
 MINIMUM_SPEED = 1000     # smallest maximum of the vertical scale of a FanGraph, in RPM
 IDLE_RATE = 1000         # RateGraph treats rates below this value (bytes per second) as zero
 
@@ -45,6 +46,14 @@ def format_rate(rate):
         return _("< 1 kB/s")
     # "100.0 kB/s" becomes "100 kB/s"
     return _("%s/s") % re.sub(r"[.,]0(?=\D|$)", "", format_size(rate))
+
+
+def format_bit_rate(rate):
+    """Returns a rate in bytes per second as text in bits, such as "96 Mbit/s". Rates under IDLE_RATE give
+    "< 8 kbit/s"."""
+    if rate < IDLE_RATE:
+        return _("< 8 kbit/s")
+    return re.sub(r"[.,]0(?=\D|$)", "", format_units(rate * 8, BIT_RATE_UNITS))
 
 
 def nice_maximum(peak, minimum):
@@ -405,10 +414,20 @@ class RateGraph(Graph):
 
 
 class NetworkGraph(RateGraph):
-    """Bytes per second received and sent by all the network interfaces except lo."""
+    """Bytes per second received and sent by all the network interfaces except lo. Set in_bits to label the vertical
+    scale in bits per second. The readings are in bytes per second either way."""
 
     def __init__(self):
         super().__init__(NETWORK_SERIES, read_network_bytes)
+        self.in_bits = False
+
+    def axis_maximum(self):
+        if self.in_bits:
+            return nice_maximum(self.largest_sample() * 8, MINIMUM_BIT_RATE) / 8
+        return super().axis_maximum()
+
+    def format_tick(self, value):
+        return format_bit_rate(value) if self.in_bits else format_rate(value)
 
 
 class DiskGraph(RateGraph):
