@@ -93,7 +93,7 @@ class Graph(Gtk.DrawingArea):
     tick_options = (2, 1)   # numbers of parts the vertical scale can be divided in. The first one that fits is used.
     span = 60               # seconds shown on the time axis
     divisions = 6           # number of parts of the time axis
-    hold_to_now = True      # extend the last reading to the right edge, until a new one comes
+    hide_unavailable_series = True  # hide a live series when its latest reading is unavailable
 
     def __init__(self, series):
         super().__init__()
@@ -228,7 +228,7 @@ class Graph(Gtk.DrawingArea):
         for index, (_name, rgb) in enumerate(self.series):
             if not self.samples:
                 break
-            if self.hold_to_now and self.samples[-1][1][index] is None:
+            if self.hide_unavailable_series and self.samples[-1][1][index] is None:
                 continue
             # A missing reading (None) splits the line in pieces
             runs = [[]]
@@ -239,8 +239,8 @@ class Graph(Gtk.DrawingArea):
                     continue
                 runs[-1].append((time_to_x((now - timestamp) / 1_000_000, width, self.span),
                                  height * (1 - min(values[index], maximum) / maximum)))
-            if self.hold_to_now and runs[-1]:
-                runs[-1].append((width, runs[-1][-1][1]))
+            # Stop at the last actual reading. Extending it to now would redraw that
+            # unmeasured segment when the next reading arrives.
             for points in runs:
                 if not points:
                     continue

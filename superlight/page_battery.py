@@ -106,7 +106,7 @@ class PowerMonitor:
 class HistoryGraph(Graph):
     """A graph of the charge or the power of a battery over time, from the history that UPower keeps."""
 
-    hold_to_now = False   # a series that is not the latest one must still be drawn, set_history() reaches now itself
+    hide_unavailable_series = False  # earlier states must still be drawn; set_history() reaches now itself
 
     def __init__(self):
         super().__init__(HISTORY_SERIES)
