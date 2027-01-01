@@ -34,6 +34,8 @@ class SuperlightWindow(Gtk.ApplicationWindow):
 
         header = Gtk.HeaderBar(title=_("System Monitor"), show_close_button=True)
         menu = Gtk.Menu()
+        menu.append(Gtk.CheckMenuItem(label=_("Show network speed in bits"), action_name="app.network-speed-in-bits"))
+        menu.append(Gtk.SeparatorMenuItem())
         menu.append(Gtk.MenuItem(label=_("About"), action_name="app.about"))
         menu.append(Gtk.SeparatorMenuItem())
         menu.append(Gtk.MenuItem(label=_("Quit"), action_name="app.quit"))
@@ -140,6 +142,7 @@ class SuperlightApplication(Gtk.Application):
             action = Gio.SimpleAction.new(name, None)
             action.connect("activate", handler)
             self.add_action(action)
+        self.add_action(self.settings.create_action("network-speed-in-bits"))
         self.set_accels_for_action("app.quit", ["<Ctrl>q"])
 
     def do_activate(self):

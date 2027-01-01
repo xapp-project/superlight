@@ -48,6 +48,34 @@ msgid "Storage"
 msgstr "Сақтау қоймасы"
 
 #: superlight/application.py:37
+msgid "Show network speed in bits"
+msgstr "Желі жылдамдығын битпен көрсету"
+
+#: superlight/common_graphs.py:55
+msgid "< 8 kbit/s"
+msgstr "< 8 кбит/с"
+
+#. Translators: Abbreviation for kilobits per second (1000 bits per second)
+#: superlight/__init__.py:33
+msgid "kbit/s"
+msgstr "кбит/с"
+
+#. Translators: Abbreviation for megabits per second (1000 kilobits per second)
+#: superlight/__init__.py:35
+msgid "Mbit/s"
+msgstr "Мбит/с"
+
+#. Translators: Abbreviation for gigabits per second (1000 megabits per second)
+#: superlight/__init__.py:37
+msgid "Gbit/s"
+msgstr "Гбит/с"
+
+#. Translators: Abbreviation for terabits per second (1000 gigabits per second)
+#: superlight/__init__.py:39
+msgid "Tbit/s"
+msgstr "Тбит/с"
+
+#: superlight/application.py:37
 msgid "About"
 msgstr "Туралы"
 
